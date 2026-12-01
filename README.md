@@ -174,7 +174,7 @@ The "Make a grid" button opens a dialog that runs `src/scad/Grid.scad` with Open
 - Text that the script prints with `echo("...")` is shown under the fields. `Grid.scad` uses this to say how to fit the magnet balls.
 - With magnets on, `Grid.scad` puts a pocket for a free-spinning 3 mm magnet ball in each outer corner and wherever an inner bar meets the outer frame. Magnets are on by default. Each ball is pushed down a hole in the bar top after printing and held by a lip, so the print needs no pause. The ball size, clearance and lip squeeze are in the "Magnet holes" section. With magnets on, the message box also links to a pusher tool (`MagnetPusher.scad`), made with the grid's ball size.
 - `src/lib/generators.js` lists the scripts, with their labels and download names. To add another script, put it in `src/scad/` and add an entry.
-- OpenSCAD comes from `openscad-wasm` and runs in a Web Worker (`src/lib/openscad.worker.js`). The worker is 13 MB and loads the first time someone opens the dialog. `openscad-wasm` is GPL-2.0.
+- OpenSCAD comes from `openscad-wasm` and runs in a Web Worker (`src/lib/openscad.worker.js`). The worker is 13 MB and loads the first time someone opens the dialog. `openscad-wasm` is GPL-2.0 (see [License](#license)).
 
 ### Merging blocks in the browser
 
@@ -215,3 +215,29 @@ These models show a drawn box with their footprint instead.
 The merge tests use synthetic blocks made with manifold-3d, so they do not need the library.
 The zip tests mock `fetch`, the save dialog and the download link; each test file states the mocked contract.
 The setup tests cover the settings checks, the setup API with its security checks, and the library build runner with a fake child process.
+
+## License
+
+Copyright (C) 2026 Owen Winkler
+
+This program is free software: you can redistribute it and change it under the terms of the [GNU General Public License](LICENSE), version 2 or (at your option) any later version.
+It comes with no warranty. See [LICENSE](LICENSE) for the full terms.
+
+This repository holds no model files, and no code from the libraries below.
+`npm install` downloads the libraries, each under its own license.
+The page that `npm start` builds includes them, so a copy of a built page must follow their licenses too.
+
+| Library | What it does here | License |
+|---------|-------------------|---------|
+| [Svelte](https://github.com/sveltejs/svelte) | The page framework | [MIT](https://github.com/sveltejs/svelte/blob/main/LICENSE.md) |
+| [Online 3D Viewer](https://github.com/kovacsv/Online3DViewer) | The 3D viewer | [MIT](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md) |
+| [three.js](https://github.com/mrdoob/three.js) | The top views in the merge dialog | [MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE) |
+| [client-zip](https://github.com/Touffy/client-zip) | The zip download | [MIT](https://github.com/Touffy/client-zip/blob/master/LICENSE.txt) |
+| [Manifold](https://github.com/elalish/manifold) (`manifold-3d`) | The block merge, and the classic grid conversion in the library build | [Apache-2.0](https://github.com/elalish/manifold/blob/master/LICENSE) |
+| [openscad-wasm](https://github.com/openscad/openscad-wasm) | OpenSCAD for the grid maker and the magnet pusher | [GPL-2.0](https://github.com/openscad/openscad-wasm/blob/main/COPYING) |
+
+The `openscad-wasm` package on npm is a WebAssembly build of [OpenSCAD](https://github.com/openscad/openscad) ([license](https://github.com/openscad/openscad/blob/master/COPYING)).
+The package does not name its source repository. OpenSCAD's source, and the project that builds OpenSCAD for WebAssembly, are at the two links above.
+
+The libraries that these libraries use, and the development tools such as Vite and Vitest, are listed with their versions in `package-lock.json`.
+Each one's license is in its folder in `node_modules` after `npm install`.
