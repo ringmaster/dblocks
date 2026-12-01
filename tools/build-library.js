@@ -1,0 +1,450 @@
+// Builds the organized model library and its catalog from the unsorted download folder.
+//
+// Usage:
+//   node tools/build-library.js [--source "<download folder>"] [--library "<library folder>"] [--pictures] [--dry-run]
+//
+// --source and --library default to stlFolder and libraryFolder in dblocks.config.json.
+// The source folder is only read. Nothing in it is changed, moved or deleted.
+//
+// Result inside --library:
+//   catalog.json                      everything the web page needs to list and search models
+//   sets/<set slug>/stl/*.stl         the set's STL files
+//   sets/<set slug>/images/*.jpg      one picture per model, cut from the set's PDF
+//   sets/<set slug>/<set PDF>.pdf     a copy of the set's "All blocks" PDF
+//   sets/<alternate slug>/...         the same, for alternate sets such as HG2
+//   sets/<set slug>/stl-classic/*.stl XL blocks converted for the classic grid (see regrid.js)
+//   sets/basics/stl/*.stl             grids, borders, keys and adaptors
+//   .cache/measurements.json          STL sizes and hashes, so later runs skip unchanged files
+//   .cache/classic-grid.json          conversion results, so later runs skip unchanged blocks
+//
+// Pictures are extracted only for sets that have no images folder yet.
+// Pass --pictures to extract them again for every set.
+// Picture extraction needs macOS and Swift. Without them, models get a drawn box instead.
+// Pass --dry-run to write the catalog and pictures without copying STL or PDF files
+// or converting XL blocks. Conversions from earlier runs are still listed.
+
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  attachAlternates,
+  footprintFor,
+  heightFor,
+  HEIGHTS,
+  isAlternateSet,
+  matchPictures,
+  parseFileName,
+  PURPOSES,
+  purposesFor,
+  setForCode,
+  slugify,
+  stlStats,
+  tagsFor
+} from './catalog-lib.js';
+import { checkStlFolder, loadConfig } from './config.js';
+import { convertBlocks } from './regrid-pool.js';
+import { METHOD_VERSION } from './regrid.js';
+import { ALTERNATE_SETS, BASICS, CLASSIC_GRID, SETS } from './sets.js';
+
+const toolsDir = dirname(fileURLToPath(import.meta.url));
+
+// Reads the command line. --source and --library fall back to the config file.
+// Throws an Error that says what to do when the source folder is not usable.
+export function parseArgs(argv, config = loadConfig()) {
+  const args = { pictures: false, dryRun: false };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--source') args.source = argv[++i];
+    else if (argv[i] === '--library') args.library = argv[++i];
+    else if (argv[i] === '--pictures') args.pictures = true;
+    else if (argv[i] === '--dry-run') args.dryRun = true;
+  }
+  if (args.source) {
+    if (!existsSync(args.source) || !statSync(args.source).isDirectory()) throw new Error(`The source folder is not a folder: ${args.source}`);
+  } else {
+    checkStlFolder(config);
+    args.source = config.stlFolder;
+  }
+  args.library ??= config.libraryFolder;
+  return args;
+}
+
+// Lists every file in `dir` and its subfolders whose name matches `pattern`.
+function findFiles(dir, pattern) {
+  const found = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...findFiles(path, pattern));
+    else if (entry.isFile() && pattern.test(entry.name)) found.push(path);
+  }
+  return found;
+}
+
+// Finds each set's PDF among `pdfPaths`. The path in sets.js is tried first;
+// otherwise any PDF with the same file name counts, so the download folder
+// can be laid out in any way. Returns a map from set code to PDF path.
+export function findSetPdfs(sets, source, pdfPaths) {
+  const found = new Map();
+  for (const set of sets) {
+    if (!set.pdf) continue;
+    const exact = join(source, set.pdf);
+    const path = pdfPaths.includes(exact) ? exact : pdfPaths.find((candidate) => basename(candidate) === basename(set.pdf));
+    if (path) found.set(set.code, path);
+  }
+  return found;
+}
+
+// Reads every STL once to get its hash, triangle count and size.
+// Results are cached by path, file size and modified time.
+function measureAll(source, files, cachePath) {
+  const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
+  const measured = [];
+  for (const [index, path] of files.entries()) {
+    const stat = statSync(path);
+    const key = relative(source, path);
+    let entry = cache[key];
+    if (!entry || entry.bytes !== stat.size || entry.mtimeMs !== stat.mtimeMs) {
+      const buffer = readFileSync(path);
+      entry = {
+        bytes: stat.size,
+        mtimeMs: stat.mtimeMs,
+        hash: createHash('sha1').update(buffer).digest('hex'),
+        ...stlStats(buffer)
+      };
+      cache[key] = entry;
+    }
+    measured.push({ path, relativePath: key, fileName: basename(path), ...entry });
+    if ((index + 1) % 100 === 0) console.log(`  measured ${index + 1} of ${files.length}`);
+  }
+  mkdirSync(dirname(cachePath), { recursive: true });
+  writeFileSync(cachePath, JSON.stringify(cache));
+  return measured;
+}
+
+// Drops byte-identical copies, and renames older copies that share a file
+// name with a newer, different file. Returns one entry per distinct model.
+//
+// When a regular set file and an alternate set file are byte-identical, the
+// regular set keeps it. So an HG2 block that matches its HG block is dropped,
+// and only the HG2 blocks that differ become alternates.
+export function resolveDuplicates(measured) {
+  const alternateLast = (file) => (isAlternateSet(parseFileName(file.fileName).set) ? 1 : 0);
+  const ordered = [...measured].sort((a, b) => alternateLast(a) - alternateLast(b));
+  const byHash = new Map();
+  for (const file of ordered) {
+    if (!byHash.has(file.hash)) byHash.set(file.hash, file);
+  }
+  const unique = [...byHash.values()];
+
+  const byName = new Map();
+  for (const file of unique) {
+    if (!byName.has(file.fileName)) byName.set(file.fileName, []);
+    byName.get(file.fileName).push(file);
+  }
+  for (const group of byName.values()) {
+    group.sort((a, b) => b.mtimeMs - a.mtimeMs);
+    group.forEach((file, index) => {
+      file.libraryName = file.fileName;
+      file.variant = null;
+      if (index > 0) {
+        const suffix = index === 1 ? 'older version' : `older version ${index}`;
+        file.libraryName = file.fileName.replace(/\.stl$/i, ` (${suffix}).stl`);
+        file.variant = suffix;
+      }
+    });
+  }
+  return unique;
+}
+
+function copyIfChanged(from, to) {
+  if (existsSync(to) && statSync(to).size === statSync(from).size) return false;
+  mkdirSync(dirname(to), { recursive: true });
+  copyFileSync(from, to);
+  return true;
+}
+
+// The picture extractor uses macOS Vision, so it runs only on macOS with Swift installed.
+function canExtractPictures() {
+  if (process.platform !== 'darwin') return false;
+  try {
+    execFileSync('swift', ['--version'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Runs the Swift picture extractor for each set whose pictures are missing.
+// Returns the pictures as { set, number, caption, section, file } with file
+// relative to the library.
+// Sets without a PDF in `pdfFor` are skipped.
+function extractPictures(pdfFor, library, force) {
+  const toExtract = [...SETS, ...ALTERNATE_SETS].filter((set) => pdfFor.has(set.code) && (force || !existsSync(join(library, 'sets', set.slug, 'images', 'thumbs.json'))));
+  if (toExtract.length > 0 && canExtractPictures()) {
+    const pairs = toExtract.map((set) => `${set.slug}/images=${pdfFor.get(set.code)}`);
+    console.log(`  extracting pictures for ${toExtract.map((set) => set.code).join(', ')}`);
+    try {
+      execFileSync('swift', [join(toolsDir, 'extract-pdf-thumbs.swift'), join(library, 'sets'), ...pairs], { stdio: 'inherit' });
+    } catch (error) {
+      console.warn(`  picture extraction failed (exit status ${error.status ?? error.code}); models without a picture get a drawn box`);
+    }
+  } else if (toExtract.length > 0) {
+    console.warn('  pictures need macOS with Swift (xcode-select --install); models without a picture get a drawn box');
+  }
+
+  const pictures = [];
+  for (const set of [...SETS, ...ALTERNATE_SETS]) {
+    const listPath = join(library, 'sets', set.slug, 'images', 'thumbs.json');
+    if (!existsSync(listPath)) continue;
+    for (const record of JSON.parse(readFileSync(listPath, 'utf8'))) {
+      pictures.push({ ...record, set: set.code, file: `sets/${set.slug}/images/${record.file}` });
+    }
+  }
+  return pictures;
+}
+
+// Where the library keeps a set's PDF: in the set folder, under the PDF's own file name.
+function libraryPdfPath(set) {
+  return `sets/${set.slug}/${basename(set.pdf)}`;
+}
+
+function sectionLabel(section) {
+  if (!section) return null;
+  return section.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+// Where the library keeps the classic grid version of an XL block.
+export function classicGridPath(file, set) {
+  return `sets/${set.slug}/${CLASSIC_GRID.folder}/${file.libraryName.replace(/\.stl$/i, `${CLASSIC_GRID.suffix}.stl`)}`;
+}
+
+// Converts each XL block for the classic grid, unless an earlier run already
+// did so for the same source file and conversion method. Returns a map from
+// the block's library path to its result: { ok: true, file, bytes, triangles,
+// size } or { ok: false, reason }. A block that failed a check before is not
+// tried again until its source file or the method changes.
+async function convertXlBlocks(files, library, dryRun) {
+  const cachePath = join(library, '.cache', 'classic-grid.json');
+  const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
+  const isCurrent = (entry, file) =>
+    entry && entry.hash === file.hash && entry.method === METHOD_VERSION && (!entry.ok || existsSync(join(library, entry.file)));
+
+  const xlFiles = files.filter((file) => setForCode(file.parsed.set).scale === 'xl');
+  const jobs = xlFiles
+    .filter((file) => !isCurrent(cache[file.libraryPath], file))
+    .map((file) => {
+      const outputFile = classicGridPath(file, setForCode(file.parsed.set));
+      return { file, outputFile, sourcePath: file.path, outputPath: join(library, outputFile) };
+    });
+
+  if (dryRun) {
+    console.log(`  dry run: ${jobs.length} XL blocks not converted`);
+  } else if (jobs.length > 0) {
+    console.log(`  converting ${jobs.length} of ${xlFiles.length} XL blocks`);
+    const started = Date.now();
+    await convertBlocks(jobs, {
+      onDone: (job, result, done) => {
+        // A crash may not happen again, for example when fewer blocks convert at once, so it is not saved.
+        if (!result.crashed) cache[job.file.libraryPath] = { hash: job.file.hash, method: METHOD_VERSION, ...(result.ok ? { ...result, file: job.outputFile } : result) };
+        if (!result.ok) console.warn(`  skipped ${job.file.libraryName}: ${result.reason}`);
+        if (done % 25 === 0 || done === jobs.length) {
+          console.log(`  converted ${done} of ${jobs.length} in ${Math.round((Date.now() - started) / 1000)} s`);
+          // Saved as it goes, so an interrupted run keeps its finished blocks.
+          writeFileSync(cachePath, JSON.stringify(cache));
+        }
+      }
+    });
+  }
+
+  const results = new Map();
+  for (const file of xlFiles) {
+    const entry = cache[file.libraryPath];
+    if (isCurrent(entry, file)) results.set(file.libraryPath, entry);
+  }
+  const failed = [...results.values()].filter((entry) => !entry.ok).length;
+  console.log(`  ${results.size - failed} XL blocks have a classic grid version, ${failed} could not be converted`);
+  return results;
+}
+
+// The classic grid version of a catalog entry, in the form of an alternate.
+// It keeps the block's name, picture and tags. `codeSet` keeps the code on
+// the card as the block's own code, such as "CD-013".
+export function classicGridAlternate(entry, result) {
+  const { alternates, ...block } = entry;
+  return {
+    ...block,
+    id: `${entry.id}-classic-grid`,
+    set: CLASSIC_GRID.code,
+    codeSet: entry.set,
+    of: CLASSIC_GRID.of,
+    label: CLASSIC_GRID.label,
+    file: result.file,
+    bytes: result.bytes,
+    triangles: result.triangles,
+    size: result.size,
+    height: heightFor(result.size[2])
+  };
+}
+
+// Builds or updates the library in `library` from the STL files and PDFs in `source`.
+export async function buildLibrary({ source, library, pictures: forcePictures = false, dryRun = false }) {
+  mkdirSync(library, { recursive: true });
+
+  console.log('Measuring STL files');
+  const measured = measureAll(source, findFiles(source, /\.stl$/i), join(library, '.cache', 'measurements.json'));
+  const files = resolveDuplicates(measured);
+  console.log(`  ${measured.length} files, ${files.length} distinct models`);
+
+  console.log('Copying STL files');
+  let copied = 0;
+  for (const file of files) {
+    file.parsed = parseFileName(file.fileName);
+    const set = setForCode(file.parsed.set);
+    file.libraryPath = `sets/${set.slug}/stl/${file.libraryName}`;
+    if (!dryRun && copyIfChanged(file.path, join(library, file.libraryPath))) {
+      copied++;
+      if (copied % 50 === 0) console.log(`  copied ${copied}`);
+    }
+  }
+  console.log(`  copied ${copied} new or changed files`);
+
+  console.log('Copying PDFs');
+  const pdfFor = findSetPdfs([...SETS, ...ALTERNATE_SETS], source, findFiles(source, /\.pdf$/i));
+  for (const set of [...SETS, ...ALTERNATE_SETS]) {
+    if (!dryRun && pdfFor.has(set.code)) copyIfChanged(pdfFor.get(set.code), join(library, libraryPdfPath(set)));
+  }
+  console.log(`  found ${pdfFor.size} set PDFs`);
+
+  console.log('Matching pictures');
+  const pictures = extractPictures(pdfFor, library, forcePictures);
+  const models = files.map((file) => ({
+    key: file.libraryPath,
+    set: file.parsed.set,
+    number: file.parsed.number,
+    name: file.parsed.name
+  }));
+  const pictureFor = matchPictures(models, pictures);
+  const sectionFor = new Map(pictures.map((picture) => [picture.file, sectionLabel(picture.section)]));
+
+  const usedIds = new Set();
+  const entryFor = (file) => {
+    const { set: setCode, number, noLock, name } = file.parsed;
+    const picture = pictureFor.get(file.libraryPath) ?? null;
+    const section = picture ? sectionFor.get(picture) : null;
+    let id = slugify(`${setCode}-${number ?? ''}-${name}${file.variant ? `-${file.variant}` : ''}`);
+    while (usedIds.has(id)) id += '-x';
+    usedIds.add(id);
+    const scale = setForCode(setCode).scale === 'xl' || /\bXL\b/.test(name) ? 'xl' : 'standard';
+    return {
+      id,
+      set: setCode,
+      number,
+      name,
+      variant: file.variant,
+      noLock,
+      scale,
+      section,
+      file: file.libraryPath,
+      bytes: file.bytes,
+      triangles: file.triangles,
+      size: file.size,
+      height: heightFor(file.size[2]),
+      footprint: footprintFor(file.size[0], file.size[1]),
+      purposes: purposesFor(name, section ?? '', setCode),
+      tags: tagsFor(name),
+      picture
+    };
+  };
+
+  const entries = files.filter((file) => !isAlternateSet(file.parsed.set)).map((file) => ({ ...entryFor(file), alternates: [] }));
+  const alternates = files
+    .filter((file) => isAlternateSet(file.parsed.set))
+    .map((file) => {
+      const alternateSet = setForCode(file.parsed.set);
+      return { ...entryFor(file), of: alternateSet.of, label: alternateSet.label };
+    });
+  // An alternate without a matching block is listed on its own, in the set it belongs to.
+  for (const alternate of attachAlternates(entries, alternates)) {
+    console.warn(`  ${alternate.file} has no block to replace, so it is listed on its own`);
+    const { of, label, ...entry } = alternate;
+    entries.push({ ...entry, set: of, variant: label, alternates: [] });
+  }
+
+  console.log('Converting XL blocks for the classic grid');
+  const classicResults = await convertXlBlocks(files, library, dryRun);
+  const classicAlternates = [];
+  for (const entry of entries) {
+    const result = classicResults.get(entry.file);
+    if (!result?.ok) continue;
+    const alternate = classicGridAlternate(entry, result);
+    entry.alternates.push(alternate);
+    classicAlternates.push(alternate);
+  }
+
+  // Sets appear in the order of SETS, with the basics last.
+  const setOrder = new Map([...SETS, BASICS].map((set, index) => [set.code, index]));
+  entries.sort((a, b) => setOrder.get(a.set) - setOrder.get(b.set) || (a.number ?? '999').localeCompare(b.number ?? '999') || a.name.localeCompare(b.name));
+
+  const allSets = [...SETS, BASICS];
+  const catalog = {
+    generated: new Date().toISOString(),
+    sets: allSets
+      .map((set) => ({
+        code: set.code,
+        name: set.name,
+        slug: set.slug,
+        scale: set.scale,
+        pdf: set.pdf && existsSync(join(library, libraryPdfPath(set))) ? libraryPdfPath(set) : null,
+        count: entries.filter((entry) => entry.set === set.code).length
+      }))
+      .filter((set) => set.count > 0),
+    alternateSets: ALTERNATE_SETS.map((set) => ({
+      code: set.code,
+      of: set.of,
+      label: set.label,
+      name: set.name,
+      pdf: set.pdf && existsSync(join(library, libraryPdfPath(set))) ? libraryPdfPath(set) : null,
+      count: alternates.filter((alternate) => alternate.set === set.code).length
+    }))
+      .concat({
+        code: CLASSIC_GRID.code,
+        of: CLASSIC_GRID.of,
+        label: CLASSIC_GRID.label,
+        name: CLASSIC_GRID.name,
+        pdf: null,
+        count: classicAlternates.length
+      })
+      .filter((set) => set.count > 0),
+    purposes: [...PURPOSES.map(({ id, label }) => ({ id, label })), { id: 'other', label: 'Other' }].filter((purpose) =>
+      entries.some((entry) => entry.purposes.includes(purpose.id))
+    ),
+    heights: HEIGHTS.map(({ id, label, maxMm }) => ({ id, label, maxMm: Number.isFinite(maxMm) ? maxMm : null })),
+    models: entries
+  };
+  writeFileSync(join(library, 'catalog.json'), JSON.stringify(catalog));
+
+  const withPicture = entries.filter((entry) => entry.picture).length;
+  console.log(`Wrote catalog.json: ${entries.length} models, ${withPicture} with pictures`);
+  for (const set of catalog.sets) {
+    const missing = entries.filter((entry) => entry.set === set.code && !entry.picture).length;
+    console.log(`  ${set.code.padEnd(4)} ${String(set.count).padStart(4)} models, ${missing} without a picture`);
+  }
+  for (const set of ALTERNATE_SETS) {
+    const own = alternates.filter((alternate) => alternate.set === set.code);
+    const missing = own.filter((alternate) => !alternate.picture).length;
+    console.log(`  ${set.code.padEnd(4)} ${String(own.length).padStart(4)} alternates of ${set.of}, ${missing} without a picture`);
+  }
+  console.log(`  ${classicAlternates.length} classic grid versions of XL blocks`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let args;
+  try {
+    args = parseArgs(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+  await buildLibrary(args);
+}

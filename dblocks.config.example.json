@@ -1,0 +1,6 @@
+{
+  "stlFolder": "/path/to/Dungeon Blocks STLs",
+  "libraryFolder": "library",
+  "host": "127.0.0.1",
+  "port": 8080
+}
