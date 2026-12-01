@@ -23,10 +23,17 @@
 //   sets/basics/stl/*.stl             grids, borders, keys and adaptors
 //   .cache/measurements.json          STL sizes and hashes, so later runs skip unchanged files
 //   .cache/classic-grid.json          conversion results, so later runs skip unchanged blocks
+//   .cache/on-demand.json             the pictures and classic grid blocks the server can make (see on-demand.js)
 //
-// Pictures are extracted only for sets that have no images folder yet.
-// Pass --pictures to extract them again for every set.
-// Picture extraction needs macOS and Swift. Without them, models get a drawn box instead.
+// The catalog is written first, then again after each slow step (see buildLibrary).
+// Measurements, picture positions and classic grid results stored in
+// tools/stored/ let the first catalog appear without reading the STL files.
+//
+// Pictures are listed from a set's thumbs.json when it has one. Pass --pictures
+// to make them again for every set. A set PDF that matches its stored picture
+// positions is cut on any system (see pdf-pictures.js): during the build with
+// --copy, otherwise by the server when the page asks (see on-demand.js). Any
+// other set PDF needs macOS and Swift. Without them, its models get a drawn box.
 // Pass --dry-run to write the catalog and pictures without copying STL or PDF files
 // or converting XL blocks. Conversions from earlier runs are still listed.
 
@@ -52,11 +59,14 @@ import {
 } from './catalog-lib.js';
 import { checkStlFolder, loadConfig } from './config.js';
 import { FILE_MAP_NAME } from './library-files.js';
+import { checkPdf, loadPositions, pictureRecords, picturesFromPositions, positionsPath, writeFileAtomic } from './pdf-pictures.js';
+import { ON_DEMAND_FILE } from './on-demand.js';
 import { convertBlocks } from './regrid-pool.js';
 import { METHOD_VERSION } from './regrid.js';
 import { ALTERNATE_SETS, BASICS, CLASSIC_GRID, SETS } from './sets.js';
 
 const toolsDir = dirname(fileURLToPath(import.meta.url));
+export const STORED_MEASUREMENTS = join(toolsDir, 'stored', 'measurements.json');
 
 // Reads the command line. --source and --library fall back to the config file.
 // Throws an Error that says what to do when the source folder is not usable.
@@ -82,7 +92,7 @@ export function parseArgs(argv, config = loadConfig()) {
 }
 
 // Lists every file in `dir` and its subfolders whose name matches `pattern`.
-function findFiles(dir, pattern) {
+export function findFiles(dir, pattern) {
   const found = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
@@ -106,31 +116,86 @@ export function findSetPdfs(sets, source, pdfPaths) {
   return found;
 }
 
-// Reads every STL once to get its hash, triangle count and size.
-// Results are cached by path, file size and modified time.
-function measureAll(source, files, cachePath) {
+// Reads the stored measurements (see write-stored-data.js), or returns null.
+export function loadStoredMeasurements(path = STORED_MEASUREMENTS) {
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+}
+
+// The stored measurement for a file, when exactly one stored file has the same
+// name and size. Returns a cache entry, marked `unverified` unless the
+// modified time also matches. Returns null otherwise.
+export function storedMeasurement(stored, fileName, stat) {
+  const candidates = (Object.hasOwn(stored?.files ?? {}, fileName) ? stored.files[fileName] : []).filter((candidate) => candidate.bytes === stat.size);
+  if (candidates.length !== 1) return null;
+  const [known] = candidates;
+  const entry = { bytes: stat.size, mtimeMs: stat.mtimeMs, hash: known.hash, triangles: known.triangles, size: known.size };
+  if (known.mtimeMs !== stat.mtimeMs) entry.unverified = true;
+  return entry;
+}
+
+// Reads an STL and returns its cache entry.
+function measureFile(path, stat) {
+  const buffer = readFileSync(path);
+  return { bytes: stat.size, mtimeMs: stat.mtimeMs, hash: createHash('sha1').update(buffer).digest('hex'), ...stlStats(buffer) };
+}
+
+// Gets every STL's hash, triangle count and size. Results are cached by path,
+// file size and modified time. A file that matches a stored measurement is not
+// read; verifyMeasurements checks it later.
+function measureAll(source, files, cachePath, stored) {
   const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
   const measured = [];
-  for (const [index, path] of files.entries()) {
+  let read = 0;
+  for (const path of files) {
     const stat = statSync(path);
     const key = relative(source, path);
     let entry = cache[key];
     if (!entry || entry.bytes !== stat.size || entry.mtimeMs !== stat.mtimeMs) {
-      const buffer = readFileSync(path);
-      entry = {
-        bytes: stat.size,
-        mtimeMs: stat.mtimeMs,
-        hash: createHash('sha1').update(buffer).digest('hex'),
-        ...stlStats(buffer)
-      };
+      entry = storedMeasurement(stored, basename(path), stat);
+      if (!entry) {
+        entry = measureFile(path, stat);
+        read++;
+        if (read % 100 === 0) console.log(`  measured ${read} files`);
+      }
       cache[key] = entry;
     }
     measured.push({ path, relativePath: key, fileName: basename(path), ...entry });
-    if ((index + 1) % 100 === 0) console.log(`  measured ${index + 1} of ${files.length}`);
   }
   mkdirSync(dirname(cachePath), { recursive: true });
   writeFileSync(cachePath, JSON.stringify(cache));
+  if (read > 0) console.log(`  read ${read} files that have no stored measurement`);
   return measured;
+}
+
+// Reads each file whose measurement came from the stored measurements without
+// a check, and fixes the cache when the file differs.
+// Returns the number of files that differed.
+function verifyMeasurements(source, cachePath) {
+  const cache = JSON.parse(readFileSync(cachePath, 'utf8'));
+  const keys = Object.keys(cache).filter((key) => cache[key].unverified);
+  if (keys.length === 0) return 0;
+  console.log(`Checking ${keys.length} files against the stored measurements`);
+  let differed = 0;
+  for (const [index, key] of keys.entries()) {
+    const path = join(source, key);
+    if (!existsSync(path)) {
+      delete cache[key];
+      continue;
+    }
+    const entry = measureFile(path, statSync(path));
+    if (entry.hash !== cache[key].hash) {
+      differed++;
+      console.log(`  ${basename(path)} differs from its stored measurement`);
+    }
+    cache[key] = entry;
+    if ((index + 1) % 100 === 0) {
+      console.log(`  checked ${index + 1} of ${keys.length}`);
+      writeFileSync(cachePath, JSON.stringify(cache));
+    }
+  }
+  writeFileSync(cachePath, JSON.stringify(cache));
+  console.log(`  ${differed} files differed`);
+  return differed;
 }
 
 // Drops byte-identical copies, and renames older copies that share a file
@@ -196,33 +261,64 @@ function canExtractPictures() {
   }
 }
 
-// Runs the Swift picture extractor for each set whose pictures are missing.
-// Returns the pictures as { set, number, caption, section, file } with file
-// relative to the library.
-// Sets without a PDF in `pdfFor` are skipped.
-function extractPictures(pdfFor, library, force) {
-  const toExtract = [...SETS, ...ALTERNATE_SETS].filter((set) => pdfFor.has(set.code) && (force || !existsSync(join(library, 'sets', set.slug, 'images', 'thumbs.json'))));
-  if (toExtract.length > 0 && canExtractPictures()) {
-    const pairs = toExtract.map((set) => `${set.slug}/images=${pdfFor.get(set.code)}`);
-    console.log(`  extracting pictures for ${toExtract.map((set) => set.code).join(', ')}`);
-    try {
-      execFileSync('swift', [join(toolsDir, 'extract-pdf-thumbs.swift'), join(library, 'sets'), ...pairs], { stdio: 'inherit' });
-    } catch (error) {
-      console.warn(`  picture extraction failed (exit status ${error.status ?? error.code}); models without a picture get a drawn box`);
+// Lists the pictures of each set that has a PDF, without cutting any.
+//
+// - A set whose images folder has a thumbs.json keeps those pictures, unless `force`.
+// - A set whose PDF matches its stored picture positions (tools/stored/pictures/)
+//   lists the pictures from the positions. With `copy`, they are cut later in
+//   the build; otherwise the server cuts each one when the page asks for it
+//   (see on-demand.js).
+// - Any other set needs the Swift picture extractor, which needs macOS.
+//
+// Returns { pictures, toCut, onDemand, needVision }:
+//   pictures   { set, number, caption, section, file } with file relative to the library
+//   toCut      the sets to cut from their positions
+//   onDemand   { "<library path>": { pdfPath, positionsPath, page } } for on-demand.json
+//   needVision the sets for the Swift picture extractor
+export function listPictures(pdfFor, library, { force = false, positionsDir } = {}) {
+  const result = { pictures: [], toCut: [], onDemand: {}, needVision: [] };
+  for (const set of [...SETS, ...ALTERNATE_SETS].filter((candidate) => pdfFor.has(candidate.code))) {
+    const imagesDir = join(library, 'sets', set.slug, 'images');
+    const listPath = join(imagesDir, 'thumbs.json');
+    let records = null;
+    if (!force && existsSync(listPath)) {
+      records = JSON.parse(readFileSync(listPath, 'utf8'));
+    } else {
+      const positions = loadPositions(set, positionsDir);
+      const check = checkPdf(positions, readFileSync(pdfFor.get(set.code)));
+      if (check.ok) {
+        if (force) rmSync(imagesDir, { recursive: true, force: true });
+        records = pictureRecords(positions);
+        result.toCut.push(set);
+        for (const record of records) {
+          result.onDemand[`sets/${set.slug}/images/${record.file}`] = { pdfPath: pdfFor.get(set.code), positionsPath: positionsPath(set, positionsDir), page: record.page };
+        }
+      } else {
+        console.log(`  ${set.code}: ${check.reason}`);
+        result.needVision.push(set);
+      }
     }
-  } else if (toExtract.length > 0) {
-    console.warn('  pictures need macOS with Swift (xcode-select --install); models without a picture get a drawn box');
+    for (const record of records ?? []) result.pictures.push({ ...record, set: set.code, file: `sets/${set.slug}/images/${record.file}` });
   }
+  return result;
+}
 
-  const pictures = [];
-  for (const set of [...SETS, ...ALTERNATE_SETS]) {
-    const listPath = join(library, 'sets', set.slug, 'images', 'thumbs.json');
-    if (!existsSync(listPath)) continue;
-    for (const record of JSON.parse(readFileSync(listPath, 'utf8'))) {
-      pictures.push({ ...record, set: set.code, file: `sets/${set.slug}/images/${record.file}` });
-    }
+// Runs the Swift picture extractor for `sets`, when this system can.
+// Returns true when it ran.
+function runVision(sets, pdfFor, library) {
+  if (!canExtractPictures()) {
+    console.warn(`  finding the pictures for ${sets.map((set) => set.code).join(', ')} needs macOS with Swift (xcode-select --install); their models get a drawn box`);
+    return false;
   }
-  return pictures;
+  const pairs = sets.map((set) => `${set.slug}/images=${pdfFor.get(set.code)}`);
+  console.log(`  finding pictures with text recognition for ${sets.map((set) => set.code).join(', ')}`);
+  try {
+    execFileSync('swift', [join(toolsDir, 'extract-pdf-thumbs.swift'), join(library, 'sets'), ...pairs], { stdio: 'inherit' });
+    return true;
+  } catch (error) {
+    console.warn(`  picture extraction failed (exit status ${error.status ?? error.code}); models without a picture get a drawn box`);
+    return false;
+  }
 }
 
 // Where the library keeps a set's PDF: in the set folder, under the PDF's own file name.
@@ -240,52 +336,67 @@ export function classicGridPath(file, set) {
   return `sets/${set.slug}/${CLASSIC_GRID.folder}/${file.libraryName.replace(/\.stl$/i, `${CLASSIC_GRID.suffix}.stl`)}`;
 }
 
-// Converts each XL block for the classic grid, unless an earlier run already
-// did so for the same source file and conversion method. Returns a map from
-// the block's library path to its result: { ok: true, file, bytes, triangles,
-// size } or { ok: false, reason }. A block that failed a check before is not
-// tried again until its source file or the method changes.
-async function convertXlBlocks(files, library, dryRun) {
-  const cachePath = join(library, '.cache', 'classic-grid.json');
-  const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
-  const isCurrent = (entry, file) =>
-    entry && entry.hash === file.hash && entry.method === METHOD_VERSION && (!entry.ok || existsSync(join(library, entry.file)));
-
-  const xlFiles = files.filter((file) => setForCode(file.parsed.set).scale === 'xl');
-  const jobs = xlFiles
-    .filter((file) => !isCurrent(cache[file.libraryPath], file))
-    .map((file) => {
-      const outputFile = classicGridPath(file, setForCode(file.parsed.set));
-      return { file, outputFile, sourcePath: file.path, outputPath: join(library, outputFile) };
-    });
-
-  if (dryRun) {
-    console.log(`  dry run: ${jobs.length} XL blocks not converted`);
-  } else if (jobs.length > 0) {
-    console.log(`  converting ${jobs.length} of ${xlFiles.length} XL blocks`);
-    const started = Date.now();
-    await convertBlocks(jobs, {
-      onDone: (job, result, done) => {
-        // A crash may not happen again, for example when fewer blocks convert at once, so it is not saved.
-        if (!result.crashed) cache[job.file.libraryPath] = { hash: job.file.hash, method: METHOD_VERSION, ...(result.ok ? { ...result, file: job.outputFile } : result) };
-        if (!result.ok) console.warn(`  skipped ${job.file.libraryName}: ${result.reason}`);
-        if (done % 25 === 0 || done === jobs.length) {
-          console.log(`  converted ${done} of ${jobs.length} in ${Math.round((Date.now() - started) / 1000)} s`);
-          // Saved as it goes, so an interrupted run keeps its finished blocks.
-          writeFileSync(cachePath, JSON.stringify(cache));
-        }
-      }
-    });
-  }
-
+// The stored classic grid results by source file hash, when they were made with
+// the current conversion method. Each is { ok: true, bytes, triangles, size,
+// across, deep } or { ok: false, reason }.
+export function storedClassicResults(stored) {
   const results = new Map();
-  for (const file of xlFiles) {
-    const entry = cache[file.libraryPath];
-    if (isCurrent(entry, file)) results.set(file.libraryPath, entry);
+  if (stored?.classicMethod !== METHOD_VERSION) return results;
+  for (const entries of Object.values(stored.files)) {
+    for (const entry of entries) if (entry.classic) results.set(entry.hash, entry.classic);
   }
-  const failed = [...results.values()].filter((entry) => !entry.ok).length;
-  console.log(`  ${results.size - failed} XL blocks have a classic grid version, ${failed} could not be converted`);
   return results;
+}
+
+// Finds the classic grid result of each XL block, from an earlier run or the
+// stored results, and lists the blocks that still need converting.
+// Without `copy`, a block whose result is known need not have its file yet;
+// the server converts it when the page asks for it (see on-demand.js).
+// With `copy`, every converted file must be in the library, so a missing one is converted.
+// Returns { results, jobs }: results maps a block's library path to
+// { ok: true, file, bytes, triangles, size } or { ok: false, reason }.
+export function planClassicGrid(files, library, { copy = false, storedResults = new Map(), cache = {} } = {}) {
+  const results = new Map();
+  const jobs = [];
+  for (const file of files.filter((candidate) => setForCode(candidate.parsed.set).scale === 'xl')) {
+    const outputFile = classicGridPath(file, setForCode(file.parsed.set));
+    const cached = cache[file.libraryPath];
+    const known = cached?.hash === file.hash && cached.method === METHOD_VERSION ? cached : storedResults.has(file.hash) ? { ...storedResults.get(file.hash), file: outputFile } : null;
+    const needsFile = known?.ok && copy && !existsSync(join(library, outputFile));
+    if (known) results.set(file.libraryPath, { ...known, file: outputFile });
+    if (!known || needsFile) jobs.push({ file, outputFile, sourcePath: file.path, outputPath: join(library, outputFile) });
+  }
+  return { results, jobs };
+}
+
+function classicCachePath(library) {
+  return join(library, '.cache', 'classic-grid.json');
+}
+
+function readClassicCache(library) {
+  const path = classicCachePath(library);
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
+}
+
+// Converts the blocks in `jobs` (from planClassicGrid) and saves the results in the cache.
+async function runConversions(jobs, library) {
+  const cachePath = classicCachePath(library);
+  const cache = readClassicCache(library);
+  console.log(`Converting ${jobs.length} XL blocks for the classic grid`);
+  const started = Date.now();
+  await convertBlocks(jobs, {
+    onDone: (job, result, done) => {
+      // A crash may not happen again, for example when fewer blocks convert at once, so it is not saved.
+      if (!result.crashed) cache[job.file.libraryPath] = { hash: job.file.hash, method: METHOD_VERSION, ...(result.ok ? { ...result, file: job.outputFile } : result) };
+      if (!result.ok) console.warn(`  skipped ${job.file.libraryName}: ${result.reason}`);
+      if (done % 25 === 0 || done === jobs.length) {
+        console.log(`  converted ${done} of ${jobs.length} in ${Math.round((Date.now() - started) / 1000)} s`);
+        // Saved as it goes, so an interrupted run keeps its finished blocks.
+        mkdirSync(dirname(cachePath), { recursive: true });
+        writeFileSync(cachePath, JSON.stringify(cache));
+      }
+    }
+  });
 }
 
 // The classic grid version of a catalog entry, in the form of an alternate.
@@ -308,14 +419,60 @@ export function classicGridAlternate(entry, result) {
   };
 }
 
+function measurementsPath(library) {
+  return join(library, '.cache', 'measurements.json');
+}
+
 // Builds or updates the library in `library` from the STL files and PDFs in `source`.
 // With `copy`, the STL files and PDFs are copied into the library; otherwise the
 // library gets a file map that points at them in `source`.
-export async function buildLibrary({ source, library, copy = false, pictures: forcePictures = false, dryRun = false }) {
+//
+// The catalog is written as soon as the files are listed, so the page can show
+// it, and written again after each slow step that changes it:
+//   1. Converting XL blocks whose classic grid result is not known yet.
+//   2. Finding pictures with text recognition, for PDFs without stored positions.
+//   3. With `copy`, cutting the pictures from the stored positions.
+//   4. Reading the files whose measurements came from the stored measurements,
+//      and fixing the catalog when one differs.
+// Without `copy`, the server makes the missing pictures and classic grid blocks
+// when the page asks for them (see on-demand.js).
+export async function buildLibrary({ source, library, copy = false, pictures: forcePictures = false, dryRun = false, stored = loadStoredMeasurements(), positionsDir }) {
   mkdirSync(library, { recursive: true });
+  const options = { source, library, copy, dryRun, stored, positionsDir, forcePictures: false };
+  let work = await writeCatalog({ ...options, forcePictures });
 
+  const convert = async () => {
+    if (work.classicJobs.length === 0) return;
+    if (dryRun) {
+      console.log(`  dry run: ${work.classicJobs.length} XL blocks not converted`);
+      return;
+    }
+    await runConversions(work.classicJobs, library);
+    work = await writeCatalog(options);
+  };
+
+  await convert();
+  if (work.needVision.length > 0 && runVision(work.needVision, work.pdfFor, library)) work = await writeCatalog(options);
+  if (copy && !dryRun && work.toCut.length > 0) {
+    console.log('Cutting pictures from the stored picture positions');
+    for (const set of work.toCut) {
+      const result = picturesFromPositions(loadPositions(set, positionsDir), work.pdfFor.get(set.code), join(library, 'sets', set.slug, 'images'));
+      console.log(`  ${set.code}: ${result.ok ? `${result.count} pictures` : result.reason}`);
+    }
+    work = await writeCatalog(options);
+  }
+  if (verifyMeasurements(source, measurementsPath(library)) > 0) {
+    work = await writeCatalog(options);
+    await convert();
+  }
+  work.report();
+}
+
+// Writes catalog.json and on-demand.json from what is known now.
+// Returns the slow work that is left: { toCut, needVision, classicJobs, pdfFor, report }.
+async function writeCatalog({ source, library, copy, dryRun, stored, positionsDir, forcePictures }) {
   console.log('Measuring STL files');
-  const measured = measureAll(source, findFiles(source, /\.stl$/i), join(library, '.cache', 'measurements.json'));
+  const measured = measureAll(source, findFiles(source, /\.stl$/i), measurementsPath(library), stored);
   const files = resolveDuplicates(measured);
   console.log(`  ${measured.length} files, ${files.length} distinct models`);
 
@@ -344,11 +501,12 @@ export async function buildLibrary({ source, library, copy = false, pictures: fo
   // A library with copies must not keep an old map, which would win over the copies.
   const mapPath = join(library, FILE_MAP_NAME);
   if (copy) rmSync(mapPath, { force: true });
-  else writeFileSync(mapPath, JSON.stringify(fileMapFor(source, files, pdfs)));
+  else writeFileAtomic(mapPath, JSON.stringify(fileMapFor(source, files, pdfs)));
   const hasPdf = (set) => (copy ? existsSync(join(library, libraryPdfPath(set))) : pdfFor.has(set.code));
 
-  console.log('Matching pictures');
-  const pictures = extractPictures(pdfFor, library, forcePictures);
+  console.log('Listing pictures');
+  const listed = listPictures(pdfFor, library, { force: forcePictures, positionsDir });
+  const pictures = listed.pictures;
   const models = files.map((file) => ({
     key: file.libraryPath,
     set: file.parsed.set,
@@ -402,15 +560,16 @@ export async function buildLibrary({ source, library, copy = false, pictures: fo
     entries.push({ ...entry, set: of, variant: label, alternates: [] });
   }
 
-  console.log('Converting XL blocks for the classic grid');
-  const classicResults = await convertXlBlocks(files, library, dryRun);
+  const { results: classicResults, jobs: classicJobs } = planClassicGrid(files, library, { copy, storedResults: storedClassicResults(stored), cache: readClassicCache(library) });
   const classicAlternates = [];
+  const classicSources = {};
   for (const entry of entries) {
     const result = classicResults.get(entry.file);
     if (!result?.ok) continue;
     const alternate = classicGridAlternate(entry, result);
     entry.alternates.push(alternate);
     classicAlternates.push(alternate);
+    classicSources[alternate.file] = files.find((file) => file.libraryPath === entry.file).path;
   }
 
   // Sets appear in the order of SETS, with the basics last.
@@ -453,10 +612,23 @@ export async function buildLibrary({ source, library, copy = false, pictures: fo
     heights: HEIGHTS.map(({ id, label, maxMm }) => ({ id, label, maxMm: Number.isFinite(maxMm) ? maxMm : null })),
     models: entries
   };
-  writeFileSync(join(library, 'catalog.json'), JSON.stringify(catalog));
+  writeFileAtomic(join(library, 'catalog.json'), JSON.stringify(catalog));
 
+  // How the server makes the pictures and classic grid blocks that are not in the library yet.
+  // Only the pictures of models in the catalog are listed.
+  const used = new Set([...entries, ...alternates].map((entry) => entry.picture).filter(Boolean));
+  const onDemandPictures = Object.fromEntries(Object.entries(listed.onDemand).filter(([path]) => used.has(path)));
+  mkdirSync(join(library, '.cache'), { recursive: true });
+  writeFileAtomic(join(library, ON_DEMAND_FILE), JSON.stringify({ pictures: onDemandPictures, classic: classicSources }));
+  console.log(`Wrote catalog.json: ${entries.length} models`);
+
+  return { toCut: listed.toCut, needVision: listed.needVision, classicJobs, pdfFor, report: () => report(entries, alternates, classicAlternates, catalog) };
+}
+
+// Prints how many models each set has, and how many have no picture.
+function report(entries, alternates, classicAlternates, catalog) {
   const withPicture = entries.filter((entry) => entry.picture).length;
-  console.log(`Wrote catalog.json: ${entries.length} models, ${withPicture} with pictures`);
+  console.log(`The catalog has ${entries.length} models, ${withPicture} with pictures`);
   for (const set of catalog.sets) {
     const missing = entries.filter((entry) => entry.set === set.code && !entry.picture).length;
     console.log(`  ${set.code.padEnd(4)} ${String(set.count).padStart(4)} models, ${missing} without a picture`);

@@ -4,14 +4,26 @@
 
   let { model, set, queued, onview, ontoggle } = $props();
   const code = $derived(modelCode(model));
+  // The picture that has finished loading, so a card that gets a new model shows the box again.
+  let loadedPicture = $state(null);
+  const pictureLoaded = $derived(!!model.picture && loadedPicture === model.picture);
 </script>
 
 <article class="card" class:queued>
   <button class="card-picture" type="button" onclick={onview} aria-label={`View ${model.name} in 3D`}>
-    {#if model.picture}
-      <img src={libraryUrl(model.picture)} alt="" loading="lazy" decoding="async" />
-    {:else}
+    <!-- The drawn box shows until the picture loads. The local server may cut the picture when it is first asked for. -->
+    {#if !pictureLoaded}
       <Placeholder {model} />
+    {/if}
+    {#if model.picture}
+      <img
+        class:loading={!pictureLoaded}
+        src={libraryUrl(model.picture)}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onload={() => (loadedPicture = model.picture)}
+      />
     {/if}
     <span class="view-hint">View in 3D</span>
   </button>

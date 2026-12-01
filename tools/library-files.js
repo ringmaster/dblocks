@@ -52,7 +52,8 @@ export function createLibraryResolver() {
       return isInside(file, map.source) ? file : null;
     }
     const file = resolve(libraryDir, libraryPath);
-    if (!isInside(file, libraryDir) || file === resolve(libraryDir, FILE_MAP_NAME)) return null;
+    // The map and the caches name folders on this computer, so they are not served.
+    if (!isInside(file, libraryDir) || file === resolve(libraryDir, FILE_MAP_NAME) || isInside(file, resolve(libraryDir, '.cache'))) return null;
     return file;
   };
 }

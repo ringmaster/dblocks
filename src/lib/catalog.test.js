@@ -9,6 +9,7 @@ import {
   filtersToHash,
   formatBytes,
   indexModels,
+  isClassicGrid,
   indexVersions,
   libraryUrl,
   modelCode,
@@ -224,5 +225,14 @@ describe('versions', () => {
     const list = indexModels([obelisk, plain], [{ code: 'HG', name: 'The Haunted Graveyard' }]);
     expect(ids(filterModels(list, { ...emptyFilters(), text: 'HG2-035' }))).toEqual(['hg-035-obelisk']);
     expect(ids(filterModels(list, { ...emptyFilters(), text: 'non-denominational' }))).toEqual(['hg-035-obelisk']);
+  });
+});
+
+describe('isClassicGrid', () => {
+  it('is true only for the classic grid version of an XL block', () => {
+    expect(isClassicGrid({ set: 'CD', versionSet: 'CLASSIC' })).toBe(true);
+    expect(isClassicGrid({ set: 'CLASSIC' })).toBe(true);
+    expect(isClassicGrid({ set: 'CD', versionSet: 'CD' })).toBe(false);
+    expect(isClassicGrid({ set: 'HG', versionSet: 'HG2' })).toBe(false);
   });
 });

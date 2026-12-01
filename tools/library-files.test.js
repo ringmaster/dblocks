@@ -43,6 +43,12 @@ describe('createLibraryResolver security', () => {
     expect(resolveFile(library, FILE_MAP_NAME)).toBeNull();
   });
 
+  it('does not serve the caches, which name folders on this computer', () => {
+    for (const path of ['.cache/on-demand.json', '.cache/measurements.json', '.cache/../.cache/classic-grid.json']) {
+      expect(resolveFile(library, path)).toBeNull();
+    }
+  });
+
   it('ignores inherited keys such as constructor', () => {
     writeMap({ source, files: {} });
     expect(resolveFile(library, 'constructor')).toBe(join(library, 'constructor'));

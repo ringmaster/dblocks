@@ -3,7 +3,7 @@
   // The STL is fetched here (so a progress bar can be shown) and then handed
   // to Online 3D Viewer as a File.
   import { onMount } from 'svelte';
-  import { fileNameOf, formatBytes, formatSize, libraryUrl, modelCode } from '../lib/catalog.js';
+  import { fileNameOf, formatBytes, formatSize, isClassicGrid, libraryUrl, modelCode } from '../lib/catalog.js';
   import { createViewer } from '../lib/viewer.js';
 
   // `versions` lists every version of this block (see versionsOf). `onversion`
@@ -13,6 +13,10 @@
   let viewerElement = $state(null);
   let status = $state('loading'); // 'loading' | 'ready' | 'error'
   let progress = $state(0);
+  // True while the local server makes a classic grid block it has not made before.
+  let caching = $state(false);
+  // How long the server may take to answer before the page says it is making the file.
+  const CACHING_DELAY_MS = 400;
   let errorText = $state('');
   let showPicture = $state(false);
   let view = null; // from createViewer
@@ -55,8 +59,12 @@
     status = 'loading';
     progress = 0;
     errorText = '';
+    caching = false;
+    const cachingTimer = isClassicGrid(current) ? setTimeout(() => (caching = true), CACHING_DELAY_MS) : null;
     try {
       const response = await fetch(libraryUrl(current.file), { signal: controller.signal });
+      clearTimeout(cachingTimer);
+      caching = false;
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const reader = response.body.getReader();
       const chunks = [];
@@ -71,6 +79,8 @@
       if (controller.signal.aborted) return;
       view.show(chunks, fileNameOf(current));
     } catch (error) {
+      clearTimeout(cachingTimer);
+      caching = false;
       if (error.name === 'AbortError') return;
       status = 'error';
       errorText = `The STL file could not be downloaded (${error.message}).`;
@@ -94,7 +104,11 @@
       <div class="viewer-canvas" bind:this={viewerElement}></div>
       {#if status === 'loading'}
         <div class="viewer-status">
-          <p>Loading {formatBytes(model.bytes)}…</p>
+          {#if caching}
+            <p>Please wait, caching rendered classic base...</p>
+          {:else}
+            <p>Loading {formatBytes(model.bytes)}…</p>
+          {/if}
           <div class="progress"><span style:width="{Math.round(progress * 100)}%"></span></div>
         </div>
       {:else if status === 'error'}

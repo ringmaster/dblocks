@@ -1,0 +1,2663 @@
+{
+ "set": "MT1",
+ "pdf": {
+  "name": "MT1-PDF V2.pdf",
+  "bytes": 16395363,
+  "sha256": "21cad72688b7f0729626d72c322f5a228d794c3d55975ed446f02cadbf018b72"
+ },
+ "pages": [
+  {
+   "image": "d6028c3b3b1b8b9c573931768271f161ebcc3f20b2d58242a1fab50069962ba2",
+   "page": 1
+  },
+  {
+   "image": "f0a6a98630396604fd43a40231fef2307972365d9afd1e3d2bcaa280f3f2a9db",
+   "page": 2
+  },
+  {
+   "image": "c138982aa07dc4db8e736583c7a9b328de43d779efb339bfddabe1e5f69ddb6a",
+   "page": 3
+  },
+  {
+   "image": "02f596c0b30f47954157ee0cc568a5f8bfe1c84986efe216be618716abf3d628",
+   "page": 4
+  },
+  {
+   "image": "e9ce10b424e7f19043c467e8ba1532190c2a7bce0bd336a9c357af8d10649c6a",
+   "page": 5
+  },
+  {
+   "image": "5615b1f5a58dfc5d8bad95451b57b6a8230031af7ebc6761089d47340f971796",
+   "page": 6
+  },
+  {
+   "image": "92d1dfcd5c38d60f9fd43655d39da9805a0dc1e1d2449a129f2a6c891ff3c889",
+   "page": 7
+  },
+  {
+   "image": "922b1569ea3ec07729f083b77cd002852d36283123bafc7d7b7f362f4f9d2fec",
+   "page": 8
+  },
+  {
+   "image": "f74b65ce5610b592b6f2063d71585af599eda74f608856728e512f2aac802932",
+   "page": 9
+  },
+  {
+   "image": "50e5329b2430e5a489e375be47b74faca26125f9230a5c08dd82ffc379cbb29d",
+   "page": 10
+  },
+  {
+   "image": "3c6f3f7e699bfee8dbef55a2ff6ac687db0413b17adfed6000fd979620d99eac",
+   "page": 11
+  },
+  {
+   "image": "afb57ef57169246ee56984680fec32dd83c38a343bc6ab0b2aa01b0df7578e6f",
+   "page": 12
+  },
+  {
+   "image": "fcadc06512243b04808a77d9f78ca9a16bd3e2bb5db9b812567a1cf252550a78",
+   "page": 13
+  },
+  {
+   "image": "3bcb1517164e4063f17b8d04b864b8ccbccd9453998e72cb8fa5d5b2821282ed",
+   "page": 14
+  },
+  {
+   "image": "4a8208c2913b25a7ed75f40c48fb600b925ed18a5cca943536ff0b0a88511fc1",
+   "page": 15
+  },
+  {
+   "image": "6b550a157f8736eace7e637dc52271a1e4726b7b058033c33aa5eca779c45544",
+   "page": 16
+  },
+  {
+   "image": "37edab6e63b471ccb88aa3990c569ceddbacbb950fcfbb714ca0ac825758d460",
+   "page": 17
+  },
+  {
+   "image": "dd42faf5cae82f5bcd7f6d255d9b696b1403ff34e5312c9439d41209d5b3a9b3",
+   "page": 18
+  },
+  {
+   "image": "e625cf193501fb14b31783451a4af34deef5b10633d34ce044ba068be85c72bc",
+   "page": 19
+  },
+  {
+   "image": "d1254ae5e8dbbb6fda9eaa36802ad383ca29b1704887027879e0c1834149f0fe",
+   "page": 20
+  },
+  {
+   "image": "c82490d212213aced01a54ecc77a8c57bf854ed0daca0dfba5657e810dad0669",
+   "page": 21
+  },
+  {
+   "image": "2c2854f5122a6d479698e8c18dae407f9db4fb7e1493c9916fbd01ee7e7cc013",
+   "page": 22
+  },
+  {
+   "image": "682a75512630894b6f776497d1eab809d5dc5c101aec9a311f2d49366d5b9653",
+   "page": 23
+  },
+  {
+   "image": "c2850507e8f7f4547ef4d557703b5a99c5fb6b612d25906a39d0fcbfb0713248",
+   "page": 24
+  },
+  {
+   "image": "3909c2a31dd00470e850247d9baffa1d038c242c68367e2344ad750872099916",
+   "page": 25
+  },
+  {
+   "image": "8b8f6a4c1fc9a0336428d4e40d69c309fd832cdbd298da705b66210efbe5387b",
+   "page": 26
+  },
+  {
+   "image": "f161cb38dd0cb2665de95670e614a1e116d870b21cf5697d3c08d877681b2741",
+   "page": 27
+  },
+  {
+   "image": "f2c2cb58c7d95568359abbf8544e4aade70509d3ab57c23b5e14f9f6dd243888",
+   "page": 28
+  },
+  {
+   "image": "3438c1caca20e28004120d1aee613472cf5ba03bdda5fdad859feccf2b2b07e7",
+   "page": 29
+  },
+  {
+   "image": "17be0e52f9c2923a74f9df11ac013b48ac8b44e4925a4224865b79291782314d",
+   "page": 30
+  },
+  {
+   "image": "777636982d04e675cc7f618877b3dee600832175a1c1ed9389061bc21c521d7c",
+   "page": 31
+  }
+ ],
+ "pictures": [
+  {
+   "caption": "Pavement 1",
+   "crop": [
+    0.041667,
+    0.129666,
+    0.255556,
+    0.149312
+   ],
+   "file": "001.jpg",
+   "hide": [],
+   "number": "001",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground 1 Corner",
+   "crop": [
+    0.058333,
+    0.436149,
+    0.255556,
+    0.149312
+   ],
+   "file": "004.jpg",
+   "hide": [],
+   "number": "004",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground 4 Corners",
+   "crop": [
+    0.063889,
+    0.756385,
+    0.255556,
+    0.149312
+   ],
+   "file": "007.jpg",
+   "hide": [],
+   "number": "007",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Pavement 2",
+   "crop": [
+    0.375,
+    0.133595,
+    0.258333,
+    0.149312
+   ],
+   "file": "002.jpg",
+   "hide": [],
+   "number": "002",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground 2 Corners",
+   "crop": [
+    0.377778,
+    0.438114,
+    0.255556,
+    0.149312
+   ],
+   "file": "005.jpg",
+   "hide": [],
+   "number": "005",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground Straight 1",
+   "crop": [
+    0.361111,
+    0.75442,
+    0.255556,
+    0.151277
+   ],
+   "file": "008.jpg",
+   "hide": [],
+   "number": "008",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground",
+   "crop": [
+    0.694444,
+    0.137525,
+    0.255556,
+    0.141454
+   ],
+   "file": "003.jpg",
+   "hide": [],
+   "number": "003",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground 3 Corners",
+   "crop": [
+    0.686111,
+    0.438114,
+    0.255556,
+    0.149312
+   ],
+   "file": "006.jpg",
+   "hide": [],
+   "number": "006",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground Straight 2",
+   "crop": [
+    0.686111,
+    0.756385,
+    0.255556,
+    0.149312
+   ],
+   "file": "009.jpg",
+   "hide": [],
+   "number": "009",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Ground Angle",
+   "crop": [
+    0.069444,
+    0.08055,
+    0.258333,
+    0.151277
+   ],
+   "file": "010.jpg",
+   "hide": [],
+   "number": "010",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Path Straight",
+   "crop": [
+    0.383333,
+    0.082515,
+    0.255556,
+    0.149312
+   ],
+   "file": "011.jpg",
+   "hide": [],
+   "number": "011",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Path Angle",
+   "crop": [
+    0.680556,
+    0.082515,
+    0.255556,
+    0.151277
+   ],
+   "file": "012.jpg",
+   "hide": [],
+   "number": "012",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Path End",
+   "crop": [
+    0.069444,
+    0.355599,
+    0.255556,
+    0.149312
+   ],
+   "file": "013.jpg",
+   "hide": [],
+   "number": "013",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Wood",
+   "crop": [
+    0.383333,
+    0.355599,
+    0.255556,
+    0.153242
+   ],
+   "file": "014.jpg",
+   "hide": [],
+   "number": "014",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Wood Cross",
+   "crop": [
+    0.697222,
+    0.361493,
+    0.261111,
+    0.155206
+   ],
+   "file": "015.jpg",
+   "hide": [],
+   "number": "015",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Light On",
+   "crop": [
+    0.055556,
+    0.583497,
+    0.258333,
+    0.333988
+   ],
+   "file": "016.jpg",
+   "hide": [],
+   "number": "016",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Light Off",
+   "crop": [
+    0.361111,
+    0.601179,
+    0.258333,
+    0.316306
+   ],
+   "file": "017.jpg",
+   "hide": [],
+   "number": "017",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Wooden Arch",
+   "crop": [
+    0.680556,
+    0.563851,
+    0.277778,
+    0.375246
+   ],
+   "file": "018.jpg",
+   "hide": [],
+   "number": "018",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Wooden crates 1",
+   "crop": [
+    0.066667,
+    0.084479,
+    0.258333,
+    0.227898
+   ],
+   "file": "019.jpg",
+   "hide": [],
+   "number": "019",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Wooden crates 2",
+   "crop": [
+    0.394444,
+    0.10609,
+    0.258333,
+    0.210216
+   ],
+   "file": "020.jpg",
+   "hide": [],
+   "number": "020",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Wooden crates 3",
+   "crop": [
+    0.694444,
+    0.10609,
+    0.258333,
+    0.210216
+   ],
+   "file": "021.jpg",
+   "hide": [],
+   "number": "021",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Wooden crates 4",
+   "crop": [
+    0.044444,
+    0.408644,
+    0.258333,
+    0.21611
+   ],
+   "file": "022.jpg",
+   "hide": [],
+   "number": "022",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Wooden Plank",
+   "crop": [
+    0.372222,
+    0.445972,
+    0.258333,
+    0.178782
+   ],
+   "file": "023.jpg",
+   "hide": [],
+   "number": "023",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Potions",
+   "crop": [
+    0.683333,
+    0.424361,
+    0.258333,
+    0.200393
+   ],
+   "file": "024.jpg",
+   "hide": [],
+   "number": "024",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Food",
+   "crop": [
+    0.044444,
+    0.748527,
+    0.258333,
+    0.182711
+   ],
+   "file": "025.jpg",
+   "hide": [],
+   "number": "025",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Rare Spices",
+   "crop": [
+    0.344444,
+    0.75835,
+    0.258333,
+    0.176817
+   ],
+   "file": "026.jpg",
+   "hide": [],
+   "number": "026",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Breads",
+   "crop": [
+    0.669444,
+    0.752456,
+    0.261111,
+    0.178782
+   ],
+   "file": "027.jpg",
+   "hide": [],
+   "number": "027",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Potion Market",
+   "crop": [
+    0.194444,
+    0.084479,
+    0.263889,
+    0.343811
+   ],
+   "file": "028.jpg",
+   "hide": [],
+   "number": "028",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Food Market",
+   "crop": [
+    0.566667,
+    0.121807,
+    0.263889,
+    0.306483
+   ],
+   "file": "029.jpg",
+   "hide": [],
+   "number": "029",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Rare Spice Market",
+   "crop": [
+    0.172222,
+    0.555992,
+    0.269444,
+    0.298625
+   ],
+   "file": "030.jpg",
+   "hide": [],
+   "number": "030",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Bread Market",
+   "crop": [
+    0.566667,
+    0.550098,
+    0.263889,
+    0.306483
+   ],
+   "file": "031.jpg",
+   "hide": [],
+   "number": "031",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Water",
+   "crop": [
+    0.033333,
+    0.092338,
+    0.494444,
+    0.385069
+   ],
+   "file": "032.jpg",
+   "hide": [],
+   "number": "032",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Empty",
+   "crop": [
+    0.491667,
+    0.072692,
+    0.494444,
+    0.387033
+   ],
+   "file": "033.jpg",
+   "hide": [],
+   "number": "033",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Tavern Sign",
+   "crop": [
+    0.244444,
+    0.520629,
+    0.511111,
+    0.459725
+   ],
+   "file": "034.jpg",
+   "hide": [
+    {
+     "box": [
+      0.126586,
+      0.505303,
+      0.254016,
+      0.022825
+     ],
+     "sample": [
+      0.126389,
+      0.504912
+     ]
+    },
+    {
+     "box": [
+      0.611185,
+      0.505303,
+      0.256069,
+      0.025732
+     ],
+     "sample": [
+      0.611111,
+      0.504912
+     ]
+    },
+    {
+     "box": [
+      0.438701,
+      0.951375,
+      0.210894,
+      0.026031
+     ],
+     "sample": [
+      0.438194,
+      0.951375
+     ]
+    }
+   ],
+   "number": "034",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Wall 1",
+   "crop": [
+    0.072222,
+    0.039293,
+    0.263889,
+    0.239686
+   ],
+   "file": "035.jpg",
+   "hide": [],
+   "number": "035",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Angle",
+   "crop": [
+    0.066667,
+    0.349705,
+    0.272222,
+    0.237721
+   ],
+   "file": "038.jpg",
+   "hide": [],
+   "number": "038",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Window",
+   "crop": [
+    0.055556,
+    0.646365,
+    0.261111,
+    0.304519
+   ],
+   "file": "041.jpg",
+   "hide": [
+    {
+     "box": [
+      0.089625,
+      0.948617,
+      0.15956,
+      0.024278
+     ],
+     "sample": [
+      0.089583,
+      0.948428
+     ]
+    }
+   ],
+   "number": "041",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Wall 2",
+   "crop": [
+    0.375,
+    0.039293,
+    0.263889,
+    0.239686
+   ],
+   "file": "036.jpg",
+   "hide": [],
+   "number": "036",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Wall Light",
+   "crop": [
+    0.4,
+    0.328094,
+    0.263889,
+    0.278978
+   ],
+   "file": "039.jpg",
+   "hide": [],
+   "number": "039",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Door 1",
+   "crop": [
+    0.388889,
+    0.660118,
+    0.263889,
+    0.308448
+   ],
+   "file": "042.jpg",
+   "hide": [],
+   "number": "042",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Wall 3",
+   "crop": [
+    0.680556,
+    0.039293,
+    0.263889,
+    0.239686
+   ],
+   "file": "037.jpg",
+   "hide": [],
+   "number": "037",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Window",
+   "crop": [
+    0.7,
+    0.306483,
+    0.261111,
+    0.304519
+   ],
+   "file": "040.jpg",
+   "hide": [
+    {
+     "box": [
+      0.744476,
+      0.283768,
+      0.139384,
+      0.025487
+     ],
+     "sample": [
+      0.744444,
+      0.283399
+     ]
+    }
+   ],
+   "number": "040",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Door 2",
+   "crop": [
+    0.697222,
+    0.658153,
+    0.263889,
+    0.308448
+   ],
+   "file": "043.jpg",
+   "hide": [
+    {
+     "box": [
+      0.76299,
+      0.63562,
+      0.141371,
+      0.025272
+     ],
+     "sample": [
+      0.7625,
+      0.63556
+     ]
+    }
+   ],
+   "number": "043",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Bar Empty",
+   "crop": [
+    0.055556,
+    0.086444,
+    0.263889,
+    0.180747
+   ],
+   "file": "044.jpg",
+   "hide": [],
+   "number": "044",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Bar Plates",
+   "crop": [
+    0.361111,
+    0.088409,
+    0.263889,
+    0.180747
+   ],
+   "file": "045.jpg",
+   "hide": [],
+   "number": "045",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Bare Shield",
+   "crop": [
+    0.697222,
+    0.086444,
+    0.261111,
+    0.182711
+   ],
+   "file": "046.jpg",
+   "hide": [],
+   "number": "046",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar Empty",
+   "crop": [
+    0.069444,
+    0.337917,
+    0.261111,
+    0.249509
+   ],
+   "file": "047.jpg",
+   "hide": [],
+   "number": "047",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar Bottle",
+   "crop": [
+    0.372222,
+    0.333988,
+    0.261111,
+    0.249509
+   ],
+   "file": "048.jpg",
+   "hide": [],
+   "number": "048",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar Tablecloth",
+   "crop": [
+    0.672222,
+    0.337917,
+    0.263889,
+    0.249509
+   ],
+   "file": "049.jpg",
+   "hide": [],
+   "number": "049",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Bar Angle Empty",
+   "crop": [
+    0.069444,
+    0.721022,
+    0.263889,
+    0.196464
+   ],
+   "file": "050.jpg",
+   "hide": [],
+   "number": "050",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Bar Angle Plates",
+   "crop": [
+    0.366667,
+    0.722986,
+    0.263889,
+    0.196464
+   ],
+   "file": "051.jpg",
+   "hide": [],
+   "number": "051",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Bar Angle Barrel",
+   "crop": [
+    0.672222,
+    0.701375,
+    0.263889,
+    0.218075
+   ],
+   "file": "052.jpg",
+   "hide": [],
+   "number": "052",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar",
+   "crop": [
+    0.061111,
+    0.031434,
+    0.263889,
+    0.269155
+   ],
+   "file": "053.jpg",
+   "hide": [],
+   "number": "053",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar",
+   "crop": [
+    0.372222,
+    0.031434,
+    0.263889,
+    0.269155
+   ],
+   "file": "054.jpg",
+   "hide": [],
+   "number": "054",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bar",
+   "crop": [
+    0.675,
+    0.031434,
+    0.263889,
+    0.269155
+   ],
+   "file": "055.jpg",
+   "hide": [],
+   "number": "055",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Bar Stool",
+   "crop": [
+    0.052778,
+    0.428291,
+    0.261111,
+    0.172888
+   ],
+   "file": "056.jpg",
+   "hide": [],
+   "number": "056",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Stool",
+   "crop": [
+    0.369444,
+    0.422397,
+    0.261111,
+    0.172888
+   ],
+   "file": "057.jpg",
+   "hide": [],
+   "number": "057",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Chair",
+   "crop": [
+    0.661111,
+    0.422397,
+    0.261111,
+    0.172888
+   ],
+   "file": "058.jpg",
+   "hide": [],
+   "number": "058",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Chair Horns",
+   "crop": [
+    0.052778,
+    0.734774,
+    0.261111,
+    0.19057
+   ],
+   "file": "059.jpg",
+   "hide": [],
+   "number": "059",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Table Empty",
+   "crop": [
+    0.355556,
+    0.730845,
+    0.258333,
+    0.200393
+   ],
+   "file": "060.jpg",
+   "hide": [],
+   "number": "060",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Table Food",
+   "crop": [
+    0.666667,
+    0.726916,
+    0.261111,
+    0.204322
+   ],
+   "file": "061.jpg",
+   "hide": [],
+   "number": "061",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Tabel Drink 1",
+   "crop": [
+    0.072222,
+    0.041257,
+    0.261111,
+    0.206287
+   ],
+   "file": "062.jpg",
+   "hide": [],
+   "number": "062",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Table Drink 2",
+   "crop": [
+    0.391667,
+    0.041257,
+    0.261111,
+    0.212181
+   ],
+   "file": "063.jpg",
+   "hide": [],
+   "number": "063",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Little Barrels",
+   "crop": [
+    0.055556,
+    0.381139,
+    0.263889,
+    0.243615
+   ],
+   "file": "065.jpg",
+   "hide": [],
+   "number": "065",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Pig Fireplace",
+   "crop": [
+    0.391667,
+    0.294695,
+    0.263889,
+    0.330059
+   ],
+   "file": "066.jpg",
+   "hide": [],
+   "number": "066",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Buffet",
+   "crop": [
+    0.072222,
+    0.669941,
+    0.255556,
+    0.300589
+   ],
+   "file": "068.jpg",
+   "hide": [],
+   "number": "068",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Chandelier On",
+   "crop": [
+    0.377778,
+    0.646365,
+    0.252778,
+    0.324165
+   ],
+   "file": "069.jpg",
+   "hide": [
+    {
+     "box": [
+      0.405846,
+      0.624263,
+      0.229375,
+      0.026031
+     ],
+     "sample": [
+      0.405556,
+      0.623772
+     ]
+    }
+   ],
+   "number": "069",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Big Barrel",
+   "crop": [
+    0.702778,
+    0.015717,
+    0.263889,
+    0.237721
+   ],
+   "file": "064.jpg",
+   "hide": [],
+   "number": "064",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Skull Fireplace",
+   "crop": [
+    0.702778,
+    0.288802,
+    0.263889,
+    0.335953
+   ],
+   "file": "067.jpg",
+   "hide": [],
+   "number": "067",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Chandelier Off",
+   "crop": [
+    0.680556,
+    0.656189,
+    0.252778,
+    0.314342
+   ],
+   "file": "070.jpg",
+   "hide": [],
+   "number": "070",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Trap Closed",
+   "crop": [
+    0.052778,
+    0.074656,
+    0.261111,
+    0.172888
+   ],
+   "file": "071.jpg",
+   "hide": [],
+   "number": "071",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Trap Opened",
+   "crop": [
+    0.369444,
+    0.045187,
+    0.261111,
+    0.208251
+   ],
+   "file": "072.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Bath Empty",
+   "crop": [
+    0.686111,
+    0.068762,
+    0.261111,
+    0.184676
+   ],
+   "file": "073.jpg",
+   "hide": [],
+   "number": "073",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Bath Water",
+   "crop": [
+    0.055556,
+    0.418468,
+    0.258333,
+    0.184676
+   ],
+   "file": "074.jpg",
+   "hide": [],
+   "number": "074",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Bath Objets",
+   "crop": [
+    0.369444,
+    0.37721,
+    0.272222,
+    0.237721
+   ],
+   "file": "075.jpg",
+   "hide": [],
+   "number": "075",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Wardrobe",
+   "crop": [
+    0.694444,
+    0.306483,
+    0.263889,
+    0.318271
+   ],
+   "file": "076.jpg",
+   "hide": [
+    {
+     "box": [
+      0.724122,
+      0.621582,
+      0.186254,
+      0.024278
+     ],
+     "sample": [
+      0.723611,
+      0.621316
+     ]
+    }
+   ],
+   "number": "076",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Bed",
+   "crop": [
+    0.086111,
+    0.64833,
+    0.355556,
+    0.306483
+   ],
+   "file": "077.jpg",
+   "hide": [],
+   "number": "077",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Bed Angle",
+   "crop": [
+    0.541667,
+    0.662083,
+    0.427778,
+    0.278978
+   ],
+   "file": "078.jpg",
+   "hide": [],
+   "number": "078",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Stair",
+   "crop": [
+    0.05,
+    0.045187,
+    0.272222,
+    0.304519
+   ],
+   "file": "079.jpg",
+   "hide": [],
+   "number": "079",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Stair Down",
+   "crop": [
+    0.363889,
+    0.119843,
+    0.263889,
+    0.225933
+   ],
+   "file": "080.jpg",
+   "hide": [],
+   "number": "080",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Ladder",
+   "crop": [
+    0.680556,
+    0.015717,
+    0.269444,
+    0.330059
+   ],
+   "file": "081.jpg",
+   "hide": [],
+   "number": "081",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Ladder Down",
+   "crop": [
+    0.063889,
+    0.438114,
+    0.269444,
+    0.237721
+   ],
+   "file": "082.jpg",
+   "hide": [],
+   "number": "082",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Balcony",
+   "crop": [
+    0.380556,
+    0.46169,
+    0.263889,
+    0.225933
+   ],
+   "file": "083.jpg",
+   "hide": [],
+   "number": "083",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Balcony Angle",
+   "crop": [
+    0.680556,
+    0.46169,
+    0.266667,
+    0.225933
+   ],
+   "file": "084.jpg",
+   "hide": [],
+   "number": "084",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Balcony Corridor",
+   "crop": [
+    0.063889,
+    0.719057,
+    0.269444,
+    0.227898
+   ],
+   "file": "085.jpg",
+   "hide": [],
+   "number": "085",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Level",
+   "crop": [
+    0.391667,
+    0.734774,
+    0.261111,
+    0.212181
+   ],
+   "file": "086.jpg",
+   "hide": [],
+   "number": "086",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Tall Ladder",
+   "crop": [
+    0.058333,
+    0.047151,
+    0.283333,
+    0.37721
+   ],
+   "file": "087.jpg",
+   "hide": [],
+   "number": "087",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Ladder Down",
+   "crop": [
+    0.361111,
+    0.060904,
+    0.283333,
+    0.375246
+   ],
+   "file": "088.jpg",
+   "hide": [],
+   "number": "088",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Angle",
+   "crop": [
+    0.669444,
+    0.060904,
+    0.283333,
+    0.375246
+   ],
+   "file": "089.jpg",
+   "hide": [],
+   "number": "089",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Angle Half Wall",
+   "crop": [
+    0.052778,
+    0.546169,
+    0.288889,
+    0.375246
+   ],
+   "file": "090.jpg",
+   "hide": [],
+   "number": "090",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Wall 1",
+   "crop": [
+    0.383333,
+    0.565815,
+    0.272222,
+    0.363458
+   ],
+   "file": "091.jpg",
+   "hide": [],
+   "number": "091",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Wall 2",
+   "crop": [
+    0.680556,
+    0.552063,
+    0.272222,
+    0.363458
+   ],
+   "file": "092.jpg",
+   "hide": [],
+   "number": "092",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Tall Wall 3",
+   "crop": [
+    0.061111,
+    0.078585,
+    0.269444,
+    0.363458
+   ],
+   "file": "093.jpg",
+   "hide": [],
+   "number": "093",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Window",
+   "crop": [
+    0.372222,
+    0.078585,
+    0.272222,
+    0.363458
+   ],
+   "file": "094.jpg",
+   "hide": [],
+   "number": "094",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Window",
+   "crop": [
+    0.694444,
+    0.078585,
+    0.272222,
+    0.363458
+   ],
+   "file": "095.jpg",
+   "hide": [],
+   "number": "095",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Door",
+   "crop": [
+    0.061111,
+    0.530452,
+    0.272222,
+    0.363458
+   ],
+   "file": "096.jpg",
+   "hide": [],
+   "number": "096",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Skull Wall",
+   "crop": [
+    0.383333,
+    0.540275,
+    0.272222,
+    0.361493
+   ],
+   "file": "097.jpg",
+   "hide": [],
+   "number": "097",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Pig Wall",
+   "crop": [
+    0.694444,
+    0.540275,
+    0.272222,
+    0.363458
+   ],
+   "file": "098.jpg",
+   "hide": [],
+   "number": "098",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Tall Pig Fireplace",
+   "crop": [
+    0.063889,
+    0.072692,
+    0.272222,
+    0.363458
+   ],
+   "file": "099.jpg",
+   "hide": [],
+   "number": "099",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Skull Fireplace",
+   "crop": [
+    0.372222,
+    0.068762,
+    0.272222,
+    0.363458
+   ],
+   "file": "100.jpg",
+   "hide": [],
+   "number": "100",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Buffet",
+   "crop": [
+    0.680556,
+    0.068762,
+    0.275,
+    0.363458
+   ],
+   "file": "101.jpg",
+   "hide": [],
+   "number": "101",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Big Barrel",
+   "crop": [
+    0.058333,
+    0.53831,
+    0.272222,
+    0.363458
+   ],
+   "file": "102.jpg",
+   "hide": [],
+   "number": "102",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Little Barrels",
+   "crop": [
+    0.372222,
+    0.546169,
+    0.272222,
+    0.363458
+   ],
+   "file": "103.jpg",
+   "hide": [],
+   "number": "103",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Wall Light",
+   "crop": [
+    0.697222,
+    0.546169,
+    0.272222,
+    0.363458
+   ],
+   "file": "104.jpg",
+   "hide": [],
+   "number": "104",
+   "page": 15,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bath Objects",
+   "crop": [
+    0.036111,
+    0.058939,
+    0.283333,
+    0.37721
+   ],
+   "file": "105.jpg",
+   "hide": [],
+   "number": "105",
+   "page": 16,
+   "section": ""
+  },
+  {
+   "caption": "Tall Wardrobe",
+   "crop": [
+    0.361111,
+    0.062868,
+    0.272222,
+    0.363458
+   ],
+   "file": "106.jpg",
+   "hide": [],
+   "number": "106",
+   "page": 16,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bed",
+   "crop": [
+    0.613889,
+    0.009823,
+    0.366667,
+    0.428291
+   ],
+   "file": "107.jpg",
+   "hide": [],
+   "number": "107",
+   "page": 16,
+   "section": ""
+  },
+  {
+   "caption": "Tall Bed Angle",
+   "crop": [
+    0.069444,
+    0.522593,
+    0.458333,
+    0.414538
+   ],
+   "file": "108.jpg",
+   "hide": [],
+   "number": "108",
+   "page": 16,
+   "section": ""
+  },
+  {
+   "caption": "Roof Ladder Down",
+   "crop": [
+    0.625,
+    0.575639,
+    0.286111,
+    0.337917
+   ],
+   "file": "109.jpg",
+   "hide": [],
+   "number": "109",
+   "page": 16,
+   "section": ""
+  },
+  {
+   "caption": "Roof 1",
+   "crop": [
+    0.066667,
+    0.064833,
+    0.286111,
+    0.404715
+   ],
+   "file": "110.jpg",
+   "hide": [],
+   "number": "110",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof 2",
+   "crop": [
+    0.355556,
+    0.049116,
+    0.286111,
+    0.404715
+   ],
+   "file": "111.jpg",
+   "hide": [],
+   "number": "111",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof Window",
+   "crop": [
+    0.65,
+    0.047151,
+    0.286111,
+    0.40668
+   ],
+   "file": "112.jpg",
+   "hide": [],
+   "number": "112",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof Window",
+   "crop": [
+    0.058333,
+    0.518664,
+    0.283333,
+    0.40275
+   ],
+   "file": "113.jpg",
+   "hide": [],
+   "number": "113",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof Wooden Palnk",
+   "crop": [
+    0.377778,
+    0.51277,
+    0.280556,
+    0.398821
+   ],
+   "file": "114.jpg",
+   "hide": [],
+   "number": "114",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof Hole",
+   "crop": [
+    0.694444,
+    0.51277,
+    0.280556,
+    0.398821
+   ],
+   "file": "115.jpg",
+   "hide": [],
+   "number": "115",
+   "page": 17,
+   "section": ""
+  },
+  {
+   "caption": "Roof Fireplace",
+   "crop": [
+    0.044444,
+    0.015717,
+    0.280556,
+    0.398821
+   ],
+   "file": "116.jpg",
+   "hide": [],
+   "number": "116",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof End Left",
+   "crop": [
+    0.369444,
+    0.007859,
+    0.288889,
+    0.40668
+   ],
+   "file": "117.jpg",
+   "hide": [],
+   "number": "117",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof End Right",
+   "crop": [
+    0.705556,
+    0.02554,
+    0.252778,
+    0.388998
+   ],
+   "file": "118.jpg",
+   "hide": [],
+   "number": "118",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof Angle",
+   "crop": [
+    0.047222,
+    0.544204,
+    0.277778,
+    0.410609
+   ],
+   "file": "119.jpg",
+   "hide": [],
+   "number": "119",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof Angle Flag",
+   "crop": [
+    0.369444,
+    0.442043,
+    0.291667,
+    0.510806
+   ],
+   "file": "120.jpg",
+   "hide": [
+    {
+     "box": [
+      0.397633,
+      0.41945,
+      0.208841,
+      0.024558
+     ],
+     "sample": [
+      0.397222,
+      0.41945
+     ]
+    }
+   ],
+   "number": "120",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof Angle Inverse",
+   "crop": [
+    0.680556,
+    0.548134,
+    0.302778,
+    0.40275
+   ],
+   "file": "121.jpg",
+   "hide": [],
+   "number": "121",
+   "page": 18,
+   "section": ""
+  },
+  {
+   "caption": "Roof Center",
+   "crop": [
+    0.061111,
+    0.02947,
+    0.275,
+    0.43222
+   ],
+   "file": "122.jpg",
+   "hide": [],
+   "number": "122",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Center End",
+   "crop": [
+    0.355556,
+    0.015717,
+    0.288889,
+    0.455796
+   ],
+   "file": "123.jpg",
+   "hide": [],
+   "number": "123",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Center Balcony",
+   "crop": [
+    0.663889,
+    0.017682,
+    0.286111,
+    0.453831
+   ],
+   "file": "124.jpg",
+   "hide": [],
+   "number": "124",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Flat",
+   "crop": [
+    0.061111,
+    0.554028,
+    0.291667,
+    0.396857
+   ],
+   "file": "125.jpg",
+   "hide": [],
+   "number": "125",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Flat Straight",
+   "crop": [
+    0.372222,
+    0.534381,
+    0.294444,
+    0.424361
+   ],
+   "file": "126.jpg",
+   "hide": [
+    {
+     "box": [
+      0.368885,
+      0.955796,
+      0.276603,
+      0.026031
+     ],
+     "sample": [
+      0.36875,
+      0.955796
+     ]
+    }
+   ],
+   "number": "126",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Flat End",
+   "crop": [
+    0.697222,
+    0.534381,
+    0.291667,
+    0.422397
+   ],
+   "file": "127.jpg",
+   "hide": [],
+   "number": "127",
+   "page": 19,
+   "section": ""
+  },
+  {
+   "caption": "Roof Flat Square",
+   "crop": [
+    0.361111,
+    0.037328,
+    0.288889,
+    0.420432
+   ],
+   "file": "128.jpg",
+   "hide": [],
+   "number": "128",
+   "page": 20,
+   "section": ""
+  },
+  {
+   "caption": "Roof Top",
+   "crop": [
+    0.086111,
+    0.48723,
+    0.291667,
+    0.438114
+   ],
+   "file": "129.jpg",
+   "hide": [
+    {
+     "box": [
+      0.368885,
+      0.467512,
+      0.262229,
+      0.025732
+     ],
+     "sample": [
+      0.36875,
+      0.467092
+     ]
+    }
+   ],
+   "number": "129",
+   "page": 20,
+   "section": ""
+  },
+  {
+   "caption": "Roof Top Flag",
+   "crop": [
+    0.633333,
+    0.371316,
+    0.297222,
+    0.569745
+   ],
+   "file": "130.jpg",
+   "hide": [],
+   "number": "130",
+   "page": 20,
+   "section": ""
+  },
+  {
+   "caption": "Roof Flat",
+   "crop": [
+    0.05,
+    0.02554,
+    0.283333,
+    0.40668
+   ],
+   "file": "131.jpg",
+   "hide": [],
+   "number": "131",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Wood Ground Cross",
+   "crop": [
+    0.380556,
+    0.290766,
+    0.238889,
+    0.141454
+   ],
+   "file": "132.jpg",
+   "hide": [],
+   "number": "132",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Big Barrel Angle",
+   "crop": [
+    0.697222,
+    0.212181,
+    0.25,
+    0.220039
+   ],
+   "file": "133.jpg",
+   "hide": [],
+   "number": "133",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Big Barrel",
+   "crop": [
+    0.05,
+    0.559921,
+    0.263889,
+    0.343811
+   ],
+   "file": "134.jpg",
+   "hide": [],
+   "number": "134",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Little Barrels Angle",
+   "crop": [
+    0.380556,
+    0.685658,
+    0.25,
+    0.220039
+   ],
+   "file": "135.jpg",
+   "hide": [],
+   "number": "135",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Little Barrels",
+   "crop": [
+    0.686111,
+    0.559921,
+    0.261111,
+    0.345776
+   ],
+   "file": "136.jpg",
+   "hide": [],
+   "number": "136",
+   "page": 21,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.038889,
+    0.111984,
+    0.247222,
+    0.280943
+   ],
+   "file": "137.jpg",
+   "hide": [],
+   "number": "137",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.372222,
+    0.111984,
+    0.247222,
+    0.280943
+   ],
+   "file": "138.jpg",
+   "hide": [],
+   "number": "138",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.705556,
+    0.115914,
+    0.252778,
+    0.277014
+   ],
+   "file": "139.jpg",
+   "hide": [],
+   "number": "139",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.058333,
+    0.626719,
+    0.247222,
+    0.273084
+   ],
+   "file": "140.jpg",
+   "hide": [],
+   "number": "140",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.352778,
+    0.552063,
+    0.266667,
+    0.347741
+   ],
+   "file": "141.jpg",
+   "hide": [],
+   "number": "141",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.666667,
+    0.552063,
+    0.263889,
+    0.347741
+   ],
+   "file": "142.jpg",
+   "hide": [],
+   "number": "142",
+   "page": 22,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.047222,
+    0.08055,
+    0.258333,
+    0.339882
+   ],
+   "file": "143.jpg",
+   "hide": [],
+   "number": "143",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Small Door Angle",
+   "crop": [
+    0.377778,
+    0.078585,
+    0.263889,
+    0.341847
+   ],
+   "file": "144.jpg",
+   "hide": [],
+   "number": "144",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Fireplace Unlit",
+   "crop": [
+    0.713889,
+    0.119843,
+    0.238889,
+    0.300589
+   ],
+   "file": "145.jpg",
+   "hide": [],
+   "number": "145",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Fireplace Unlit Tall",
+   "crop": [
+    0.058333,
+    0.59332,
+    0.247222,
+    0.328094
+   ],
+   "file": "146.jpg",
+   "hide": [],
+   "number": "146",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Fireplace",
+   "crop": [
+    0.369444,
+    0.62279,
+    0.238889,
+    0.298625
+   ],
+   "file": "147.jpg",
+   "hide": [],
+   "number": "147",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Fireplace Tall",
+   "crop": [
+    0.680556,
+    0.59332,
+    0.25,
+    0.328094
+   ],
+   "file": "148.jpg",
+   "hide": [],
+   "number": "148",
+   "page": 23,
+   "section": ""
+  },
+  {
+   "caption": "Wood Level Grid 1X1",
+   "crop": [
+    0.1,
+    0.086444,
+    0.255556,
+    0.18664
+   ],
+   "file": "711.jpg",
+   "hide": [],
+   "number": "711",
+   "page": 25,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 1X2",
+   "crop": [
+    0.519444,
+    0.043222,
+    0.413889,
+    0.229862
+   ],
+   "file": "712.jpg",
+   "hide": [],
+   "number": "712",
+   "page": 25,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 1X3",
+   "crop": [
+    0.052778,
+    0.388998,
+    0.552778,
+    0.259332
+   ],
+   "file": "713.jpg",
+   "hide": [
+    {
+     "box": [
+      0.453074,
+      0.572163,
+      0.360792,
+      0.024278
+     ],
+     "sample": [
+      0.452778,
+      0.571709
+     ]
+    }
+   ],
+   "number": "713",
+   "page": 25,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 2K2",
+   "crop": [
+    0.430556,
+    0.687623,
+    0.477778,
+    0.282908
+   ],
+   "file": "722.jpg",
+   "hide": [
+    {
+     "box": [
+      0.140959,
+      0.909136,
+      0.364898,
+      0.024558
+     ],
+     "sample": [
+      0.140278,
+      0.909136
+     ]
+    }
+   ],
+   "number": "722",
+   "page": 25,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 2X3",
+   "crop": [
+    0.194444,
+    0.084479,
+    0.613889,
+    0.310413
+   ],
+   "file": "723.jpg",
+   "hide": [],
+   "number": "723",
+   "page": 26,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 3X3",
+   "crop": [
+    0.208333,
+    0.56778,
+    0.622222,
+    0.333988
+   ],
+   "file": "733.jpg",
+   "hide": [],
+   "number": "733",
+   "page": 26,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 3X6",
+   "crop": [
+    0.041667,
+    0.035363,
+    0.913889,
+    0.388998
+   ],
+   "file": "736.jpg",
+   "hide": [
+    {
+     "box": [
+      0.55369,
+      0.355594,
+      0.369005,
+      0.024278
+     ],
+     "sample": [
+      0.553472,
+      0.355108
+     ]
+    }
+   ],
+   "number": "736",
+   "page": 27,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood Level Grid 4X4",
+   "crop": [
+    0.116667,
+    0.510806,
+    0.808333,
+    0.414538
+   ],
+   "file": "744.jpg",
+   "hide": [
+    {
+     "box": [
+      0.516729,
+      0.915029,
+      0.362845,
+      0.024558
+     ],
+     "sample": [
+      0.516667,
+      0.915029
+     ]
+    }
+   ],
+   "number": "744",
+   "page": 27,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood 2 Level Grid 1X1",
+   "crop": [
+    0.1,
+    0.05501,
+    0.261111,
+    0.188605
+   ],
+   "file": "811.jpg",
+   "hide": [],
+   "number": "811",
+   "page": 28,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood 2 Level Grid 1X2",
+   "crop": [
+    0.511111,
+    0.013752,
+    0.411111,
+    0.229862
+   ],
+   "file": "812.jpg",
+   "hide": [],
+   "number": "812",
+   "page": 28,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood 2 Level Grid 2X3",
+   "crop": [
+    0.041667,
+    0.29666,
+    0.619444,
+    0.314342
+   ],
+   "file": "823.jpg",
+   "hide": [
+    {
+     "box": [
+      0.496196,
+      0.538733,
+      0.389539,
+      0.024278
+     ],
+     "sample": [
+      0.495833,
+      0.53831
+     ]
+    }
+   ],
+   "number": "823",
+   "page": 28,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Wood 2 Level Grid 3X3",
+   "crop": [
+    0.183333,
+    0.630648,
+    0.633333,
+    0.333988
+   ],
+   "file": "833.jpg",
+   "hide": [
+    {
+     "box": [
+      0.539317,
+      0.938442,
+      0.391592,
+      0.024278
+     ],
+     "sample": [
+      0.538889,
+      0.938114
+     ]
+    }
+   ],
+   "number": "833",
+   "page": 28,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Rock Level Grid 1X1",
+   "crop": [
+    0.102778,
+    0.08055,
+    0.252778,
+    0.182711
+   ],
+   "file": "911.jpg",
+   "hide": [],
+   "number": "911",
+   "page": 29,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Rock Level Grid 1X3",
+   "crop": [
+    0.075,
+    0.320236,
+    0.541667,
+    0.255403
+   ],
+   "file": "913.jpg",
+   "hide": [
+    {
+     "box": [
+      0.471555,
+      0.515477,
+      0.352578,
+      0.024307
+     ],
+     "sample": [
+      0.471528,
+      0.515226
+     ]
+    }
+   ],
+   "number": "913",
+   "page": 29,
+   "section": "LEVEL GRIDS"
+  },
+  {
+   "caption": "Rock Level Grid 3X3",
+   "crop": [
+    0.063889,
+    0.632613,
+    0.638889,
+    0.341847
+   ],
+   "file": "933.jpg",
+   "hide": [
+    {
+     "box": [
+      0.514676,
+      0.917976,
+      0.360792,
+      0.026031
+     ],
+     "sample": [
+      0.514583,
+      0.917485
+     ]
+    }
+   ],
+   "number": "933",
+   "page": 29,
+   "section": "LEVEL GRIDS"
+  }
+ ]
+}

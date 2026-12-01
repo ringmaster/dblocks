@@ -20,7 +20,9 @@
     filtersToHash,
     indexModels,
     indexVersions,
+    isClassicGrid,
     LIBRARY_URL,
+    libraryUrl,
     versionsOf
   } from './lib/catalog.js';
 
@@ -108,18 +110,24 @@
     }
   }
 
-  // While a library build runs, asks for its progress. When it finishes, loads the new catalog.
+  // While a library build runs, asks for its progress. The build writes the
+  // catalog several times, so each new catalog is loaded as it appears.
+  // When the build finishes, the settings close.
   $effect(() => {
     if (!building) return;
     let timer;
     let stopped = false;
+    let loadedTime = local?.catalogTime ?? null;
     const poll = async () => {
       const next = await fetchStatus();
       if (stopped) return;
       if (next) {
         local = next;
-        if (next.build.status === 'done' && next.hasCatalog) {
+        if (next.hasCatalog && next.catalogTime !== loadedTime) {
+          loadedTime = next.catalogTime;
           await loadCatalog();
+        }
+        if (next.build.status === 'done' && next.hasCatalog) {
           settingsOpen = false;
           return;
         }
@@ -131,6 +139,19 @@
       stopped = true;
       clearTimeout(timer);
     };
+  });
+
+  // The local server makes a classic grid block the first time someone asks for
+  // it. A HEAD request for each queued one starts that early, so the zip does
+  // not wait for each conversion in turn.
+  const prepared = new Set();
+  $effect(() => {
+    if (!local) return;
+    for (const model of cartModels) {
+      if (!isClassicGrid(model) || prepared.has(model.file)) continue;
+      prepared.add(model.file);
+      fetch(libraryUrl(model.file), { method: 'HEAD' }).catch(() => prepared.delete(model.file));
+    }
   });
 
   // Keeps the URL in step with the search, so it can be bookmarked or shared.

@@ -8,7 +8,7 @@ const workerUrl = new URL('./regrid-worker.js', import.meta.url);
 // Converts one block in a new worker. Resolves to the worker's message. A
 // worker that crashes, for example when a very large block runs out of
 // WebAssembly memory, resolves to { ok: false, crashed: true, reason }.
-function convertInWorker(job) {
+export function convertInWorker(job) {
   return new Promise((resolve) => {
     let answered = false;
     const worker = new Worker(workerUrl, { workerData: { sourcePath: job.sourcePath, outputPath: job.outputPath } });

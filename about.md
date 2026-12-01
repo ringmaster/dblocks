@@ -6,15 +6,41 @@ This file holds the details behind the [README](README.md).
 
 `tools/build-library.js` does the following:
 
-1. It reads every STL in the source folder and measures its size and triangle count.
+1. It lists every STL in the source folder and gets its size, triangle count and hash. A file with the same name and size as one in `tools/stored/measurements.json` takes the stored values without being read.
 2. It keeps one copy of byte-identical files. When two different files share a name, the newest keeps the name and the older one is labeled "older version".
 3. It gives each file a path in its set folder, and either copies the file there (`--copy`) or writes the path and the source file to `files.json`. The set comes from the file name prefix, such as `MT1-012-NL-Path Angle.stl`. Files without a known prefix go to `basics`.
    The source folder is read with all its subfolders, so sets unzipped into `ToBuild/<code>/` are included.
-4. It finds each set's PDF by its file name anywhere in the source folder, and runs `tools/extract-pdf-thumbs.swift` on it. That tool reads the captions with macOS Vision text recognition and crops the picture next to each caption.
+4. It finds each set's PDF by its file name anywhere in the source folder, and lists one picture per model from it (see below).
 5. It matches pictures to models by set and number.
-6. It converts each XL block for the classic grid (see below), and writes `catalog.json`.
+6. It finds the classic grid result of each XL block (see below), and writes `catalog.json`. Only the models in the source folder are listed.
+
+Then it does the slow work, and writes `catalog.json` again after each step that changes it:
+
+1. It converts the XL blocks that have no stored or cached classic grid result.
+2. On macOS, it finds the pictures in PDFs that have no stored picture positions.
+3. With `--copy`, it cuts every picture and converts every XL block that has no file yet, so a static server can serve the library.
+4. It reads each file whose stored measurement was used without a matching modified time. When a file differs, it measures it again and updates the catalog.
+
+Without `--copy`, the `npm start` and `npm run dev` servers make each missing picture and classic grid block when the page asks for it (`tools/on-demand.js`).
+The build lists them in `.cache/on-demand.json`, and the server makes only the files listed there.
+All the pictures on one page are cut together. Each job runs in a worker thread, and requests from the page go before the idle work of making the rest.
+A HEAD request makes the file without sending it; the page sends one for each classic grid block in the queue.
 
 The Swift tool needs macOS. The rest of the tooling needs Node 22.12 or later.
+
+### Pictures from the PDFs
+
+Each page of a set PDF is one JPEG image of a grid of models, with a caption under each model.
+
+- `tools/extract-pdf-thumbs.swift` reads the captions with macOS Vision text recognition and crops the picture next to each caption.
+- With `--positions`, it also saves where it found each picture, as fractions of the page size, and the SHA-256 of each page's JPEG image.
+- `npm run stored-data` runs it on every set PDF and saves the result in `tools/stored/pictures/<set>.json`, with the SHA-256 of the PDF.
+- The library build hashes each set PDF. When the hash matches the stored file, `tools/pdf-pictures.js` copies each page's JPEG out of the PDF, decodes it with jpeg-js, and crops the pictures. This works on any system and needs no text recognition.
+- When the hash does not match, the build runs the Swift tool on macOS, or draws footprint boxes elsewhere.
+
+The stored files hold only positions and captions, no picture data.
+`tools/stored/measurements.json` holds only sizes, hashes and conversion results, no model data and no folder names.
+The pictures cut in Node match the Swift ones, but can be a few pixels larger, because the page JPEG has more pixels than the page the Swift tool renders.
 
 Without `--copy`, the `npm start` and `npm run dev` servers look up each library path in `files.json` and serve the file from the STL folder (`tools/library-files.js`).
 They serve a source file only when the map lists it and it is inside the STL folder.
@@ -110,3 +136,4 @@ These models show a drawn box with their footprint instead.
 The merge tests use synthetic blocks made with manifold-3d, so they do not need the library.
 The zip tests mock `fetch`, the save dialog and the download link; each test file states the mocked contract.
 The setup tests cover the settings checks, the setup API with its security checks, and the library build runner with a fake child process.
+The library build tests cover the stored measurements and their check, the classic grid plan, the picture cutting from a synthetic PDF, and the on-demand maker with fake workers.

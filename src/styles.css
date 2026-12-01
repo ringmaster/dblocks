@@ -546,6 +546,16 @@ svg {
   transition: transform 0.25s;
 }
 
+/* The drawn box and the picture share one cell; the box shows until the picture loads. */
+.card-picture > img,
+.card-picture > .placeholder {
+  grid-area: 1 / 1;
+}
+
+.card-picture img.loading {
+  opacity: 0;
+}
+
 .card:hover .card-picture img {
   transform: scale(1.04);
 }

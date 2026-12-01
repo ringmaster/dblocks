@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -154,6 +154,12 @@ describe('GET /api/status', () => {
     writeFileSync(configPath, JSON.stringify({ stlFolder, organize: true, libraryFolder: 'library' }));
     const result = await call();
     expect(result.body).toMatchObject({ configured: true, hasCatalog: true, settings: { stlFolder, organize: true, libraryFolder: join(root, 'library') } });
+    expect(result.body.catalogTime).toBe(statSync(join(root, 'library', 'catalog.json')).mtimeMs);
+  });
+
+  it('reports no catalog time without a catalog', async () => {
+    writeFileSync(configPath, JSON.stringify({ stlFolder }));
+    expect((await call()).body.catalogTime).toBeNull();
   });
 
   it('only accepts GET', async () => {

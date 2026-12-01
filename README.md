@@ -19,7 +19,7 @@ It runs on Windows, macOS and Linux.
 
 - **Node.js 22.12 or later**, which includes npm. Use the LTS version.
 - **Git**, to clone the repo. Without Git, use "Code > Download ZIP" on the repo page and unzip it.
-- **On macOS only, Swift** for the block pictures. It comes with the Xcode command line tools.
+- **On macOS, optionally, Swift.** It is needed only for a set PDF that the repo has no stored picture positions for (see below). It comes with the Xcode command line tools.
 
 Install them with these commands, or with the installers from https://nodejs.org and https://git-scm.com.
 
@@ -32,8 +32,11 @@ Install them with these commands, or with the installers from https://nodejs.org
 Open a new terminal after you install, then check the versions with `node --version` and `git --version`.
 `npm start` stops with a message when Node.js is older than 22.12.
 
-The pictures of the blocks are cut from the set PDFs with macOS text recognition.
-On Windows and Linux, or without the PDFs, each block shows a drawn box with its footprint instead.
+The pictures of the blocks are cut from the set PDFs.
+The repo stores where each picture is on each page, for the exact PDFs it was made from, in `tools/stored/pictures/`.
+When your PDF is the same file, the pictures are cut on any system.
+When it is a different version, the build finds the pictures with macOS text recognition.
+On Windows and Linux, a set with a different PDF, or without its PDF, shows a drawn box with each block's footprint instead.
 Everything else works the same.
 
 ### Steps
@@ -46,8 +49,19 @@ Everything else works the same.
    On Windows, you can paste a folder path from Explorer's "Copy as path".
 
 The server checks the settings, writes them to `dblocks.config.json`, and builds the library.
-The page shows the build progress, then the catalog.
-The first build reads every STL and converts the XL blocks, so it takes a while.
+The catalog shows a few seconds after the build lists your files.
+It lists only the models in your STL folder.
+
+The repo stores the measurements of every STL file and the result of each classic grid conversion, in `tools/stored/`.
+A file with the same name and size as a stored one is not read when the catalog is first made.
+The build then reads those files in the background, and updates the catalog if one differs.
+
+Without "Organize copies", the pictures and the classic grid versions of XL blocks are made when the page first asks for them:
+
+- A card shows a drawn box until its picture is cut, which takes less than a second.
+- The viewer shows "Please wait, caching rendered classic base..." while it converts a classic grid block, which takes a few seconds.
+- Adding a classic grid block to the queue starts its conversion, so the zip does not wait for it.
+- When nothing else is asked for, the server makes the rest.
 
 The STL folder can have any subfolders, and the catalog only reads it.
 By default, the catalog serves the STL files and PDFs from where they are.
@@ -93,6 +107,7 @@ It refuses a library folder that holds other files, or one inside the STL folder
 | `sets/hg2-haunted-graveyard-non-denominational/` | The pictures of the HG2 alternate versions, and with `organize`, their STL files and PDF |
 | `.cache/measurements.json` | STL sizes and hashes, so a rebuild skips unchanged files |
 | `.cache/classic-grid.json` | Classic grid conversion results, so a rebuild skips unchanged XL blocks |
+| `.cache/on-demand.json` | The pictures and classic grid blocks that the server makes when the page asks for them |
 
 ## Other commands
 
@@ -123,6 +138,14 @@ npm run deploy
 This runs the tests, builds the page, and copies it to `deployFolder` as `catalog.html` with its `assets/` folder.
 It changes nothing else in that folder.
 
+Save the stored data in `tools/stored/`: the measurements, the classic grid results and the picture positions.
+Run it after a set is added to `tools/sets.js` or the seller changes a file. It needs macOS.
+It reuses the library's caches, so it reads only new or changed files. Commit `tools/stored/` afterward.
+
+```sh
+npm run stored-data -- [--source <STL folder>] [--library <library folder>]
+```
+
 For how the catalog is made, the generators, the block merge and the tests, see [about.md](about.md).
 
 ## License
@@ -134,7 +157,7 @@ It comes with no warranty. See [LICENSE](LICENSE) for the full terms.
 
 This repository holds no model files, and no code from the libraries below.
 `npm install` downloads the libraries, each under its own license.
-The page that `npm start` builds includes them, so a copy of a built page must follow their licenses too.
+The page that `npm start` builds includes them, except jpeg-js, which only the library build uses. A copy of a built page must follow their licenses too.
 
 | Library | What it does here | License |
 |---------|-------------------|---------|
@@ -142,6 +165,7 @@ The page that `npm start` builds includes them, so a copy of a built page must f
 | [Online 3D Viewer](https://github.com/kovacsv/Online3DViewer) | The 3D viewer | [MIT](https://github.com/kovacsv/Online3DViewer/blob/master/LICENSE.md) |
 | [three.js](https://github.com/mrdoob/three.js) | The top views in the merge dialog | [MIT](https://github.com/mrdoob/three.js/blob/dev/LICENSE) |
 | [client-zip](https://github.com/Touffy/client-zip) | The zip download | [MIT](https://github.com/Touffy/client-zip/blob/master/LICENSE.txt) |
+| [jpeg-js](https://github.com/jpeg-js/jpeg-js) | Cutting the block pictures from the PDFs in the library build | [BSD-3-Clause](https://github.com/jpeg-js/jpeg-js/blob/master/LICENSE) |
 | [Manifold](https://github.com/elalish/manifold) (`manifold-3d`) | The block merge, and the classic grid conversion in the library build | [Apache-2.0](https://github.com/elalish/manifold/blob/master/LICENSE) |
 | [openscad-wasm](https://github.com/openscad/openscad-wasm) | OpenSCAD for the grid maker and the magnet pusher | [GPL-2.0](https://github.com/openscad/openscad-wasm/blob/main/COPYING) |
 

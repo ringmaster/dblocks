@@ -13,12 +13,20 @@
 //   - has an Origin header that matches the server, so other web sites cannot send it
 //   - is JSON, which a cross-site form cannot send without a CORS preflight
 
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONFIG_NAME, loadConfig, pathExample, projectDir, saveSettings, validateSettings } from './config.js';
 
 const MAX_BODY_BYTES = 16 * 1024;
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
+
+function catalogTime(libraryFolder) {
+  try {
+    return statSync(join(libraryFolder, 'catalog.json')).mtimeMs;
+  } catch {
+    return null;
+  }
+}
 
 // Reads the config file and checks it. Returns the status that GET /api/status sends.
 export function readStatus(configPath, runner) {
@@ -39,6 +47,8 @@ export function readStatus(configPath, runner) {
     problem,
     settings,
     hasCatalog: existsSync(join(config.libraryFolder, 'catalog.json')),
+    // Changes each time the build writes the catalog, so the page knows to load it again.
+    catalogTime: catalogTime(config.libraryFolder),
     pathExample: pathExample(),
     build: runner.state
   };

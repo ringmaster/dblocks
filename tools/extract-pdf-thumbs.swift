@@ -9,13 +9,25 @@
 //   5. writes <out>/<SET>/<number>.jpg and <out>/<SET>/thumbs.json.
 //
 // Usage (macOS only, because it uses PDFKit and Vision):
-//   swift tools/extract-pdf-thumbs.swift <outDir> <SET>=<pdfPath> [<SET>=<pdfPath> ...]
+//   swift tools/extract-pdf-thumbs.swift [--positions] <outDir> <SET>=<pdfPath> [<SET>=<pdfPath> ...]
 //
-// thumbs.json is a list of { number, caption, page, file }. When two captions
+// thumbs.json is a list of { number, caption, section, page, file }. When two captions
 // in one PDF share a number, the second file gets the suffix "-2", and so on.
+//
+// With --positions, the tool also writes <out>/<SET>/positions.json, which
+// tools/write-picture-positions.js turns into a stored picture positions file
+// (see tools/pdf-pictures.js). It holds:
+//   pages     for each page, { page, image }: the SHA-256 of the page's JPEG
+//             image as stored in the PDF, or null when the page has no single JPEG image
+//   pictures  the thumbs.json records, each with
+//             crop  [x, y, width, height] of the picture on the page
+//             hide  the text boxes covered with paper color: { box: [x, y, width, height], sample: [x, y] },
+//                   where `sample` is the point whose color fills the box
+//   All positions are fractions of the page width and height, with the origin at the top left.
 
 import AppKit
 import CoreGraphics
+import CryptoKit
 import Foundation
 import PDFKit
 import Vision
@@ -39,6 +51,32 @@ struct ThumbRecord: Codable {
     let section: String // the title of the most recent section divider page, or ""
     let page: Int
     let file: String
+}
+
+// A text box that hideText covers, and the point whose color it uses.
+struct HiddenText: Codable {
+    let box: [Double]
+    let sample: [Double]
+}
+
+struct PositionRecord: Codable {
+    let number: String
+    let caption: String
+    let section: String
+    let page: Int
+    let file: String
+    let crop: [Double]
+    let hide: [HiddenText]
+}
+
+struct PageImage: Codable {
+    let page: Int
+    let image: String?
+}
+
+struct Positions: Codable {
+    let pages: [PageImage]
+    let pictures: [PositionRecord]
 }
 
 let renderScale: CGFloat = 4.0
@@ -275,6 +313,16 @@ func fallbackRect(for caption: Caption, band: CGRect, captions: [Caption], image
     return CGRect(x: left, y: band.minY, width: right - left, height: band.height)
 }
 
+// The text boxes that hideText covers: each box grown by 4 pixels, and the
+// point just above and left of the box whose color fills it.
+func hiddenText(in image: CGImage, crop: CGRect, textBoxes: [CGRect]) -> [(box: CGRect, sample: CGPoint)] {
+    textBoxes.filter { $0.intersects(crop) }.map { box in
+        let sampleX = min(image.width - 1, max(0, Int(box.minX) - 4))
+        let sampleY = min(image.height - 1, max(0, Int(box.minY) - 4))
+        return (box.insetBy(dx: -4, dy: -4), CGPoint(x: sampleX, y: sampleY))
+    }
+}
+
 // Covers text inside `crop` with the paper color found just above each text box.
 // This hides captions that overlap a model picture.
 func hideText(in image: CGImage, crop: CGRect, textBoxes: [CGRect]) -> CGImage? {
@@ -286,16 +334,14 @@ func hideText(in image: CGImage, crop: CGRect, textBoxes: [CGRect]) -> CGImage? 
     )!
     context.draw(picture, in: CGRect(x: 0, y: 0, width: picture.width, height: picture.height))
     let bytesPerPixel = image.bitsPerPixel / 8
-    for box in textBoxes where box.intersects(crop) {
-        let sampleX = min(image.width - 1, max(0, Int(box.minX) - 4))
-        let sampleY = min(image.height - 1, max(0, Int(box.minY) - 4))
-        let offset = sampleY * image.bytesPerRow + sampleX * bytesPerPixel
+    for (box, sample) in hiddenText(in: image, crop: crop, textBoxes: textBoxes) {
+        let offset = Int(sample.y) * image.bytesPerRow + Int(sample.x) * bytesPerPixel
         context.setFillColor(CGColor(
             red: CGFloat(bytes[offset]) / 255, green: CGFloat(bytes[offset + 1]) / 255,
             blue: CGFloat(bytes[offset + 2]) / 255, alpha: 1
         ))
         // CGContext puts the origin at the bottom left; the boxes use the top left.
-        let local = box.insetBy(dx: -4, dy: -4).offsetBy(dx: -crop.minX, dy: -crop.minY)
+        let local = box.offsetBy(dx: -crop.minX, dy: -crop.minY)
         context.fill(CGRect(x: local.minX, y: CGFloat(picture.height) - local.maxY, width: local.width, height: local.height))
     }
     return context.makeImage()
@@ -319,18 +365,56 @@ func writeJPEG(_ image: CGImage, to url: URL) throws {
     try jpeg.write(to: url)
 }
 
-func extract(set: String, pdfPath: String, outDir: URL) throws {
+// The SHA-256 of the page's image, when the page holds exactly one JPEG image.
+// The bytes are the image stream as stored in the PDF, so tools/pdf-pictures.js
+// can find the same image without rendering the page.
+func pageImageHash(_ page: PDFPage) -> String? {
+    guard let dictionary = page.pageRef?.dictionary else { return nil }
+    var resources: CGPDFDictionaryRef?
+    var xObjects: CGPDFDictionaryRef?
+    guard CGPDFDictionaryGetDictionary(dictionary, "Resources", &resources), let resources,
+          CGPDFDictionaryGetDictionary(resources, "XObject", &xObjects), let xObjects else { return nil }
+    var hashes: [String] = []
+    var others = 0
+    CGPDFDictionaryApplyBlock(xObjects, { _, object, _ in
+        var stream: CGPDFStreamRef?
+        var format = CGPDFDataFormat.raw
+        if CGPDFObjectGetValue(object, .stream, &stream), let stream,
+           let data = CGPDFStreamCopyData(stream, &format), format == .jpegEncoded {
+            hashes.append(SHA256.hash(data: data as Data).map { String(format: "%02x", $0) }.joined())
+        } else {
+            others += 1
+        }
+        return true
+    }, nil)
+    return hashes.count == 1 && others == 0 ? hashes[0] : nil
+}
+
+// A rectangle in pixels as fractions of the image size, rounded to 6 places.
+func fractions(_ rect: CGRect, of image: CGImage) -> [Double] {
+    let w = Double(image.width), h = Double(image.height)
+    return [rect.minX / w, rect.minY / h, rect.width / w, rect.height / h].map { ($0 * 1_000_000).rounded() / 1_000_000 }
+}
+
+func fractions(_ point: CGPoint, of image: CGImage) -> [Double] {
+    [Double(point.x) / Double(image.width), Double(point.y) / Double(image.height)].map { ($0 * 1_000_000).rounded() / 1_000_000 }
+}
+
+func extract(set: String, pdfPath: String, outDir: URL, writePositions: Bool) throws {
     guard let document = PDFDocument(url: URL(fileURLWithPath: pdfPath)) else {
         throw NSError(domain: "extract", code: 2, userInfo: [NSLocalizedDescriptionKey: "Cannot open \(pdfPath)"])
     }
     let setDir = outDir.appendingPathComponent(set)
     try FileManager.default.createDirectory(at: setDir, withIntermediateDirectories: true)
     var records: [ThumbRecord] = []
+    var positions: [PositionRecord] = []
+    var pageImages: [PageImage] = []
     var usedNames = Set<String>()
     var section = ""
 
     for pageIndex in 0..<document.pageCount {
         guard let page = document.page(at: pageIndex), let image = renderPage(page) else { continue }
+        if writePositions { pageImages.append(PageImage(page: pageIndex + 1, image: pageImageHash(page))) }
         let text = try readText(in: image)
         // Page 1 is the cover. Its title is the set name, not a section.
         if pageIndex > 0, let title = sectionTitle(of: text) {
@@ -346,7 +430,8 @@ func extract(set: String, pdfPath: String, outDir: URL) throws {
             let band = bandRect(for: caption, captions: captions, imageWidth: imageWidth)
             let crop = matches[index]?.rect.intersection(CGRect(x: 0, y: 0, width: image.width, height: image.height))
                 ?? fallbackRect(for: caption, band: band, captions: captions, imageWidth: imageWidth)
-            guard let picture = hideText(in: image, crop: crop.integral, textBoxes: text.allBoxes) else { continue }
+            let pixelCrop = crop.integral
+            guard let picture = hideText(in: image, crop: pixelCrop, textBoxes: text.allBoxes) else { continue }
             var name = caption.number
             var suffix = 2
             while usedNames.contains(name) {
@@ -357,18 +442,32 @@ func extract(set: String, pdfPath: String, outDir: URL) throws {
             let file = "\(name).jpg"
             try writeJPEG(picture, to: setDir.appendingPathComponent(file))
             records.append(ThumbRecord(number: caption.number, caption: caption.text, section: section, page: pageIndex + 1, file: file))
+            if writePositions {
+                let hide = hiddenText(in: image, crop: pixelCrop, textBoxes: text.allBoxes).map {
+                    HiddenText(box: fractions($0.box, of: image), sample: fractions($0.sample, of: image))
+                }
+                positions.append(PositionRecord(
+                    number: caption.number, caption: caption.text, section: section, page: pageIndex + 1, file: file,
+                    crop: fractions(pixelCrop, of: image), hide: hide
+                ))
+            }
         }
     }
 
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
     try encoder.encode(records).write(to: setDir.appendingPathComponent("thumbs.json"))
+    if writePositions {
+        try encoder.encode(Positions(pages: pageImages, pictures: positions)).write(to: setDir.appendingPathComponent("positions.json"))
+    }
     print("\(set): \(records.count) pictures from \(document.pageCount) pages")
 }
 
-let arguments = CommandLine.arguments.dropFirst()
+var arguments = CommandLine.arguments.dropFirst()
+let writePositions = arguments.first == "--positions"
+if writePositions { arguments = arguments.dropFirst() }
 guard let outPath = arguments.first, arguments.count >= 2 else {
-    print("Usage: swift tools/extract-pdf-thumbs.swift <outDir> <SET>=<pdfPath> ...")
+    print("Usage: swift tools/extract-pdf-thumbs.swift [--positions] <outDir> <SET>=<pdfPath> ...")
     exit(1)
 }
 let outDir = URL(fileURLWithPath: outPath)
@@ -379,7 +478,7 @@ for pair in arguments.dropFirst() {
         continue
     }
     do {
-        try extract(set: parts[0], pdfPath: parts[1], outDir: outDir)
+        try extract(set: parts[0], pdfPath: parts[1], outDir: outDir, writePositions: writePositions)
     } catch {
         print("\(parts[0]): \(error.localizedDescription)")
         exit(1)

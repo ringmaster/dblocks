@@ -12,10 +12,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "library": "node tools/build-library.js",
-    "deploy": "npm run test && npm run build && node tools/deploy.js"
+    "deploy": "npm run test && npm run build && node tools/deploy.js",
+    "stored-data": "node tools/write-stored-data.js"
   },
   "dependencies": {
     "client-zip": "2.5.1",
+    "jpeg-js": "0.4.4",
     "manifold-3d": "3.5.5",
     "online-3d-viewer": "0.18.0",
     "openscad-wasm": "0.0.4",

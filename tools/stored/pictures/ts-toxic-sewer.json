@@ -1,0 +1,1497 @@
+{
+ "set": "TS",
+ "pdf": {
+  "name": "TS-PDF.pdf",
+  "bytes": 25024112,
+  "sha256": "bd610cb6a9c64cd6de1d07796a5641c231e937a6458813ca015ab936baebba31"
+ },
+ "pages": [
+  {
+   "image": "aa4746ab1b85aff5e44c7d75ec5f825292b6758b460629462a444ab677d006b3",
+   "page": 1
+  },
+  {
+   "image": "94abcbae1a25a48415526bdc01ee38b69f6d953dac7cbb7d5889e0479d4a5b8b",
+   "page": 2
+  },
+  {
+   "image": "999285335c4a55f5ef402aa53f2677943bb94d70ccd1df4d88d781357c8cfa81",
+   "page": 3
+  },
+  {
+   "image": "dd2f48be20554acf9d98094654d83d4d6ecd5acf5181970162d86aec7bdc8ded",
+   "page": 4
+  },
+  {
+   "image": "af5e4c1ee03048992b1111dd412c2126a5a904c38343f44ee135acca3f1b1a72",
+   "page": 5
+  },
+  {
+   "image": "5b353c4f5aa003696f3ef4815e517e652e7f34bc9f7a3413a6ef761d9cf49b01",
+   "page": 6
+  },
+  {
+   "image": "0b6f2b350f1151ecaf5e6a9fe9fbc1559d25e721780041c303016ddd58eb9153",
+   "page": 7
+  },
+  {
+   "image": "93fd74e76f6fe61f9b1e175ad30c2fa443634b626fdee15ce9e431cb6bbc894a",
+   "page": 8
+  },
+  {
+   "image": "92323fa4b283115f99f6293f742bcd78e7fc7866597303d96600300baf302f3f",
+   "page": 9
+  },
+  {
+   "image": "90e6d82b3f28f77dd8278d32a7d56682b705e9d1938c6d933e37bf3c916d593c",
+   "page": 10
+  },
+  {
+   "image": "63ab3a6b93f149dccffcd68ea29afc0ac4addf9975a95085076094f5abf431a0",
+   "page": 11
+  },
+  {
+   "image": "3d066bbd8d242aef8e29f2ea76a73d47bacf8b0b0ac48901b3ec25e6882fac61",
+   "page": 12
+  },
+  {
+   "image": "307ac83bd95d8b2d16e3b99308394029110e72a78b1116dbc71ed0281cbe81a4",
+   "page": 13
+  },
+  {
+   "image": "c40578bb8eac6a9833efeb83b8ab10a39522bf0fc4a7f363c24cb725527cc62c",
+   "page": 14
+  },
+  {
+   "image": "b5384e44532f2343a4e44991d31969e79165fdd422e2ab035c0e5ae600224d67",
+   "page": 15
+  },
+  {
+   "image": "51ac5ec0de749215b0b042edafd00364a18ebb8d3fc6aa21e3beaa037edad9f2",
+   "page": 16
+  },
+  {
+   "image": "d482a844ae396d189ae469fc6463a22490d6aba9201c43980eb70d4f2109f814",
+   "page": 17
+  },
+  {
+   "image": "663f5876180d44a73fca59db4dd453e137356eb3d10168b7ad1ac92ecf1634ff",
+   "page": 18
+  }
+ ],
+ "pictures": [
+  {
+   "caption": "Wall Basic",
+   "crop": [
+    0.041667,
+    0.076621,
+    0.263889,
+    0.239686
+   ],
+   "file": "001.jpg",
+   "hide": [],
+   "number": "001",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Pipes 1",
+   "crop": [
+    0.041667,
+    0.375246,
+    0.263889,
+    0.239686
+   ],
+   "file": "004.jpg",
+   "hide": [],
+   "number": "004",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Broken",
+   "crop": [
+    0.041667,
+    0.687623,
+    0.263889,
+    0.239686
+   ],
+   "file": "007.jpg",
+   "hide": [],
+   "number": "007",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Debris 1",
+   "crop": [
+    0.361111,
+    0.074656,
+    0.263889,
+    0.243615
+   ],
+   "file": "002.jpg",
+   "hide": [],
+   "number": "002",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Debris 2",
+   "crop": [
+    0.683333,
+    0.074656,
+    0.263889,
+    0.239686
+   ],
+   "file": "003.jpg",
+   "hide": [],
+   "number": "003",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Pipes 2",
+   "crop": [
+    0.361111,
+    0.381139,
+    0.263889,
+    0.239686
+   ],
+   "file": "005.jpg",
+   "hide": [],
+   "number": "005",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Pipes 3",
+   "crop": [
+    0.677778,
+    0.394892,
+    0.263889,
+    0.225933
+   ],
+   "file": "006.jpg",
+   "hide": [],
+   "number": "006",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Round",
+   "crop": [
+    0.363889,
+    0.6778,
+    0.263889,
+    0.253438
+   ],
+   "file": "008.jpg",
+   "hide": [],
+   "number": "008",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Round Border",
+   "crop": [
+    0.694444,
+    0.691552,
+    0.263889,
+    0.239686
+   ],
+   "file": "009.jpg",
+   "hide": [],
+   "number": "009",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Wood 1",
+   "crop": [
+    0.055556,
+    0.043222,
+    0.263889,
+    0.239686
+   ],
+   "file": "010.jpg",
+   "hide": [],
+   "number": "010",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Small Wall",
+   "crop": [
+    0.05,
+    0.40275,
+    0.258333,
+    0.188605
+   ],
+   "file": "013.jpg",
+   "hide": [],
+   "number": "013",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Door 2",
+   "crop": [
+    0.047222,
+    0.642436,
+    0.263889,
+    0.316306
+   ],
+   "file": "016.jpg",
+   "hide": [],
+   "number": "016",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Wall Wood 2",
+   "crop": [
+    0.380556,
+    0.045187,
+    0.263889,
+    0.237721
+   ],
+   "file": "011.jpg",
+   "hide": [],
+   "number": "011",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Wall Wood Corner",
+   "crop": [
+    0.697222,
+    0.051081,
+    0.261111,
+    0.239686
+   ],
+   "file": "012.jpg",
+   "hide": [],
+   "number": "012",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Small Wall Angle",
+   "crop": [
+    0.358333,
+    0.400786,
+    0.263889,
+    0.19057
+   ],
+   "file": "014.jpg",
+   "hide": [],
+   "number": "014",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Door 1",
+   "crop": [
+    0.708333,
+    0.316306,
+    0.258333,
+    0.308448
+   ],
+   "file": "015.jpg",
+   "hide": [],
+   "number": "015",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Door Pipe",
+   "crop": [
+    0.377778,
+    0.666012,
+    0.258333,
+    0.288802
+   ],
+   "file": "017.jpg",
+   "hide": [],
+   "number": "017",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Door",
+   "crop": [
+    0.711111,
+    0.652259,
+    0.255556,
+    0.306483
+   ],
+   "file": "018.jpg",
+   "hide": [],
+   "number": "018",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Basic",
+   "crop": [
+    0.058333,
+    0.141454,
+    0.255556,
+    0.151277
+   ],
+   "file": "019.jpg",
+   "hide": [],
+   "number": "019",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Ground 1",
+   "crop": [
+    0.369444,
+    0.141454,
+    0.255556,
+    0.151277
+   ],
+   "file": "020.jpg",
+   "hide": [],
+   "number": "020",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Ground 2",
+   "crop": [
+    0.716667,
+    0.141454,
+    0.255556,
+    0.149312
+   ],
+   "file": "021.jpg",
+   "hide": [],
+   "number": "021",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Ground Hole",
+   "crop": [
+    0.058333,
+    0.447937,
+    0.258333,
+    0.166994
+   ],
+   "file": "022.jpg",
+   "hide": [],
+   "number": "022",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Ground Poison Trap",
+   "crop": [
+    0.380556,
+    0.445972,
+    0.258333,
+    0.168959
+   ],
+   "file": "023.jpg",
+   "hide": [],
+   "number": "023",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Ground Grid",
+   "crop": [
+    0.713889,
+    0.430255,
+    0.258333,
+    0.166994
+   ],
+   "file": "024.jpg",
+   "hide": [],
+   "number": "024",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Corner Wood",
+   "crop": [
+    0.047222,
+    0.679764,
+    0.258333,
+    0.255403
+   ],
+   "file": "025.jpg",
+   "hide": [],
+   "number": "025",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Corner Pipe Left",
+   "crop": [
+    0.375,
+    0.709234,
+    0.263889,
+    0.225933
+   ],
+   "file": "026.jpg",
+   "hide": [],
+   "number": "026",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Corner Pipe Right",
+   "crop": [
+    0.697222,
+    0.683694,
+    0.258333,
+    0.251473
+   ],
+   "file": "027.jpg",
+   "hide": [],
+   "number": "027",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Wall Window",
+   "crop": [
+    0.044444,
+    0.013752,
+    0.263889,
+    0.280943
+   ],
+   "file": "028.jpg",
+   "hide": [],
+   "number": "028",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wall Angle Pipe 1",
+   "crop": [
+    0.033333,
+    0.361493,
+    0.272222,
+    0.237721
+   ],
+   "file": "031.jpg",
+   "hide": [],
+   "number": "031",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wooden Bin",
+   "crop": [
+    0.030556,
+    0.70334,
+    0.263889,
+    0.239686
+   ],
+   "file": "034.jpg",
+   "hide": [],
+   "number": "034",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Angle 1",
+   "crop": [
+    0.372222,
+    0.047151,
+    0.272222,
+    0.239686
+   ],
+   "file": "029.jpg",
+   "hide": [],
+   "number": "029",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wall Angle Pipe 1",
+   "crop": [
+    0.383333,
+    0.375246,
+    0.269444,
+    0.239686
+   ],
+   "file": "032.jpg",
+   "hide": [],
+   "number": "032",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wooden Bin",
+   "crop": [
+    0.366667,
+    0.705305,
+    0.263889,
+    0.237721
+   ],
+   "file": "035.jpg",
+   "hide": [],
+   "number": "035",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Angle 2",
+   "crop": [
+    0.702778,
+    0.047151,
+    0.272222,
+    0.239686
+   ],
+   "file": "030.jpg",
+   "hide": [],
+   "number": "030",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wall Fountain Skulls",
+   "crop": [
+    0.708333,
+    0.369352,
+    0.263889,
+    0.251473
+   ],
+   "file": "033.jpg",
+   "hide": [],
+   "number": "033",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Box Skulls",
+   "crop": [
+    0.691667,
+    0.705305,
+    0.263889,
+    0.237721
+   ],
+   "file": "036.jpg",
+   "hide": [],
+   "number": "036",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Wall Debris 1",
+   "crop": [
+    0.05,
+    0.102161,
+    0.258333,
+    0.21611
+   ],
+   "file": "037.jpg",
+   "hide": [],
+   "number": "037",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Wall Debris 2",
+   "crop": [
+    0.369444,
+    0.017682,
+    0.258333,
+    0.300589
+   ],
+   "file": "038.jpg",
+   "hide": [],
+   "number": "038",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Wall Light 1",
+   "crop": [
+    0.688889,
+    0.078585,
+    0.263889,
+    0.239686
+   ],
+   "file": "039.jpg",
+   "hide": [],
+   "number": "039",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Wall Light 2",
+   "crop": [
+    0.05,
+    0.394892,
+    0.263889,
+    0.239686
+   ],
+   "file": "040.jpg",
+   "hide": [],
+   "number": "040",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Cistern",
+   "crop": [
+    0.369444,
+    0.383104,
+    0.261111,
+    0.261297
+   ],
+   "file": "041.jpg",
+   "hide": [],
+   "number": "041",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Cistern Broken",
+   "crop": [
+    0.683333,
+    0.394892,
+    0.258333,
+    0.261297
+   ],
+   "file": "042.jpg",
+   "hide": [],
+   "number": "042",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Treasure 1",
+   "crop": [
+    0.052778,
+    0.70334,
+    0.263889,
+    0.239686
+   ],
+   "file": "043.jpg",
+   "hide": [],
+   "number": "043",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Treasure 2",
+   "crop": [
+    0.369444,
+    0.705305,
+    0.263889,
+    0.239686
+   ],
+   "file": "044.jpg",
+   "hide": [],
+   "number": "044",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Box",
+   "crop": [
+    0.677778,
+    0.705305,
+    0.263889,
+    0.239686
+   ],
+   "file": "045.jpg",
+   "hide": [],
+   "number": "045",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Corridor",
+   "crop": [
+    0.05,
+    0.076621,
+    0.269444,
+    0.239686
+   ],
+   "file": "046.jpg",
+   "hide": [],
+   "number": "046",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Bridge",
+   "crop": [
+    0.372222,
+    0.113949,
+    0.577778,
+    0.182711
+   ],
+   "file": "047.jpg",
+   "hide": [],
+   "number": "047",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Wall Ladder",
+   "crop": [
+    0.063889,
+    0.37721,
+    0.263889,
+    0.239686
+   ],
+   "file": "048.jpg",
+   "hide": [],
+   "number": "048",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Stair",
+   "crop": [
+    0.386111,
+    0.37721,
+    0.263889,
+    0.239686
+   ],
+   "file": "049.jpg",
+   "hide": [],
+   "number": "049",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Level",
+   "crop": [
+    0.691667,
+    0.392927,
+    0.266667,
+    0.214145
+   ],
+   "file": "050.jpg",
+   "hide": [],
+   "number": "050",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Stair Angle",
+   "crop": [
+    0.047222,
+    0.693517,
+    0.261111,
+    0.239686
+   ],
+   "file": "051.jpg",
+   "hide": [],
+   "number": "051",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Stair Broken",
+   "crop": [
+    0.372222,
+    0.689587,
+    0.263889,
+    0.239686
+   ],
+   "file": "052.jpg",
+   "hide": [],
+   "number": "052",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Well Ladder Down",
+   "crop": [
+    0.7,
+    0.744597,
+    0.258333,
+    0.184676
+   ],
+   "file": "053.jpg",
+   "hide": [],
+   "number": "053",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.05,
+    0.139489,
+    0.258333,
+    0.182711
+   ],
+   "file": "054.jpg",
+   "hide": [],
+   "number": "054",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water Skulls",
+   "crop": [
+    0.366667,
+    0.139489,
+    0.258333,
+    0.182711
+   ],
+   "file": "055.jpg",
+   "hide": [],
+   "number": "055",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water Angle",
+   "crop": [
+    0.686111,
+    0.153242,
+    0.261111,
+    0.168959
+   ],
+   "file": "056.jpg",
+   "hide": [],
+   "number": "056",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.05,
+    0.447937,
+    0.258333,
+    0.168959
+   ],
+   "file": "057.jpg",
+   "hide": [],
+   "number": "057",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.366667,
+    0.447937,
+    0.258333,
+    0.182711
+   ],
+   "file": "058.jpg",
+   "hide": [],
+   "number": "058",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.683333,
+    0.442043,
+    0.261111,
+    0.182711
+   ],
+   "file": "059.jpg",
+   "hide": [],
+   "number": "059",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.033333,
+    0.744597,
+    0.258333,
+    0.182711
+   ],
+   "file": "060.jpg",
+   "hide": [],
+   "number": "060",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.358333,
+    0.746562,
+    0.258333,
+    0.182711
+   ],
+   "file": "061.jpg",
+   "hide": [],
+   "number": "061",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.680556,
+    0.760314,
+    0.258333,
+    0.168959
+   ],
+   "file": "062.jpg",
+   "hide": [],
+   "number": "062",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Pipe Water",
+   "crop": [
+    0.047222,
+    0.127701,
+    0.258333,
+    0.168959
+   ],
+   "file": "063.jpg",
+   "hide": [],
+   "number": "063",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Empty",
+   "crop": [
+    0.369444,
+    0.127701,
+    0.258333,
+    0.168959
+   ],
+   "file": "064.jpg",
+   "hide": [],
+   "number": "064",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Empty Angle",
+   "crop": [
+    0.702778,
+    0.127701,
+    0.258333,
+    0.168959
+   ],
+   "file": "065.jpg",
+   "hide": [],
+   "number": "065",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Empty",
+   "crop": [
+    0.055556,
+    0.418468,
+    0.258333,
+    0.166994
+   ],
+   "file": "066.jpg",
+   "hide": [],
+   "number": "066",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Empty End",
+   "crop": [
+    0.375,
+    0.418468,
+    0.258333,
+    0.168959
+   ],
+   "file": "067.jpg",
+   "hide": [],
+   "number": "067",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water",
+   "crop": [
+    0.694444,
+    0.442043,
+    0.258333,
+    0.143418
+   ],
+   "file": "068.jpg",
+   "hide": [],
+   "number": "068",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Skulls 1",
+   "crop": [
+    0.063889,
+    0.752456,
+    0.258333,
+    0.143418
+   ],
+   "file": "069.jpg",
+   "hide": [],
+   "number": "069",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Skulls 2",
+   "crop": [
+    0.377778,
+    0.750491,
+    0.258333,
+    0.143418
+   ],
+   "file": "070.jpg",
+   "hide": [],
+   "number": "070",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Wood Plank",
+   "crop": [
+    0.688889,
+    0.756385,
+    0.258333,
+    0.143418
+   ],
+   "file": "071.jpg",
+   "hide": [],
+   "number": "071",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Water Vortex",
+   "crop": [
+    0.058333,
+    0.143418,
+    0.258333,
+    0.1611
+   ],
+   "file": "072.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Water Outlet On",
+   "crop": [
+    0.044444,
+    0.40275,
+    0.261111,
+    0.239686
+   ],
+   "file": "075.jpg",
+   "hide": [],
+   "number": "075",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Well Pipe",
+   "crop": [
+    0.041667,
+    0.750491,
+    0.258333,
+    0.180747
+   ],
+   "file": "078.jpg",
+   "hide": [],
+   "number": "078",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Water Debris 1",
+   "crop": [
+    0.383333,
+    0.143418,
+    0.258333,
+    0.1611
+   ],
+   "file": "073.jpg",
+   "hide": [],
+   "number": "073",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Water Debris 2",
+   "crop": [
+    0.688889,
+    0.115914,
+    0.261111,
+    0.188605
+   ],
+   "file": "074.jpg",
+   "hide": [],
+   "number": "074",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Water Outlet Off",
+   "crop": [
+    0.363889,
+    0.398821,
+    0.263889,
+    0.239686
+   ],
+   "file": "076.jpg",
+   "hide": [],
+   "number": "076",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Well Empty",
+   "crop": [
+    0.688889,
+    0.467583,
+    0.258333,
+    0.166994
+   ],
+   "file": "077.jpg",
+   "hide": [],
+   "number": "077",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Well Water",
+   "crop": [
+    0.369444,
+    0.756385,
+    0.258333,
+    0.168959
+   ],
+   "file": "079.jpg",
+   "hide": [],
+   "number": "079",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Ground",
+   "crop": [
+    0.688889,
+    0.75835,
+    0.258333,
+    0.172888
+   ],
+   "file": "080.jpg",
+   "hide": [],
+   "number": "080",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Wall",
+   "crop": [
+    0.041667,
+    0.045187,
+    0.261111,
+    0.267191
+   ],
+   "file": "081.jpg",
+   "hide": [],
+   "number": "081",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Wall Ground",
+   "crop": [
+    0.363889,
+    0.05501,
+    0.263889,
+    0.263261
+   ],
+   "file": "082.jpg",
+   "hide": [],
+   "number": "082",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Box",
+   "crop": [
+    0.688889,
+    0.045187,
+    0.261111,
+    0.267191
+   ],
+   "file": "083.jpg",
+   "hide": [],
+   "number": "083",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Wall Broken",
+   "crop": [
+    0.052778,
+    0.394892,
+    0.261111,
+    0.225933
+   ],
+   "file": "084.jpg",
+   "hide": [],
+   "number": "084",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Angle",
+   "crop": [
+    0.366667,
+    0.383104,
+    0.266667,
+    0.251473
+   ],
+   "file": "085.jpg",
+   "hide": [],
+   "number": "085",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Angle Pipe",
+   "crop": [
+    0.688889,
+    0.383104,
+    0.266667,
+    0.251473
+   ],
+   "file": "086.jpg",
+   "hide": [],
+   "number": "086",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel Corner",
+   "crop": [
+    0.044444,
+    0.662083,
+    0.258333,
+    0.275049
+   ],
+   "file": "087.jpg",
+   "hide": [],
+   "number": "087",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel End Left",
+   "crop": [
+    0.361111,
+    0.671906,
+    0.277778,
+    0.27112
+   ],
+   "file": "088.jpg",
+   "hide": [],
+   "number": "088",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Tunnel End Right",
+   "crop": [
+    0.702778,
+    0.666012,
+    0.272222,
+    0.282908
+   ],
+   "file": "089.jpg",
+   "hide": [
+    {
+     "box": [
+      0.699481,
+      0.946955,
+      0.272496,
+      0.026031
+     ],
+     "sample": [
+      0.699306,
+      0.946464
+     ]
+    }
+   ],
+   "number": "089",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Coll",
+   "crop": [
+    0.086111,
+    0.068762,
+    0.258333,
+    0.355599
+   ],
+   "file": "090.jpg",
+   "hide": [],
+   "number": "090",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Broken",
+   "crop": [
+    0.655556,
+    0.129666,
+    0.258333,
+    0.292731
+   ],
+   "file": "091.jpg",
+   "hide": [],
+   "number": "091",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Key",
+   "crop": [
+    0.361111,
+    0.516699,
+    0.258333,
+    0.375246
+   ],
+   "file": "092.jpg",
+   "hide": [],
+   "number": "092",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Water Tentacles",
+   "crop": [
+    0.041667,
+    0.062868,
+    0.261111,
+    0.265226
+   ],
+   "file": "093.jpg",
+   "hide": [],
+   "number": "093",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Ground Tentacles",
+   "crop": [
+    0.358333,
+    0.090373,
+    0.258333,
+    0.229862
+   ],
+   "file": "094.jpg",
+   "hide": [],
+   "number": "094",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Wooden Bin",
+   "crop": [
+    0.677778,
+    0.053045,
+    0.263889,
+    0.284872
+   ],
+   "file": "095.jpg",
+   "hide": [],
+   "number": "095",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Water Straight",
+   "crop": [
+    0.041667,
+    0.483301,
+    0.266667,
+    0.172888
+   ],
+   "file": "096.jpg",
+   "hide": [],
+   "number": "096",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Water Angle",
+   "crop": [
+    0.363889,
+    0.483301,
+    0.266667,
+    0.172888
+   ],
+   "file": "097.jpg",
+   "hide": [],
+   "number": "097",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Water T-Shaped",
+   "crop": [
+    0.683333,
+    0.483301,
+    0.266667,
+    0.172888
+   ],
+   "file": "098.jpg",
+   "hide": [],
+   "number": "098",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Water End Skulls",
+   "crop": [
+    0.047222,
+    0.766208,
+    0.266667,
+    0.172888
+   ],
+   "file": "099.jpg",
+   "hide": [],
+   "number": "099",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Water Wooden Bridge",
+   "crop": [
+    0.366667,
+    0.766208,
+    0.266667,
+    0.172888
+   ],
+   "file": "100.jpg",
+   "hide": [],
+   "number": "100",
+   "page": 13,
+   "section": ""
+  }
+ ]
+}

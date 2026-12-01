@@ -14,6 +14,15 @@
 
 export const LIBRARY_URL = './library/';
 
+// The set code of the classic grid versions of XL blocks.
+export const CLASSIC_GRID_SET = 'CLASSIC';
+
+// True for the classic grid version of an XL block, which the local server may
+// have to make the first time it is asked for.
+export function isClassicGrid(model) {
+  return (model.versionSet ?? model.set) === CLASSIC_GRID_SET;
+}
+
 // The filter state. Empty sets mean "no restriction".
 export function emptyFilters() {
   return {

@@ -9,17 +9,18 @@
 // Output (message):    { ok: true, bytes, triangles, size, across, deep }
 //                   or { ok: false, reason }
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parentPort, workerData } from 'node:worker_threads';
 import { stlStats } from './catalog-lib.js';
+import { writeFileAtomic } from './pdf-pictures.js';
 import { convertToClassicGrid } from './regrid.js';
 
 const { sourcePath, outputPath } = workerData;
 const result = await convertToClassicGrid(readFileSync(sourcePath));
 if (result.ok) {
   mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, result.buffer);
+  writeFileAtomic(outputPath, result.buffer);
   const { triangles, size } = stlStats(result.buffer);
   parentPort.postMessage({ ok: true, bytes: result.buffer.length, triangles, size, across: result.across, deep: result.deep });
 } else {

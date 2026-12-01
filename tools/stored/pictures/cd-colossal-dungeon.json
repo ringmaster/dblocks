@@ -1,0 +1,2954 @@
+{
+ "set": "CD",
+ "pdf": {
+  "name": "CD-PDF.pdf",
+  "bytes": 27517362,
+  "sha256": "0e9a8dc0fa3cc2fc6d96e4793b2713aa85f11a3f5d026c5b167562ac0630c642"
+ },
+ "pages": [
+  {
+   "image": "696f17e9967646478403afb9896a6dbcc9897a8d03157fc02651f1ca1bdda269",
+   "page": 1
+  },
+  {
+   "image": "514b8fb994f2fd3a622de21298780a860ed1b6465cb727bfca68366464d4dd25",
+   "page": 2
+  },
+  {
+   "image": "87a6c7173349b6a53b2e939a20d1faab4aa7767e648b16c5cac50ca8ce809ac9",
+   "page": 3
+  },
+  {
+   "image": "ce2c3fab289a0ed2aab45f7e8a666a9a00ddbb1772fba0284154a6a113f03c78",
+   "page": 4
+  },
+  {
+   "image": "80098bfcb4584c4c9b3bf76a9e9c3955ab8a8ef6720abb9259113bb71b92946a",
+   "page": 5
+  },
+  {
+   "image": "fb68925e4962dfeb2bdb803744a2840ac09c6d8acc9c1174a75ca79db9af01bf",
+   "page": 6
+  },
+  {
+   "image": "5b8700778c563b5ab43144ff346b2564908ab22376be81539447e0c15b4ad82f",
+   "page": 7
+  },
+  {
+   "image": "0e1493392b2e3c7d886bd8f04224299450757d200b98ab7930d0f6d26a594257",
+   "page": 8
+  },
+  {
+   "image": "1f9af045a41c72dae8366da22022231417790bb4360140cf2fa61208a41d5ce7",
+   "page": 9
+  },
+  {
+   "image": "eb9f11b1778dc44dd73b978e1a55fdfa4a928ced0d94abee3931d31a979104a4",
+   "page": 10
+  },
+  {
+   "image": "ff8b206e37fcefaff700c2422e2a8530597f65bcae3c2f6a85e55f24bcffd8ff",
+   "page": 11
+  },
+  {
+   "image": "557bf2ec58fdade8aeb7e971cdb27ef0b034876fdac213f9531d2fbeb84d3856",
+   "page": 12
+  },
+  {
+   "image": "a806ac5e5c60ad5809712ed12068471f556796f31b7c5eec47c6ffd5fbb44f26",
+   "page": 13
+  },
+  {
+   "image": "190a3f78127598c51c32aca33f482dd692c99c8299e6c23aa67a19e182796b79",
+   "page": 14
+  },
+  {
+   "image": "4810c5d3be9b748d00c06c33aafca47a2b4c8505818523c210d5cea5c79f69dc",
+   "page": 15
+  },
+  {
+   "image": "3422f6fc994473deb46474258acea1388371dcc58d6cc668acd2f07149ca5b14",
+   "page": 16
+  },
+  {
+   "image": "fcfeafb0a524e439d247deea84904bf21f48986aa28e2b78c9cab46246a02c9c",
+   "page": 17
+  },
+  {
+   "image": "a3cab0b7383bd6eda7c3eca0c509b5b7eedfb84e3b9133924feeac22c259e7cb",
+   "page": 18
+  },
+  {
+   "image": "6202866822d57d24536f854aa668c7ac070d48b0993afac41402ee3cca575916",
+   "page": 19
+  },
+  {
+   "image": "a22ae9e4f5fbd5dfd7dade5461cdd0d075616eb1b2408e3a46d5034dde0ed8ed",
+   "page": 20
+  },
+  {
+   "image": "de6cfc321c3098b7d8a4e0dfb2da53ccdd74abcd37962712881f7c5757980284",
+   "page": 21
+  },
+  {
+   "image": "387c0d8867336b19b17a901e34c02bbe20c02c46b11d029122f8a00bbb106030",
+   "page": 22
+  },
+  {
+   "image": "49b7985fdbb51a39d00b343a57b5e048875aa039a43914188ba172d26f4c9a36",
+   "page": 23
+  },
+  {
+   "image": "15eabb5128c7f5d1e86f1fcec91f2826f06d0efadb94629970dabf22cf4148e6",
+   "page": 24
+  },
+  {
+   "image": "adbabc7c4da0bbbaf076128d81ef03d3138813e8764d58237a257e09aba1aa51",
+   "page": 25
+  },
+  {
+   "image": "e3bee0e7ec2c34c0a9e665bdeba32e2cacb9d1a76fd1be33b09a5e577aaaf8a4",
+   "page": 26
+  },
+  {
+   "image": "0c1ed902c18acf53d7cc51d2dd775a839e238ec7704b693cd3fb761322fec1b8",
+   "page": 27
+  },
+  {
+   "image": "48e72ed254de746493428ca5b7302db217d57cc78fe143f3ad5d1075ec829038",
+   "page": 28
+  },
+  {
+   "image": "6ac01db59f2fffab28c4187b01fd8f9692a3d16105f7f1e6f58dab07b29345dc",
+   "page": 29
+  },
+  {
+   "image": "128d3a0f40c6edee994bc43585efc9968bcd7e93329515dd5c4b8b14b97a59b5",
+   "page": 30
+  },
+  {
+   "image": "52883f8a045c0be684972cb5d948b5d174509ca146b89fb01d3611d0b1b69755",
+   "page": 31
+  },
+  {
+   "image": "54e8729d94ca470807eb7a1c7cef8ebdec5225bf27f152efe5e07e322e264433",
+   "page": 32
+  },
+  {
+   "image": "e4360ca303223130bce698cb45fe4e47e03e9adcfb99ddb2d35008182f0c521f",
+   "page": 33
+  },
+  {
+   "image": "db53079234606277832f223d8657e81c50c8618771bb80f36dbd351246afaade",
+   "page": 34
+  },
+  {
+   "image": "c50fabff802173050e9987b50413f827d09a38212317f9040c4f6d593aac1f71",
+   "page": 35
+  },
+  {
+   "image": "0543754d1db6b8710738efd01461394452fa6c6925f4190050366d51fce77a93",
+   "page": 36
+  },
+  {
+   "image": "4978cfb52435e42721c4c7f8b34ca8c4034d6d597bfa68db4cd54383ecdff333",
+   "page": 37
+  },
+  {
+   "image": "564d05b1e58a2659d0cbda48a1cae302c0638a058b53f98b6d19e9478c6e28d9",
+   "page": 38
+  },
+  {
+   "image": "3d99886430c10630652ae17f8d934bc07e13d6db52ccaba4228196ed765d9da1",
+   "page": 39
+  },
+  {
+   "image": "9a415144d7cb26c4dbda6f8c16354c41ee879a1a1bf8466e4a2c770290b5427f",
+   "page": 40
+  },
+  {
+   "image": "9abe06ae9033527210cffe36b83035a09f2be12911cb233654fa7bfccd816f75",
+   "page": 41
+  },
+  {
+   "image": "b97e2bd00c3d8aac877722d71fb7d95f585cc4b8beb27f3037fecec027788139",
+   "page": 42
+  },
+  {
+   "image": "878626487a37d4216c82d9b9b1809c397ddc95706e596a109cc4682e1c32d028",
+   "page": 43
+  },
+  {
+   "image": "07f3dd1efb0522a6406a98fe913fdd4099c12ad2aa2e7a7ecaccf346922b1b07",
+   "page": 44
+  },
+  {
+   "image": "a93cfa3a9506f42c35b8ce4b58d3389863d420e3872ece71b17c3d824a7d7f8b",
+   "page": 45
+  },
+  {
+   "image": "4b1046c1325de62673aeab85aeb0d0864f45884e95d28f3de1b1d32698931700",
+   "page": 46
+  },
+  {
+   "image": "7cabff6165408c270eb981744797f30b8c106471d8fe1fbbac128819b4bd1d99",
+   "page": 47
+  },
+  {
+   "image": "8bfc7483d59f82122ca5f95c640096448849bc04b0f812bb2817547309683cea",
+   "page": 48
+  },
+  {
+   "image": "e579a81515af61bc20fc5b3ab47d3398ce39cf1ef3a6e8909f58ea5014d151db",
+   "page": 49
+  },
+  {
+   "image": "aa445fff66ba7d0bb2f88edde9a12b4bceed23dedc6e3fbebbd0c4f86dccfc8c",
+   "page": 50
+  },
+  {
+   "image": "0e2c35e4e7e4ec2e856186781d6d1f53c02492bd27e333c9ec0e27307c6045c6",
+   "page": 51
+  },
+  {
+   "image": "92458eb5a7844b0436eb1a2db9a8b848806c65878a700797c69fce84c443660f",
+   "page": 52
+  },
+  {
+   "image": "ea09359903a8f48935b7cd6ed9dc4313bcb62654f6b8fdbbeb2d433225daa7a4",
+   "page": 53
+  },
+  {
+   "image": "7e5224eb4656e940cd447857c34e64e520c7db0c6724269f915b972f8ebbf6fb",
+   "page": 54
+  },
+  {
+   "image": "9267a5c50622a5e07efd9e88f4fd2df08101dbb8a48a5c5085b933d86ec583e3",
+   "page": 55
+  },
+  {
+   "image": "b268acedc90c8ea784c65e512b00100e419efc8da9db33f24f9940575e30f6aa",
+   "page": 56
+  },
+  {
+   "image": "81fcf0205020612ce2ffed867fc82fd875c891d5825a58ad09eefe3b6671e639",
+   "page": 57
+  },
+  {
+   "image": "c96496825ed8b326b3ef66fa03b6a3de3c3cc2ca98adcf6bbb09adea399fbff2",
+   "page": 58
+  },
+  {
+   "image": "e7d4038015b17e268738e8914df2dff594d901e9a9a3be40bdf454ecf1a6b4e5",
+   "page": 59
+  },
+  {
+   "image": "38b0d244f2d70b7ece073a36a50a0377eafb5e872b7dc97ee2023d8ea546caf9",
+   "page": 60
+  },
+  {
+   "image": "dc8edea20100b585d7301f90b74f66ba9ecafef9b5f206b9511de16c4a617480",
+   "page": 61
+  }
+ ],
+ "pictures": [
+  {
+   "caption": "Ground",
+   "crop": [
+    0.072222,
+    0.139635,
+    0.436111,
+    0.247046
+   ],
+   "file": "001.jpg",
+   "hide": [],
+   "number": "001",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Ground 1",
+   "crop": [
+    0.522222,
+    0.139635,
+    0.436111,
+    0.247046
+   ],
+   "file": "002.jpg",
+   "hide": [],
+   "number": "002",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Ground 2",
+   "crop": [
+    0.066667,
+    0.573577,
+    0.436111,
+    0.247046
+   ],
+   "file": "003.jpg",
+   "hide": [],
+   "number": "003",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Hole",
+   "crop": [
+    0.522222,
+    0.573577,
+    0.436111,
+    0.247046
+   ],
+   "file": "004.jpg",
+   "hide": [],
+   "number": "004",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Trap",
+   "crop": [
+    0.027778,
+    0.120301,
+    0.488889,
+    0.274973
+   ],
+   "file": "005.jpg",
+   "hide": [],
+   "number": "005",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Bones 1",
+   "crop": [
+    0.508333,
+    0.126745,
+    0.466667,
+    0.262084
+   ],
+   "file": "006.jpg",
+   "hide": [],
+   "number": "006",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Bones 2",
+   "crop": [
+    0.027778,
+    0.595059,
+    0.469444,
+    0.264232
+   ],
+   "file": "007.jpg",
+   "hide": [],
+   "number": "007",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Borders",
+   "crop": [
+    0.502778,
+    0.564984,
+    0.475,
+    0.292159
+   ],
+   "file": "008.jpg",
+   "hide": [],
+   "number": "008",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Ground Borders",
+   "crop": [
+    0.033333,
+    0.131042,
+    0.477778,
+    0.294307
+   ],
+   "file": "009.jpg",
+   "hide": [],
+   "number": "009",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ground Borders Horns",
+   "crop": [
+    0.5,
+    0.085929,
+    0.452778,
+    0.33942
+   ],
+   "file": "010.jpg",
+   "hide": [],
+   "number": "010",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Throne",
+   "crop": [
+    0.044444,
+    0.502685,
+    0.475,
+    0.410311
+   ],
+   "file": "011.jpg",
+   "hide": [],
+   "number": "011",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Well",
+   "crop": [
+    0.511111,
+    0.648765,
+    0.475,
+    0.264232
+   ],
+   "file": "012.jpg",
+   "hide": [],
+   "number": "012",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Well Bucket",
+   "crop": [
+    0.019444,
+    0.124597,
+    0.488889,
+    0.281418
+   ],
+   "file": "013.jpg",
+   "hide": [],
+   "number": "013",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Well Fire",
+   "crop": [
+    0.491667,
+    0.066595,
+    0.488889,
+    0.33942
+   ],
+   "file": "014.jpg",
+   "hide": [],
+   "number": "014",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Fire 1",
+   "crop": [
+    0.030556,
+    0.524168,
+    0.488889,
+    0.37594
+   ],
+   "file": "015.jpg",
+   "hide": [],
+   "number": "015",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Fire 2",
+   "crop": [
+    0.475,
+    0.528464,
+    0.488889,
+    0.367347
+   ],
+   "file": "016.jpg",
+   "hide": [],
+   "number": "016",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Boar Left",
+   "crop": [
+    0.036111,
+    0.032223,
+    0.491667,
+    0.380236
+   ],
+   "file": "017.jpg",
+   "hide": [],
+   "number": "017",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Boar Right",
+   "crop": [
+    0.491667,
+    0.042965,
+    0.488889,
+    0.369495
+   ],
+   "file": "018.jpg",
+   "hide": [],
+   "number": "018",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Closed Coffin",
+   "crop": [
+    0.036111,
+    0.590763,
+    0.488889,
+    0.283566
+   ],
+   "file": "019.jpg",
+   "hide": [],
+   "number": "019",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Open Coffin",
+   "crop": [
+    0.508333,
+    0.584318,
+    0.488889,
+    0.274973
+   ],
+   "file": "020.jpg",
+   "hide": [],
+   "number": "020",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Gold Coffin",
+   "crop": [
+    0.027778,
+    0.124597,
+    0.488889,
+    0.274973
+   ],
+   "file": "021.jpg",
+   "hide": [],
+   "number": "021",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Knight Coffin",
+   "crop": [
+    0.480556,
+    0.113856,
+    0.488889,
+    0.285714
+   ],
+   "file": "022.jpg",
+   "hide": [],
+   "number": "022",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Coffin",
+   "crop": [
+    0.030556,
+    0.567132,
+    0.486111,
+    0.317938
+   ],
+   "file": "023.jpg",
+   "hide": [],
+   "number": "023",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Half Buried Dwarven Statue",
+   "crop": [
+    0.483333,
+    0.541353,
+    0.486111,
+    0.343716
+   ],
+   "file": "024.jpg",
+   "hide": [],
+   "number": "024",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dwarven Statue",
+   "crop": [
+    0.027778,
+    0.167562,
+    0.469444,
+    0.549946
+   ],
+   "file": "025.jpg",
+   "hide": [],
+   "number": "025",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Broken Dwarven Statue",
+   "crop": [
+    0.505556,
+    0.26638,
+    0.472222,
+    0.451128
+   ],
+   "file": "026.jpg",
+   "hide": [],
+   "number": "026",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass",
+   "crop": [
+    0.036111,
+    0.111708,
+    0.488889,
+    0.274973
+   ],
+   "file": "027.jpg",
+   "hide": [],
+   "number": "027",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Straight",
+   "crop": [
+    0.480556,
+    0.107411,
+    0.488889,
+    0.27927
+   ],
+   "file": "028.jpg",
+   "hide": [],
+   "number": "028",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass Straight",
+   "crop": [
+    0.019444,
+    0.554243,
+    0.488889,
+    0.277121
+   ],
+   "file": "029.jpg",
+   "hide": [],
+   "number": "029",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Angle",
+   "crop": [
+    0.491667,
+    0.552095,
+    0.488889,
+    0.27927
+   ],
+   "file": "030.jpg",
+   "hide": [],
+   "number": "030",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Corridor",
+   "crop": [
+    0.036111,
+    0.126745,
+    0.488889,
+    0.27927
+   ],
+   "file": "031.jpg",
+   "hide": [],
+   "number": "031",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Rock Grass Corridor",
+   "crop": [
+    0.491667,
+    0.111708,
+    0.491667,
+    0.27927
+   ],
+   "file": "032.jpg",
+   "hide": [],
+   "number": "032",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass Corridor",
+   "crop": [
+    0.016667,
+    0.599356,
+    0.491667,
+    0.27927
+   ],
+   "file": "033.jpg",
+   "hide": [],
+   "number": "033",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass End",
+   "crop": [
+    0.491667,
+    0.592911,
+    0.491667,
+    0.27927
+   ],
+   "file": "034.jpg",
+   "hide": [],
+   "number": "034",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Borders",
+   "crop": [
+    0.019444,
+    0.208378,
+    0.488889,
+    0.277121
+   ],
+   "file": "035.jpg",
+   "hide": [],
+   "number": "035",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Tree",
+   "crop": [
+    0.477778,
+    0.008593,
+    0.488889,
+    0.476907
+   ],
+   "file": "036.jpg",
+   "hide": [],
+   "number": "036",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Ruins",
+   "crop": [
+    0.019444,
+    0.539205,
+    0.488889,
+    0.410311
+   ],
+   "file": "037.jpg",
+   "hide": [],
+   "number": "037",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Grass Dwarven Statue",
+   "crop": [
+    0.488889,
+    0.590763,
+    0.488889,
+    0.358754
+   ],
+   "file": "038.jpg",
+   "hide": [],
+   "number": "038",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Bones 1",
+   "crop": [
+    0.038889,
+    0.141783,
+    0.469444,
+    0.253491
+   ],
+   "file": "039.jpg",
+   "hide": [],
+   "number": "039",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Bones 2",
+   "crop": [
+    0.5,
+    0.135338,
+    0.472222,
+    0.259936
+   ],
+   "file": "040.jpg",
+   "hide": [],
+   "number": "040",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Monster Bones",
+   "crop": [
+    0.047222,
+    0.571429,
+    0.469444,
+    0.257787
+   ],
+   "file": "041.jpg",
+   "hide": [],
+   "number": "041",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Tentacles",
+   "crop": [
+    0.5,
+    0.571429,
+    0.472222,
+    0.257787
+   ],
+   "file": "042.jpg",
+   "hide": [],
+   "number": "042",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dangerous Water 1",
+   "crop": [
+    0.027778,
+    0.146079,
+    0.480556,
+    0.264232
+   ],
+   "file": "043.jpg",
+   "hide": [],
+   "number": "043",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dangerous Water 2",
+   "crop": [
+    0.491667,
+    0.146079,
+    0.480556,
+    0.264232
+   ],
+   "file": "044.jpg",
+   "hide": [],
+   "number": "044",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dangerous Water 3",
+   "crop": [
+    0.038889,
+    0.586466,
+    0.480556,
+    0.264232
+   ],
+   "file": "045.jpg",
+   "hide": [],
+   "number": "045",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dangerous Water Monster Bones",
+   "crop": [
+    0.502778,
+    0.584318,
+    0.480556,
+    0.264232
+   ],
+   "file": "046.jpg",
+   "hide": [],
+   "number": "046",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Bones Borders",
+   "crop": [
+    0.030556,
+    0.124597,
+    0.477778,
+    0.268528
+   ],
+   "file": "047.jpg",
+   "hide": [],
+   "number": "047",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Monster Bones Borders",
+   "crop": [
+    0.5,
+    0.124597,
+    0.477778,
+    0.268528
+   ],
+   "file": "048.jpg",
+   "hide": [],
+   "number": "048",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Path",
+   "crop": [
+    0.025,
+    0.558539,
+    0.483333,
+    0.264232
+   ],
+   "file": "049.jpg",
+   "hide": [],
+   "number": "049",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Path Broken",
+   "crop": [
+    0.491667,
+    0.558539,
+    0.480556,
+    0.264232
+   ],
+   "file": "050.jpg",
+   "hide": [],
+   "number": "050",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Path Borders",
+   "crop": [
+    0.030556,
+    0.122449,
+    0.477778,
+    0.268528
+   ],
+   "file": "051.jpg",
+   "hide": [],
+   "number": "051",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Path Broken Borders",
+   "crop": [
+    0.511111,
+    0.122449,
+    0.477778,
+    0.268528
+   ],
+   "file": "052.jpg",
+   "hide": [],
+   "number": "052",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Low Wall",
+   "crop": [
+    0.025,
+    0.083781,
+    0.491667,
+    0.324382
+   ],
+   "file": "053.jpg",
+   "hide": [],
+   "number": "053",
+   "page": 18,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Angle",
+   "crop": [
+    0.480556,
+    0.083781,
+    0.497222,
+    0.324382
+   ],
+   "file": "054.jpg",
+   "hide": [],
+   "number": "054",
+   "page": 18,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Corridor",
+   "crop": [
+    0.013889,
+    0.58217,
+    0.494444,
+    0.324382
+   ],
+   "file": "055.jpg",
+   "hide": [],
+   "number": "055",
+   "page": 18,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low End",
+   "crop": [
+    0.480556,
+    0.552095,
+    0.497222,
+    0.324382
+   ],
+   "file": "056.jpg",
+   "hide": [],
+   "number": "056",
+   "page": 18,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Stairs",
+   "crop": [
+    0.016667,
+    0.137487,
+    0.486111,
+    0.274973
+   ],
+   "file": "057.jpg",
+   "hide": [],
+   "number": "057",
+   "page": 19,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Stairs Borders",
+   "crop": [
+    0.486111,
+    0.094522,
+    0.488889,
+    0.305048
+   ],
+   "file": "058.jpg",
+   "hide": [],
+   "number": "058",
+   "page": 19,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Big Stairs",
+   "crop": [
+    0.013889,
+    0.554243,
+    0.488889,
+    0.324382
+   ],
+   "file": "059.jpg",
+   "hide": [],
+   "number": "059",
+   "page": 19,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Big Stairs Angle",
+   "crop": [
+    0.488889,
+    0.552095,
+    0.488889,
+    0.324382
+   ],
+   "file": "060.jpg",
+   "hide": [],
+   "number": "060",
+   "page": 19,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Medium Wall",
+   "crop": [
+    0.033333,
+    0.064447,
+    0.480556,
+    0.360902
+   ],
+   "file": "061.jpg",
+   "hide": [],
+   "number": "061",
+   "page": 21,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Angle",
+   "crop": [
+    0.475,
+    0.066595,
+    0.488889,
+    0.358754
+   ],
+   "file": "062.jpg",
+   "hide": [],
+   "number": "062",
+   "page": 21,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor",
+   "crop": [
+    0.019444,
+    0.560687,
+    0.488889,
+    0.360902
+   ],
+   "file": "063.jpg",
+   "hide": [],
+   "number": "063",
+   "page": 21,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium End",
+   "crop": [
+    0.497222,
+    0.552095,
+    0.488889,
+    0.360902
+   ],
+   "file": "064.jpg",
+   "hide": [],
+   "number": "064",
+   "page": 21,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Wall Rock",
+   "crop": [
+    0.036111,
+    0.062299,
+    0.480556,
+    0.36305
+   ],
+   "file": "065.jpg",
+   "hide": [],
+   "number": "065",
+   "page": 22,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Angle Rock",
+   "crop": [
+    0.491667,
+    0.064447,
+    0.488889,
+    0.360902
+   ],
+   "file": "066.jpg",
+   "hide": [],
+   "number": "066",
+   "page": 22,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor Rock",
+   "crop": [
+    0,
+    0.494629,
+    0.499306,
+    0.435553
+   ],
+   "file": "067.jpg",
+   "hide": [],
+   "number": "067",
+   "page": 22,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium End Rock",
+   "crop": [
+    0.033333,
+    0.530612,
+    0.958333,
+    0.390977
+   ],
+   "file": "068.jpg",
+   "hide": [],
+   "number": "068",
+   "page": 22,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Stairs",
+   "crop": [
+    0.030556,
+    0.126745,
+    0.469444,
+    0.311493
+   ],
+   "file": "069.jpg",
+   "hide": [],
+   "number": "069",
+   "page": 23,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Stairs Borders",
+   "crop": [
+    0.483333,
+    0.10956,
+    0.472222,
+    0.313641
+   ],
+   "file": "070.jpg",
+   "hide": [],
+   "number": "070",
+   "page": 23,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Big Stairs",
+   "crop": [
+    0.027778,
+    0.554243,
+    0.477778,
+    0.358754
+   ],
+   "file": "071.jpg",
+   "hide": [],
+   "number": "071",
+   "page": 23,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Big Stairs Angle",
+   "crop": [
+    0.516667,
+    0.554243,
+    0.469444,
+    0.358754
+   ],
+   "file": "072.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 23,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Tall Wall",
+   "crop": [
+    0.055556,
+    0.055854,
+    0.461111,
+    0.390977
+   ],
+   "file": "072-2.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 25,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Angle",
+   "crop": [
+    0.5,
+    0.045113,
+    0.472222,
+    0.388829
+   ],
+   "file": "073.jpg",
+   "hide": [],
+   "number": "073",
+   "page": 25,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Corridor",
+   "crop": [
+    0.036111,
+    0.552095,
+    0.472222,
+    0.388829
+   ],
+   "file": "074.jpg",
+   "hide": [],
+   "number": "074",
+   "page": 25,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall End",
+   "crop": [
+    0.5,
+    0.539205,
+    0.472222,
+    0.390977
+   ],
+   "file": "075.jpg",
+   "hide": [],
+   "number": "075",
+   "page": 25,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Wall Columns",
+   "crop": [
+    0.038889,
+    0.049409,
+    0.463889,
+    0.390977
+   ],
+   "file": "076.jpg",
+   "hide": [],
+   "number": "076",
+   "page": 26,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Angle Columns",
+   "crop": [
+    0.491667,
+    0.042965,
+    0.475,
+    0.390977
+   ],
+   "file": "077.jpg",
+   "hide": [],
+   "number": "077",
+   "page": 26,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Corridor Columns",
+   "crop": [
+    0.033333,
+    0.528464,
+    0.475,
+    0.390977
+   ],
+   "file": "078.jpg",
+   "hide": [],
+   "number": "078",
+   "page": 26,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall End Columns",
+   "crop": [
+    0.508333,
+    0.528464,
+    0.475,
+    0.390977
+   ],
+   "file": "079.jpg",
+   "hide": [],
+   "number": "079",
+   "page": 26,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Wall Rock 1",
+   "crop": [
+    0.05,
+    0.079484,
+    0.458333,
+    0.386681
+   ],
+   "file": "080.jpg",
+   "hide": [],
+   "number": "080",
+   "page": 27,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Wall Rock 2",
+   "crop": [
+    0.502778,
+    0.058002,
+    0.458333,
+    0.388829
+   ],
+   "file": "081.jpg",
+   "hide": [],
+   "number": "081",
+   "page": 27,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Wall Rock 3",
+   "crop": [
+    0.061111,
+    0.539205,
+    0.458333,
+    0.388829
+   ],
+   "file": "082.jpg",
+   "hide": [],
+   "number": "082",
+   "page": 27,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Angle Rock",
+   "crop": [
+    0.502778,
+    0.530612,
+    0.472222,
+    0.388829
+   ],
+   "file": "083.jpg",
+   "hide": [],
+   "number": "083",
+   "page": 27,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Corridor Rock",
+   "crop": [
+    0.088889,
+    0.098818,
+    0.411111,
+    0.33942
+   ],
+   "file": "084.jpg",
+   "hide": [],
+   "number": "084",
+   "page": 28,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall End Rock",
+   "crop": [
+    0.519444,
+    0.085929,
+    0.411111,
+    0.337272
+   ],
+   "file": "085.jpg",
+   "hide": [],
+   "number": "085",
+   "page": 28,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Wall Entrance",
+   "crop": [
+    0.1,
+    0.567132,
+    0.4,
+    0.337272
+   ],
+   "file": "086.jpg",
+   "hide": [],
+   "number": "086",
+   "page": 28,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Door",
+   "crop": [
+    0.672222,
+    0.638024,
+    0.108333,
+    0.176155
+   ],
+   "file": "087.jpg",
+   "hide": [],
+   "number": "087",
+   "page": 28,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Giant Entrance",
+   "crop": [
+    0.044444,
+    0.004296,
+    0.638889,
+    0.517723
+   ],
+   "file": "088.jpg",
+   "hide": [
+    {
+     "box": [
+      0.531057,
+      0.426423,
+      0.248037,
+      0.026316
+     ],
+     "sample": [
+      0.530556,
+      0.425886
+     ]
+    }
+   ],
+   "number": "088",
+   "page": 29,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Giant Entrance Statues",
+   "crop": [
+    0.261111,
+    0.479055,
+    0.638889,
+    0.517723
+   ],
+   "file": "089.jpg",
+   "hide": [
+    {
+     "box": [
+      0.611884,
+      0.939712,
+      0.347661,
+      0.026099
+     ],
+     "sample": [
+      0.611806,
+      0.939313
+     ]
+    }
+   ],
+   "number": "089",
+   "page": 29,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Giant Entrance Grass",
+   "crop": [
+    0.080556,
+    0.012889,
+    0.663889,
+    0.539205
+   ],
+   "file": "090.jpg",
+   "hide": [
+    {
+     "box": [
+      0.532937,
+      0.486037,
+      0.323225,
+      0.026316
+     ],
+     "sample": [
+      0.532639,
+      0.485499
+     ]
+    }
+   ],
+   "number": "090",
+   "page": 30,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Giant Door",
+   "crop": [
+    0.183333,
+    0.595059,
+    0.269444,
+    0.305048
+   ],
+   "file": "091.jpg",
+   "hide": [],
+   "number": "091",
+   "page": 30,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Giant Door Symbol",
+   "crop": [
+    0.6,
+    0.567132,
+    0.272222,
+    0.305048
+   ],
+   "file": "092.jpg",
+   "hide": [],
+   "number": "092",
+   "page": 30,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Level",
+   "crop": [
+    0.1,
+    0.090226,
+    0.358333,
+    0.317938
+   ],
+   "file": "093.jpg",
+   "hide": [],
+   "number": "093",
+   "page": 31,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Broken Level",
+   "crop": [
+    0.533333,
+    0.094522,
+    0.355556,
+    0.313641
+   ],
+   "file": "094.jpg",
+   "hide": [],
+   "number": "094",
+   "page": 31,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Broken 1 Level",
+   "crop": [
+    0.177778,
+    0.653061,
+    0.202778,
+    0.201933
+   ],
+   "file": "095.jpg",
+   "hide": [],
+   "number": "095",
+   "page": 31,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Broken 2 Level",
+   "crop": [
+    0.613889,
+    0.599356,
+    0.191667,
+    0.285714
+   ],
+   "file": "096.jpg",
+   "hide": [],
+   "number": "096",
+   "page": 31,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs",
+   "crop": [
+    0.058333,
+    0.070892,
+    0.45,
+    0.345865
+   ],
+   "file": "097.jpg",
+   "hide": [],
+   "number": "097",
+   "page": 32,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Borders",
+   "crop": [
+    0.505556,
+    0.070892,
+    0.452778,
+    0.345865
+   ],
+   "file": "098.jpg",
+   "hide": [],
+   "number": "098",
+   "page": 32,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Right Level",
+   "crop": [
+    0.147222,
+    0.53276,
+    0.261111,
+    0.33942
+   ],
+   "file": "099.jpg",
+   "hide": [],
+   "number": "099",
+   "page": 32,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Right",
+   "crop": [
+    0.472222,
+    0.524168,
+    0.45,
+    0.348013
+   ],
+   "file": "100.jpg",
+   "hide": [],
+   "number": "100",
+   "page": 32,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Right Border",
+   "crop": [
+    0.069444,
+    0.064447,
+    0.452778,
+    0.348013
+   ],
+   "file": "101.jpg",
+   "hide": [],
+   "number": "101",
+   "page": 33,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Left Level",
+   "crop": [
+    0.616667,
+    0.075188,
+    0.258333,
+    0.337272
+   ],
+   "file": "102.jpg",
+   "hide": [],
+   "number": "102",
+   "page": 33,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Left",
+   "crop": [
+    0.055556,
+    0.541353,
+    0.45,
+    0.365199
+   ],
+   "file": "103.jpg",
+   "hide": [],
+   "number": "103",
+   "page": 33,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle Left Borders",
+   "crop": [
+    0.505556,
+    0.539205,
+    0.452778,
+    0.367347
+   ],
+   "file": "104.jpg",
+   "hide": [],
+   "number": "104",
+   "page": 33,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs T Shaped",
+   "crop": [
+    0.052778,
+    0.079484,
+    0.447222,
+    0.348013
+   ],
+   "file": "105.jpg",
+   "hide": [],
+   "number": "105",
+   "page": 34,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Stairs T Shaped Borders",
+   "crop": [
+    0.491667,
+    0.079484,
+    0.452778,
+    0.348013
+   ],
+   "file": "106.jpg",
+   "hide": [],
+   "number": "106",
+   "page": 34,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Big Stairs 1",
+   "crop": [
+    0.047222,
+    0.526316,
+    0.461111,
+    0.388829
+   ],
+   "file": "107.jpg",
+   "hide": [],
+   "number": "107",
+   "page": 34,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Big Stairs 2",
+   "crop": [
+    0.513889,
+    0.526316,
+    0.461111,
+    0.388829
+   ],
+   "file": "108.jpg",
+   "hide": [],
+   "number": "108",
+   "page": 34,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Big Stairs Entrance",
+   "crop": [
+    0.044444,
+    0.141783,
+    0.461111,
+    0.388829
+   ],
+   "file": "109.jpg",
+   "hide": [],
+   "number": "109",
+   "page": 35,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Tall Big Stairs Angle",
+   "crop": [
+    0.525,
+    0.141783,
+    0.447222,
+    0.388829
+   ],
+   "file": "110.jpg",
+   "hide": [],
+   "number": "110",
+   "page": 35,
+   "section": "HIGH WALLS"
+  },
+  {
+   "caption": "Low Level",
+   "crop": [
+    0.033333,
+    0.128894,
+    0.472222,
+    0.292159
+   ],
+   "file": "111.jpg",
+   "hide": [],
+   "number": "111",
+   "page": 37,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level",
+   "crop": [
+    0.494444,
+    0.081633,
+    0.480556,
+    0.33942
+   ],
+   "file": "112.jpg",
+   "hide": [],
+   "number": "112",
+   "page": 37,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Tall Level",
+   "crop": [
+    0.252778,
+    0.539205,
+    0.488889,
+    0.386681
+   ],
+   "file": "113.jpg",
+   "hide": [],
+   "number": "113",
+   "page": 37,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Level",
+   "crop": [
+    0.072222,
+    0.111708,
+    0.316667,
+    0.262084
+   ],
+   "file": "114.jpg",
+   "hide": [],
+   "number": "114",
+   "page": 38,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Level Ground",
+   "crop": [
+    0.491667,
+    0.058002,
+    0.469444,
+    0.345865
+   ],
+   "file": "115.jpg",
+   "hide": [],
+   "number": "115",
+   "page": 38,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Level Trap",
+   "crop": [
+    0.025,
+    0.552095,
+    0.469444,
+    0.343716
+   ],
+   "file": "116.jpg",
+   "hide": [],
+   "number": "116",
+   "page": 38,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Arch Level",
+   "crop": [
+    0.569444,
+    0.552095,
+    0.377778,
+    0.313641
+   ],
+   "file": "117.jpg",
+   "hide": [],
+   "number": "117",
+   "page": 38,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Arch Level Ground",
+   "crop": [
+    0.030556,
+    0.10956,
+    0.466667,
+    0.345865
+   ],
+   "file": "118.jpg",
+   "hide": [],
+   "number": "118",
+   "page": 39,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Straight Arch Level River",
+   "crop": [
+    0.491667,
+    0.10956,
+    0.469444,
+    0.345865
+   ],
+   "file": "119.jpg",
+   "hide": [],
+   "number": "119",
+   "page": 39,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level 1X1",
+   "crop": [
+    0.152778,
+    0.625134,
+    0.175,
+    0.255639
+   ],
+   "file": "120.jpg",
+   "hide": [],
+   "number": "120",
+   "page": 39,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Dual Level Arch",
+   "crop": [
+    0.536111,
+    0.539205,
+    0.380556,
+    0.343716
+   ],
+   "file": "121.jpg",
+   "hide": [],
+   "number": "121",
+   "page": 39,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Dual Level Ground",
+   "crop": [
+    0.038889,
+    0.081633,
+    0.472222,
+    0.345865
+   ],
+   "file": "122.jpg",
+   "hide": [],
+   "number": "122",
+   "page": 40,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Dual Level River",
+   "crop": [
+    0.491667,
+    0.081633,
+    0.466667,
+    0.343716
+   ],
+   "file": "123.jpg",
+   "hide": [],
+   "number": "123",
+   "page": 40,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Angle Level",
+   "crop": [
+    0.1,
+    0.592911,
+    0.336111,
+    0.3029
+   ],
+   "file": "124.jpg",
+   "hide": [],
+   "number": "124",
+   "page": 40,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Angle Level Ground",
+   "crop": [
+    0.491667,
+    0.590763,
+    0.466667,
+    0.317938
+   ],
+   "file": "125.jpg",
+   "hide": [],
+   "number": "125",
+   "page": 40,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "T Shaped Level",
+   "crop": [
+    0.075,
+    0.077336,
+    0.377778,
+    0.337272
+   ],
+   "file": "126.jpg",
+   "hide": [],
+   "number": "126",
+   "page": 41,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "T Shaped Level Ground",
+   "crop": [
+    0.477778,
+    0.070892,
+    0.466667,
+    0.343716
+   ],
+   "file": "127.jpg",
+   "hide": [],
+   "number": "127",
+   "page": 41,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Cross Level",
+   "crop": [
+    0.058333,
+    0.547798,
+    0.377778,
+    0.354458
+   ],
+   "file": "128.jpg",
+   "hide": [],
+   "number": "128",
+   "page": 41,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Cross Level Ground",
+   "crop": [
+    0.491667,
+    0.539205,
+    0.466667,
+    0.36305
+   ],
+   "file": "129.jpg",
+   "hide": [],
+   "number": "129",
+   "page": 41,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Column Base",
+   "crop": [
+    0.072222,
+    0.10956,
+    0.486111,
+    0.335124
+   ],
+   "file": "130.jpg",
+   "hide": [],
+   "number": "130",
+   "page": 42,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Column",
+   "crop": [
+    0.666667,
+    0.148228,
+    0.177778,
+    0.294307
+   ],
+   "file": "131.jpg",
+   "hide": [],
+   "number": "131",
+   "page": 42,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Column Symbol",
+   "crop": [
+    0.175,
+    0.584318,
+    0.177778,
+    0.296455
+   ],
+   "file": "132.jpg",
+   "hide": [
+    {
+     "box": [
+      0.282937,
+      0.762387,
+      0.035631,
+      0.030459
+     ],
+     "sample": [
+      0.282639,
+      0.762084
+     ]
+    }
+   ],
+   "number": "132",
+   "page": 42,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Column Broken",
+   "crop": [
+    0.633333,
+    0.614393,
+    0.172222,
+    0.264232
+   ],
+   "file": "133.jpg",
+   "hide": [],
+   "number": "133",
+   "page": 42,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Top Column Key",
+   "crop": [
+    0.305556,
+    0.021482,
+    0.430556,
+    0.371643
+   ],
+   "file": "134.jpg",
+   "hide": [],
+   "number": "134",
+   "page": 43,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Top Column Slot",
+   "crop": [
+    0.241667,
+    0.504834,
+    0.558333,
+    0.393126
+   ],
+   "file": "135.jpg",
+   "hide": [],
+   "number": "135",
+   "page": 43,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Catwalk Level",
+   "crop": [
+    0.158333,
+    0.075188,
+    0.683333,
+    0.360902
+   ],
+   "file": "136.jpg",
+   "hide": [],
+   "number": "136",
+   "page": 44,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Catwalk Level Broken",
+   "crop": [
+    0.175,
+    0.539205,
+    0.622222,
+    0.345865
+   ],
+   "file": "137.jpg",
+   "hide": [],
+   "number": "137",
+   "page": 44,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Catwalk Level 1 Way",
+   "crop": [
+    0.141667,
+    0.100967,
+    0.655556,
+    0.330827
+   ],
+   "file": "138.jpg",
+   "hide": [],
+   "number": "138",
+   "page": 45,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Catwalk Level 1 Way Broken",
+   "crop": [
+    0.180556,
+    0.560687,
+    0.594444,
+    0.330827
+   ],
+   "file": "139.jpg",
+   "hide": [],
+   "number": "139",
+   "page": 45,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level Empty",
+   "crop": [
+    0.022222,
+    0.070892,
+    0.483333,
+    0.33942
+   ],
+   "file": "140.jpg",
+   "hide": [],
+   "number": "140",
+   "page": 46,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level Hole",
+   "crop": [
+    0.491667,
+    0.062299,
+    0.483333,
+    0.341568
+   ],
+   "file": "141.jpg",
+   "hide": [],
+   "number": "141",
+   "page": 46,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level Spikes Trap",
+   "crop": [
+    0.025,
+    0.577873,
+    0.483333,
+    0.341568
+   ],
+   "file": "142.jpg",
+   "hide": [],
+   "number": "142",
+   "page": 46,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level Saw Trap",
+   "crop": [
+    0.491667,
+    0.539205,
+    0.494444,
+    0.348013
+   ],
+   "file": "143.jpg",
+   "hide": [],
+   "number": "143",
+   "page": 46,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Level Water",
+   "crop": [
+    0.022222,
+    0.066595,
+    0.469444,
+    0.332975
+   ],
+   "file": "144.jpg",
+   "hide": [],
+   "number": "144",
+   "page": 47,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room",
+   "crop": [
+    0.491667,
+    0.021482,
+    0.477778,
+    0.37594
+   ],
+   "file": "145.jpg",
+   "hide": [],
+   "number": "145",
+   "page": 47,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Wall",
+   "crop": [
+    0.022222,
+    0.530612,
+    0.477778,
+    0.378088
+   ],
+   "file": "146.jpg",
+   "hide": [],
+   "number": "146",
+   "page": 47,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Angle",
+   "crop": [
+    0.502778,
+    0.511278,
+    0.480556,
+    0.380236
+   ],
+   "file": "147.jpg",
+   "hide": [],
+   "number": "147",
+   "page": 47,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Corridor",
+   "crop": [
+    0.025,
+    0.077336,
+    0.477778,
+    0.378088
+   ],
+   "file": "148.jpg",
+   "hide": [],
+   "number": "148",
+   "page": 48,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room End",
+   "crop": [
+    0.511111,
+    0.058002,
+    0.477778,
+    0.378088
+   ],
+   "file": "149.jpg",
+   "hide": [],
+   "number": "149",
+   "page": 48,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Closed",
+   "crop": [
+    0.280556,
+    0.539205,
+    0.477778,
+    0.378088
+   ],
+   "file": "150.jpg",
+   "hide": [],
+   "number": "150",
+   "page": 48,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Door 1",
+   "crop": [
+    0.033333,
+    0.122449,
+    0.475,
+    0.371643
+   ],
+   "file": "151.jpg",
+   "hide": [],
+   "number": "151",
+   "page": 49,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Room Door",
+   "crop": [
+    0.416667,
+    0.616541,
+    0.166667,
+    0.223416
+   ],
+   "file": "153.jpg",
+   "hide": [],
+   "number": "153",
+   "page": 49,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Level Room Door 2",
+   "crop": [
+    0.497222,
+    0.10956,
+    0.475,
+    0.373792
+   ],
+   "file": "152.jpg",
+   "hide": [],
+   "number": "152",
+   "page": 49,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Dwarf Statue",
+   "crop": [
+    0.169444,
+    0.019334,
+    0.238889,
+    0.358754
+   ],
+   "file": "154.jpg",
+   "hide": [],
+   "number": "154",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Fire",
+   "crop": [
+    0.566667,
+    0.079484,
+    0.236111,
+    0.296455
+   ],
+   "file": "155.jpg",
+   "hide": [],
+   "number": "155",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground",
+   "crop": [
+    0.061111,
+    0.489796,
+    0.233333,
+    0.148228
+   ],
+   "file": "156.jpg",
+   "hide": [],
+   "number": "156",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Broken",
+   "crop": [
+    0.386111,
+    0.498389,
+    0.222222,
+    0.128894
+   ],
+   "file": "157.jpg",
+   "hide": [],
+   "number": "157",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Hole",
+   "crop": [
+    0.7,
+    0.470462,
+    0.233333,
+    0.152524
+   ],
+   "file": "158.jpg",
+   "hide": [],
+   "number": "158",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Spikes",
+   "crop": [
+    0.061111,
+    0.71536,
+    0.233333,
+    0.197637
+   ],
+   "file": "159.jpg",
+   "hide": [],
+   "number": "159",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Symbols 1",
+   "crop": [
+    0.375,
+    0.762621,
+    0.233333,
+    0.150376
+   ],
+   "file": "160.jpg",
+   "hide": [],
+   "number": "160",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Symbols 2",
+   "crop": [
+    0.669444,
+    0.762621,
+    0.233333,
+    0.150376
+   ],
+   "file": "161.jpg",
+   "hide": [],
+   "number": "161",
+   "page": 51,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground 1X3",
+   "crop": [
+    0.033333,
+    0.148228,
+    0.491667,
+    0.225564
+   ],
+   "file": "162.jpg",
+   "hide": [],
+   "number": "162",
+   "page": 52,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground Symbols 1X3",
+   "crop": [
+    0.480556,
+    0.176155,
+    0.491667,
+    0.221267
+   ],
+   "file": "163.jpg",
+   "hide": [],
+   "number": "163",
+   "page": 52,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Ground U Shaped",
+   "crop": [
+    0.166667,
+    0.502685,
+    0.644444,
+    0.36305
+   ],
+   "file": "164.jpg",
+   "hide": [],
+   "number": "164",
+   "page": 52,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Curved Little Wall",
+   "crop": [
+    0.041667,
+    0.070892,
+    0.452778,
+    0.247046
+   ],
+   "file": "165.jpg",
+   "hide": [],
+   "number": "165",
+   "page": 54,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Curved Medium Wall",
+   "crop": [
+    0.505556,
+    0.030075,
+    0.463889,
+    0.287863
+   ],
+   "file": "166.jpg",
+   "hide": [],
+   "number": "166",
+   "page": 54,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Curved Tall Wall",
+   "crop": [
+    0.041667,
+    0.401719,
+    0.477778,
+    0.337272
+   ],
+   "file": "167.jpg",
+   "hide": [],
+   "number": "167",
+   "page": 54,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "UD Ground XL",
+   "crop": [
+    0.538889,
+    0.487648,
+    0.444444,
+    0.251343
+   ],
+   "file": "168.jpg",
+   "hide": [],
+   "number": "168",
+   "page": 54,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "CD Ground 1X1",
+   "crop": [
+    0.361111,
+    0.773362,
+    0.255556,
+    0.156821
+   ],
+   "file": "169.jpg",
+   "hide": [],
+   "number": "169",
+   "page": 54,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Low Wall Ruins 1",
+   "crop": [
+    0.033333,
+    0.103115,
+    0.455556,
+    0.317938
+   ],
+   "file": "170.jpg",
+   "hide": [],
+   "number": "170",
+   "page": 55,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Low Wall Ruins 2",
+   "crop": [
+    0.502778,
+    0.103115,
+    0.452778,
+    0.320086
+   ],
+   "file": "171.jpg",
+   "hide": [],
+   "number": "171",
+   "page": 55,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Low Angle Ruins",
+   "crop": [
+    0.036111,
+    0.517723,
+    0.461111,
+    0.320086
+   ],
+   "file": "172.jpg",
+   "hide": [],
+   "number": "172",
+   "page": 55,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Low Corridor Ruins",
+   "crop": [
+    0.502778,
+    0.506982,
+    0.461111,
+    0.317938
+   ],
+   "file": "173.jpg",
+   "hide": [],
+   "number": "173",
+   "page": 55,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Low End Ruins",
+   "crop": [
+    0.047222,
+    0.111708,
+    0.461111,
+    0.320086
+   ],
+   "file": "174.jpg",
+   "hide": [],
+   "number": "174",
+   "page": 56,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Medium Wall Ruins",
+   "crop": [
+    0.516667,
+    0.064447,
+    0.458333,
+    0.365199
+   ],
+   "file": "175.jpg",
+   "hide": [],
+   "number": "175",
+   "page": 56,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Medium Angle Ruins",
+   "crop": [
+    0.033333,
+    0.513426,
+    0.475,
+    0.367347
+   ],
+   "file": "176.jpg",
+   "hide": [],
+   "number": "176",
+   "page": 56,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Medium Corridor Ruins",
+   "crop": [
+    0.508333,
+    0.513426,
+    0.475,
+    0.367347
+   ],
+   "file": "177.jpg",
+   "hide": [],
+   "number": "177",
+   "page": 56,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Medium End Ruins",
+   "crop": [
+    0.030556,
+    0.07304,
+    0.477778,
+    0.365199
+   ],
+   "file": "178.jpg",
+   "hide": [],
+   "number": "178",
+   "page": 57,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Wall Ruins 1",
+   "crop": [
+    0.513889,
+    0.023631,
+    0.463889,
+    0.414608
+   ],
+   "file": "179.jpg",
+   "hide": [],
+   "number": "179",
+   "page": 57,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Wall Ruins 2",
+   "crop": [
+    0.047222,
+    0.504834,
+    0.461111,
+    0.416756
+   ],
+   "file": "180.jpg",
+   "hide": [],
+   "number": "180",
+   "page": 57,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Angle Ruins",
+   "crop": [
+    0.491667,
+    0.504834,
+    0.486111,
+    0.416756
+   ],
+   "file": "181.jpg",
+   "hide": [],
+   "number": "181",
+   "page": 57,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Corridor Ruins",
+   "crop": [
+    0.019444,
+    0.045113,
+    0.488889,
+    0.414608
+   ],
+   "file": "182.jpg",
+   "hide": [],
+   "number": "182",
+   "page": 58,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall End Ruins",
+   "crop": [
+    0.5,
+    0.045113,
+    0.488889,
+    0.414608
+   ],
+   "file": "183.jpg",
+   "hide": [],
+   "number": "183",
+   "page": 58,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Wall Columns Ruins",
+   "crop": [
+    0.055556,
+    0.517723,
+    0.461111,
+    0.416756
+   ],
+   "file": "184.jpg",
+   "hide": [],
+   "number": "184",
+   "page": 58,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Angle Columns Ruins",
+   "crop": [
+    0.491667,
+    0.517723,
+    0.486111,
+    0.416756
+   ],
+   "file": "185.jpg",
+   "hide": [],
+   "number": "185",
+   "page": 58,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Corridor Columns Ruins",
+   "crop": [
+    0.019444,
+    0.058002,
+    0.488889,
+    0.410311
+   ],
+   "file": "186.jpg",
+   "hide": [],
+   "number": "186",
+   "page": 59,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall End Columns Ruins",
+   "crop": [
+    0.505556,
+    0.053706,
+    0.491667,
+    0.414608
+   ],
+   "file": "187.jpg",
+   "hide": [],
+   "number": "187",
+   "page": 59,
+   "section": "BONUS BLOCKS"
+  },
+  {
+   "caption": "Tall Wall Entrance Ruins",
+   "crop": [
+    0.302778,
+    0.528464,
+    0.461111,
+    0.410311
+   ],
+   "file": "188.jpg",
+   "hide": [],
+   "number": "188",
+   "page": 59,
+   "section": "BONUS BLOCKS"
+  }
+ ]
+}

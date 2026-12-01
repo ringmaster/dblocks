@@ -1,0 +1,1471 @@
+{
+ "set": "UD",
+ "pdf": {
+  "name": "Ultimate Dungeon PDF.pdf",
+  "bytes": 26232925,
+  "sha256": "646f990dd8b6ebc1b2499529718e90498cf3f2ff335a6146f2f5670ae7f8c398"
+ },
+ "pages": [
+  {
+   "image": "93974dc37a69721e9eec9a6f306f56461658cbd269db0fef6ac5d10c19027cd1",
+   "page": 1
+  },
+  {
+   "image": "c81b0c87627ef14683e5d2db5ef0fcfbe7c8fff9288dda7aa2743a3a24c4e258",
+   "page": 2
+  },
+  {
+   "image": "4631458369f4cf2f7375ec1b8b9d9fcaccdb2a25897b351da04d6ac67c6d710e",
+   "page": 3
+  },
+  {
+   "image": "bdd81184b8d3efefbdb0b46709f5a9a1ea52cd026437e3706b6ee041c70e7655",
+   "page": 4
+  },
+  {
+   "image": "5b8be26b4a1289435eb2d880ffe6be2acf157e3792c75efec72b1900bb8f7375",
+   "page": 5
+  },
+  {
+   "image": "c3fa713d95265809e114655cf815d2cac0145a5c8668ac62acf19d3782b8726c",
+   "page": 6
+  },
+  {
+   "image": "0bf704c55b33632cb7085499b4cb0da007a9a4b15409747c7ffd86253be35689",
+   "page": 7
+  },
+  {
+   "image": "31f9bc5f679ca6f76a4bbb9c4c4d5569b47bc1b4ab4b7c2c6c00f36328ed7c2a",
+   "page": 8
+  },
+  {
+   "image": "9d9fce33dab5a982966cae22fa6c9e0e1791ff966d8713b2e41ef3e6693a2ed1",
+   "page": 9
+  },
+  {
+   "image": "d381a68a1b4e193f4cd5b742d7b794a0426526651c0bf8e6aa34a0688ae43731",
+   "page": 10
+  },
+  {
+   "image": "d16246e8536cb7c390cdf6e1a240f193eb321919e76e7a23b2614e207a3a0105",
+   "page": 11
+  },
+  {
+   "image": "ffecc82efeb5809ab30f914a82e59cf10ed01e23306b54faa2c26869784b6960",
+   "page": 12
+  },
+  {
+   "image": "7471f12cb2698b439b5e567fe196331936c0dffeffcf129009d2fd92a786390a",
+   "page": 13
+  },
+  {
+   "image": "78d80ae0a3d124a7416d774f4d6bc02ecbce11e560f8d1729c4b7caf0058e22d",
+   "page": 14
+  },
+  {
+   "image": "f811a64bc8f411c9e4b995440a3c61ba6b4d94a9e0cc4fed7fd41d2fd442b393",
+   "page": 15
+  },
+  {
+   "image": "1015dd702f2b72743e50431c7ed46507dc0951b0adce9c55839fc1f7c6689a8d",
+   "page": 16
+  },
+  {
+   "image": "03b46b86d32e0f0e1105d7f953be092b92b630c18f93c7f82dc7500e5046bbcf",
+   "page": 17
+  },
+  {
+   "image": "af5e06f21b34724f6a5782f23836e4c717d319f0ce532ecd7796bcdc4a3dce11",
+   "page": 18
+  },
+  {
+   "image": "c8e20f1747fc858ab520d1b84eadb69cff512dc1d3860ae1c48678c5ec196589",
+   "page": 19
+  }
+ ],
+ "pictures": [
+  {
+   "caption": "UJall",
+   "crop": [
+    0.044444,
+    0.086444,
+    0.261111,
+    0.233792
+   ],
+   "file": "001.jpg",
+   "hide": [],
+   "number": "001",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "|Jall Ujindow",
+   "crop": [
+    0.052778,
+    0.357564,
+    0.263889,
+    0.265226
+   ],
+   "file": "004.jpg",
+   "hide": [],
+   "number": "004",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "UJall Chains",
+   "crop": [
+    0.041667,
+    0.695481,
+    0.255556,
+    0.231827
+   ],
+   "file": "007.jpg",
+   "hide": [],
+   "number": "007",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Uall Skulls",
+   "crop": [
+    0.372222,
+    0.088409,
+    0.261111,
+    0.229862
+   ],
+   "file": "002.jpg",
+   "hide": [],
+   "number": "002",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Skulls 2",
+   "crop": [
+    0.688889,
+    0.090373,
+    0.255556,
+    0.231827
+   ],
+   "file": "003.jpg",
+   "hide": [],
+   "number": "003",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Wall Uindow Broken",
+   "crop": [
+    0.383333,
+    0.363458,
+    0.261111,
+    0.259332
+   ],
+   "file": "005.jpg",
+   "hide": [],
+   "number": "005",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "UJall Broken",
+   "crop": [
+    0.363889,
+    0.687623,
+    0.252778,
+    0.229862
+   ],
+   "file": "008.jpg",
+   "hide": [],
+   "number": "008",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Uall Jebris",
+   "crop": [
+    0.694444,
+    0.687623,
+    0.255556,
+    0.231827
+   ],
+   "file": "009.jpg",
+   "hide": [],
+   "number": "009",
+   "page": 2,
+   "section": ""
+  },
+  {
+   "caption": "Door",
+   "crop": [
+    0.058333,
+    0.064833,
+    0.263889,
+    0.304519
+   ],
+   "file": "010.jpg",
+   "hide": [],
+   "number": "010",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Door Bar",
+   "crop": [
+    0.394444,
+    0.062868,
+    0.255556,
+    0.302554
+   ],
+   "file": "011.jpg",
+   "hide": [],
+   "number": "011",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Corridor",
+   "crop": [
+    0.7,
+    0.141454,
+    0.247222,
+    0.220039
+   ],
+   "file": "012.jpg",
+   "hide": [],
+   "number": "012",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "fngle Skulls",
+   "crop": [
+    0.058333,
+    0.438114,
+    0.252778,
+    0.227898
+   ],
+   "file": "013.jpg",
+   "hide": [],
+   "number": "013",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "fngle",
+   "crop": [
+    0.375,
+    0.442043,
+    0.258333,
+    0.229862
+   ],
+   "file": "014.jpg",
+   "hide": [],
+   "number": "014",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ujell",
+   "crop": [
+    0.713889,
+    0.485265,
+    0.25,
+    0.182711
+   ],
+   "file": "015.jpg",
+   "hide": [],
+   "number": "015",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Stones 1",
+   "crop": [
+    0.055556,
+    0.785855,
+    0.258333,
+    0.157171
+   ],
+   "file": "016.jpg",
+   "hide": [],
+   "number": "016",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Stones 2",
+   "crop": [
+    0.383333,
+    0.793713,
+    0.252778,
+    0.153242
+   ],
+   "file": "017.jpg",
+   "hide": [],
+   "number": "017",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Ground Hole",
+   "crop": [
+    0.705556,
+    0.779961,
+    0.25,
+    0.166994
+   ],
+   "file": "018.jpg",
+   "hide": [],
+   "number": "018",
+   "page": 3,
+   "section": ""
+  },
+  {
+   "caption": "Bridge",
+   "crop": [
+    0.030556,
+    0.098232,
+    0.591667,
+    0.204322
+   ],
+   "file": "019.jpg",
+   "hide": [],
+   "number": "019",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Bridge Broken",
+   "crop": [
+    0.672222,
+    0.088409,
+    0.252778,
+    0.192534
+   ],
+   "file": "020.jpg",
+   "hide": [],
+   "number": "020",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Stair 1",
+   "crop": [
+    0.058333,
+    0.383104,
+    0.258333,
+    0.231827
+   ],
+   "file": "021.jpg",
+   "hide": [],
+   "number": "021",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Stair 2",
+   "crop": [
+    0.383333,
+    0.383104,
+    0.252778,
+    0.229862
+   ],
+   "file": "022.jpg",
+   "hide": [],
+   "number": "022",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Jevel",
+   "crop": [
+    0.691667,
+    0.392927,
+    0.266667,
+    0.218075
+   ],
+   "file": "023.jpg",
+   "hide": [],
+   "number": "023",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Stair fngle",
+   "crop": [
+    0.069444,
+    0.699411,
+    0.244444,
+    0.229862
+   ],
+   "file": "024.jpg",
+   "hide": [],
+   "number": "024",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Stair fngle Skulls",
+   "crop": [
+    0.383333,
+    0.701375,
+    0.238889,
+    0.225933
+   ],
+   "file": "025.jpg",
+   "hide": [],
+   "number": "025",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Stair Jown",
+   "crop": [
+    0.694444,
+    0.752456,
+    0.255556,
+    0.163065
+   ],
+   "file": "026.jpg",
+   "hide": [],
+   "number": "026",
+   "page": 4,
+   "section": ""
+  },
+  {
+   "caption": "Bed1",
+   "crop": [
+    0.05,
+    0.074656,
+    0.338889,
+    0.263261
+   ],
+   "file": "027.jpg",
+   "hide": [],
+   "number": "027",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "|all Bags",
+   "crop": [
+    0.430556,
+    0.084479,
+    0.252778,
+    0.235756
+   ],
+   "file": "028.jpg",
+   "hide": [],
+   "number": "028",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Ground Table Full",
+   "crop": [
+    0.408333,
+    0.426326,
+    0.252778,
+    0.206287
+   ],
+   "file": "031.jpg",
+   "hide": [],
+   "number": "031",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Bed 2",
+   "crop": [
+    0.011111,
+    0.37721,
+    0.347222,
+    0.288802
+   ],
+   "file": "030.jpg",
+   "hide": [],
+   "number": "030",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Ground Bench",
+   "crop": [
+    0.058333,
+    0.768173,
+    0.25,
+    0.165029
+   ],
+   "file": "033.jpg",
+   "hide": [],
+   "number": "033",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Uall Barrel",
+   "crop": [
+    0.397222,
+    0.711198,
+    0.261111,
+    0.235756
+   ],
+   "file": "034.jpg",
+   "hide": [],
+   "number": "034",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Ground Bags",
+   "crop": [
+    0.744444,
+    0.129666,
+    0.247222,
+    0.196464
+   ],
+   "file": "029.jpg",
+   "hide": [],
+   "number": "029",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Ground Table Empty",
+   "crop": [
+    0.725,
+    0.444008,
+    0.244444,
+    0.202358
+   ],
+   "file": "032.jpg",
+   "hide": [],
+   "number": "032",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Ground IJood",
+   "crop": [
+    0.702778,
+    0.776031,
+    0.258333,
+    0.163065
+   ],
+   "file": "035.jpg",
+   "hide": [],
+   "number": "035",
+   "page": 5,
+   "section": ""
+  },
+  {
+   "caption": "Torch Basic",
+   "crop": [
+    0.044444,
+    0.066798,
+    0.263889,
+    0.261297
+   ],
+   "file": "036.jpg",
+   "hide": [],
+   "number": "036",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Brazier",
+   "crop": [
+    0.055556,
+    0.40668,
+    0.252778,
+    0.223969
+   ],
+   "file": "039.jpg",
+   "hide": [],
+   "number": "039",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Crystal",
+   "crop": [
+    0.033333,
+    0.70334,
+    0.263889,
+    0.243615
+   ],
+   "file": "042.jpg",
+   "hide": [],
+   "number": "042",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Torch |It",
+   "crop": [
+    0.366667,
+    0.074656,
+    0.255556,
+    0.247544
+   ],
+   "file": "037.jpg",
+   "hide": [],
+   "number": "037",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Uall Wood Ground",
+   "crop": [
+    0.363889,
+    0.390963,
+    0.269444,
+    0.24165
+   ],
+   "file": "040.jpg",
+   "hide": [],
+   "number": "040",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Toxic Jiquid",
+   "crop": [
+    0.369444,
+    0.691552,
+    0.263889,
+    0.253438
+   ],
+   "file": "043.jpg",
+   "hide": [],
+   "number": "043",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Torch Extinguished",
+   "crop": [
+    0.694444,
+    0.064833,
+    0.261111,
+    0.253438
+   ],
+   "file": "038.jpg",
+   "hide": [],
+   "number": "038",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Empty",
+   "crop": [
+    0.7,
+    0.400786,
+    0.252778,
+    0.249509
+   ],
+   "file": "041.jpg",
+   "hide": [],
+   "number": "041",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Fountain Treasure",
+   "crop": [
+    0.702778,
+    0.699411,
+    0.261111,
+    0.233792
+   ],
+   "file": "044.jpg",
+   "hide": [],
+   "number": "044",
+   "page": 6,
+   "section": ""
+  },
+  {
+   "caption": "Ground Tile 1",
+   "crop": [
+    0.05,
+    0.13556,
+    0.244444,
+    0.157171
+   ],
+   "file": "045.jpg",
+   "hide": [],
+   "number": "045",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Symbol Crosshow",
+   "crop": [
+    0.058333,
+    0.430255,
+    0.252778,
+    0.155206
+   ],
+   "file": "048.jpg",
+   "hide": [],
+   "number": "048",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Tile 2",
+   "crop": [
+    0.386111,
+    0.139489,
+    0.247222,
+    0.155206
+   ],
+   "file": "046.jpg",
+   "hide": [],
+   "number": "046",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Tile 3",
+   "crop": [
+    0.716667,
+    0.143418,
+    0.25,
+    0.153242
+   ],
+   "file": "047.jpg",
+   "hide": [],
+   "number": "047",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Symbol Pentacle",
+   "crop": [
+    0.405556,
+    0.436149,
+    0.233333,
+    0.147348
+   ],
+   "file": "049.jpg",
+   "hide": [],
+   "number": "049",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Symbol Fire",
+   "crop": [
+    0.725,
+    0.430255,
+    0.25,
+    0.155206
+   ],
+   "file": "050.jpg",
+   "hide": [],
+   "number": "050",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Symbol Cross 1",
+   "crop": [
+    0.380556,
+    0.744597,
+    0.244444,
+    0.153242
+   ],
+   "file": "052.jpg",
+   "hide": [],
+   "number": "052",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Ground Symbol Cross 2",
+   "crop": [
+    0.711111,
+    0.748527,
+    0.244444,
+    0.151277
+   ],
+   "file": "053.jpg",
+   "hide": [],
+   "number": "053",
+   "page": 7,
+   "section": ""
+  },
+  {
+   "caption": "Prison Cell Joor",
+   "crop": [
+    0.05,
+    0.125737,
+    0.272222,
+    0.347741
+   ],
+   "file": "054.jpg",
+   "hide": [],
+   "number": "054",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Prison Cell Wall",
+   "crop": [
+    0.375,
+    0.125737,
+    0.266667,
+    0.345776
+   ],
+   "file": "055.jpg",
+   "hide": [],
+   "number": "055",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Prison Cell fingle",
+   "crop": [
+    0.694444,
+    0.117878,
+    0.275,
+    0.345776
+   ],
+   "file": "056.jpg",
+   "hide": [],
+   "number": "056",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Prison Ground",
+   "crop": [
+    0.052778,
+    0.726916,
+    0.244444,
+    0.155206
+   ],
+   "file": "057.jpg",
+   "hide": [],
+   "number": "057",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Prison Corner",
+   "crop": [
+    0.372222,
+    0.656189,
+    0.247222,
+    0.222004
+   ],
+   "file": "058.jpg",
+   "hide": [],
+   "number": "058",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Prison Cell J-shaped",
+   "crop": [
+    0.688889,
+    0.534381,
+    0.277778,
+    0.347741
+   ],
+   "file": "059.jpg",
+   "hide": [],
+   "number": "059",
+   "page": 8,
+   "section": ""
+  },
+  {
+   "caption": "Torture Cage",
+   "crop": [
+    0.041667,
+    0.05501,
+    0.261111,
+    0.267191
+   ],
+   "file": "060.jpg",
+   "hide": [],
+   "number": "060",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Wall Wooden Trap",
+   "crop": [
+    0.047222,
+    0.40275,
+    0.258333,
+    0.227898
+   ],
+   "file": "063.jpg",
+   "hide": [],
+   "number": "063",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Ground Jever",
+   "crop": [
+    0.044444,
+    0.719057,
+    0.252778,
+    0.214145
+   ],
+   "file": "066.jpg",
+   "hide": [],
+   "number": "066",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Torture Bed",
+   "crop": [
+    0.325,
+    0.041257,
+    0.352778,
+    0.292731
+   ],
+   "file": "061.jpg",
+   "hide": [
+    {
+     "box": [
+      0.446572,
+      0.331132,
+      0.172564,
+      0.03105
+     ],
+     "sample": [
+      0.446528,
+      0.331041
+     ]
+    }
+   ],
+   "number": "061",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Torture Chair",
+   "crop": [
+    0.7,
+    0.090373,
+    0.252778,
+    0.231827
+   ],
+   "file": "062.jpg",
+   "hide": [],
+   "number": "062",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Ground Grid",
+   "crop": [
+    0.372222,
+    0.459725,
+    0.252778,
+    0.166994
+   ],
+   "file": "064.jpg",
+   "hide": [],
+   "number": "064",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Ground Toxic Poison",
+   "crop": [
+    0.680556,
+    0.46169,
+    0.266667,
+    0.1611
+   ],
+   "file": "065.jpg",
+   "hide": [],
+   "number": "065",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Hole Trap",
+   "crop": [
+    0.380556,
+    0.776031,
+    0.258333,
+    0.166994
+   ],
+   "file": "067.jpg",
+   "hide": [],
+   "number": "067",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Uall Jeapons",
+   "crop": [
+    0.7,
+    0.683694,
+    0.266667,
+    0.267191
+   ],
+   "file": "068.jpg",
+   "hide": [],
+   "number": "068",
+   "page": 9,
+   "section": ""
+  },
+  {
+   "caption": "Small Uall Skulls 1",
+   "crop": [
+    0.044444,
+    0.119843,
+    0.25,
+    0.19057
+   ],
+   "file": "069.jpg",
+   "hide": [],
+   "number": "069",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Small Wall Skulls 2",
+   "crop": [
+    0.375,
+    0.113949,
+    0.252778,
+    0.198428
+   ],
+   "file": "070.jpg",
+   "hide": [],
+   "number": "070",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Small Angle Skulls",
+   "crop": [
+    0.711111,
+    0.117878,
+    0.238889,
+    0.192534
+   ],
+   "file": "071.jpg",
+   "hide": [],
+   "number": "071",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Small Wall",
+   "crop": [
+    0.066667,
+    0.436149,
+    0.25,
+    0.176817
+   ],
+   "file": "072.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Small fngle",
+   "crop": [
+    0.388889,
+    0.426326,
+    0.236111,
+    0.172888
+   ],
+   "file": "073.jpg",
+   "hide": [],
+   "number": "073",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "||Jater",
+   "crop": [
+    0.705556,
+    0.463654,
+    0.25,
+    0.145383
+   ],
+   "file": "074.jpg",
+   "hide": [],
+   "number": "074",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Water UJith Rocks",
+   "crop": [
+    0.055556,
+    0.774067,
+    0.263889,
+    0.145383
+   ],
+   "file": "075.jpg",
+   "hide": [],
+   "number": "075",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "UJater ||jith Skulls",
+   "crop": [
+    0.386111,
+    0.774067,
+    0.252778,
+    0.147348
+   ],
+   "file": "076.jpg",
+   "hide": [],
+   "number": "076",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "UJell (ater",
+   "crop": [
+    0.686111,
+    0.726916,
+    0.261111,
+    0.18664
+   ],
+   "file": "077.jpg",
+   "hide": [],
+   "number": "077",
+   "page": 10,
+   "section": ""
+  },
+  {
+   "caption": "Ach",
+   "crop": [
+    0.138889,
+    0.011788,
+    0.336111,
+    0.32613
+   ],
+   "file": "078.jpg",
+   "hide": [],
+   "number": "078",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Arch Broken",
+   "crop": [
+    0.566667,
+    0.041257,
+    0.266667,
+    0.302554
+   ],
+   "file": "079.jpg",
+   "hide": [],
+   "number": "079",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "ffutel",
+   "crop": [
+    0.080556,
+    0.383104,
+    0.366667,
+    0.202358
+   ],
+   "file": "080.jpg",
+   "hide": [],
+   "number": "080",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "ffutel Ujthout Sheet",
+   "crop": [
+    0.536111,
+    0.383104,
+    0.375,
+    0.208251
+   ],
+   "file": "081.jpg",
+   "hide": [],
+   "number": "081",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Double Door Jert",
+   "crop": [
+    0.175,
+    0.632613,
+    0.25,
+    0.335953
+   ],
+   "file": "082.jpg",
+   "hide": [
+    {
+     "box": [
+      0.192294,
+      0.966059,
+      0.215001,
+      0.027185
+     ],
+     "sample": [
+      0.191667,
+      0.965619
+     ]
+    }
+   ],
+   "number": "082",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Double Door Right",
+   "crop": [
+    0.583333,
+    0.634578,
+    0.238889,
+    0.333988
+   ],
+   "file": "083.jpg",
+   "hide": [
+    {
+     "box": [
+      0.600918,
+      0.966059,
+      0.227321,
+      0.028639
+     ],
+     "sample": [
+      0.600694,
+      0.965619
+     ]
+    }
+   ],
+   "number": "083",
+   "page": 11,
+   "section": ""
+  },
+  {
+   "caption": "Column",
+   "crop": [
+    0.058333,
+    0.13556,
+    0.255556,
+    0.347741
+   ],
+   "file": "084.jpg",
+   "hide": [],
+   "number": "084",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Slave Chains",
+   "crop": [
+    0.383333,
+    0.168959,
+    0.261111,
+    0.306483
+   ],
+   "file": "085.jpg",
+   "hide": [],
+   "number": "085",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Square",
+   "crop": [
+    0.697222,
+    0.125737,
+    0.269444,
+    0.357564
+   ],
+   "file": "086.jpg",
+   "hide": [],
+   "number": "086",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Skulls",
+   "crop": [
+    0.055556,
+    0.603143,
+    0.252778,
+    0.290766
+   ],
+   "file": "087.jpg",
+   "hide": [],
+   "number": "087",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Skulls Broken 1",
+   "crop": [
+    0.383333,
+    0.652259,
+    0.241667,
+    0.237721
+   ],
+   "file": "088.jpg",
+   "hide": [],
+   "number": "088",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Skulls Broken 2",
+   "crop": [
+    0.711111,
+    0.681729,
+    0.252778,
+    0.210216
+   ],
+   "file": "089.jpg",
+   "hide": [],
+   "number": "089",
+   "page": 12,
+   "section": ""
+  },
+  {
+   "caption": "Column Square Key",
+   "crop": [
+    0.047222,
+    0.119843,
+    0.272222,
+    0.379175
+   ],
+   "file": "090.jpg",
+   "hide": [],
+   "number": "090",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Column Round Key",
+   "crop": [
+    0.377778,
+    0.121807,
+    0.269444,
+    0.37721
+   ],
+   "file": "091.jpg",
+   "hide": [],
+   "number": "091",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Javel Key",
+   "crop": [
+    0.719444,
+    0.284872,
+    0.252778,
+    0.210216
+   ],
+   "file": "092.jpg",
+   "hide": [],
+   "number": "092",
+   "page": 13,
+   "section": ""
+  },
+  {
+   "caption": "Uall Round fngle",
+   "crop": [
+    0.055556,
+    0.068762,
+    0.258333,
+    0.212181
+   ],
+   "file": "093.jpg",
+   "hide": [],
+   "number": "093",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "UJall Corner",
+   "crop": [
+    0.075,
+    0.385069,
+    0.244444,
+    0.225933
+   ],
+   "file": "096.jpg",
+   "hide": [],
+   "number": "096",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Stair UJithout Bones",
+   "crop": [
+    0.386111,
+    0.060904,
+    0.252778,
+    0.223969
+   ],
+   "file": "094.jpg",
+   "hide": [],
+   "number": "094",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Uall Diagonal",
+   "crop": [
+    0.388889,
+    0.410609,
+    0.255556,
+    0.198428
+   ],
+   "file": "097.jpg",
+   "hide": [],
+   "number": "097",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Stair Angle UJithout Bones",
+   "crop": [
+    0.7,
+    0.058939,
+    0.244444,
+    0.225933
+   ],
+   "file": "095.jpg",
+   "hide": [],
+   "number": "095",
+   "page": 14,
+   "section": ""
+  },
+  {
+   "caption": "Prison Cell Door 2",
+   "crop": [
+    0.711111,
+    0.383104,
+    0.216667,
+    0.235756
+   ],
+   "file": "098.jpg",
+   "hide": [],
+   "number": "098",
+   "page": 14,
+   "section": ""
+  }
+ ]
+}
