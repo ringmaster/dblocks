@@ -23,7 +23,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { findFiles, findSetPdfs, STORED_MEASUREMENTS } from './build-library.js';
+import { findFiles, findSetPdfs, findSourceStls, STORED_MEASUREMENTS } from './build-library.js';
 import { parseFileName, setForCode, stlStats } from './catalog-lib.js';
 import { checkStlFolder, loadConfig } from './config.js';
 import { picturesFromPositions, POSITIONS_DIR, sha256 } from './pdf-pictures.js';
@@ -67,7 +67,7 @@ function measure(source, library) {
   const cache = readJson(join(library, '.cache', 'measurements.json'));
   const records = [];
   let read = 0;
-  for (const path of findFiles(source, /\.stl$/i)) {
+  for (const path of findSourceStls(source)) {
     const stat = statSync(path);
     let entry = cache[relative(source, path)];
     if (!entry || entry.unverified || entry.bytes !== stat.size || entry.mtimeMs !== stat.mtimeMs) {

@@ -102,6 +102,14 @@ export function findFiles(dir, pattern) {
   return found;
 }
 
+// Lists the STL files in the source folder. Files that the build itself makes,
+// such as "<name> (classic grid).stl", are left out, so a library folder can
+// be used as the source folder.
+export function findSourceStls(source) {
+  const made = `${CLASSIC_GRID.suffix}.stl`.toLowerCase();
+  return findFiles(source, /\.stl$/i).filter((path) => !basename(path).toLowerCase().endsWith(made));
+}
+
 // Finds each set's PDF among `pdfPaths`. The path in sets.js is tried first;
 // otherwise any PDF with the same file name counts, so the download folder
 // can be laid out in any way. Returns a map from set code to PDF path.
@@ -124,8 +132,13 @@ export function loadStoredMeasurements(path = STORED_MEASUREMENTS) {
 // The stored measurement for a file, when exactly one stored file has the same
 // name and size. Returns a cache entry, marked `unverified` unless the
 // modified time also matches. Returns null otherwise.
+// A file that an organized library renamed, such as "<name> (older version).stl",
+// is looked up under its original name.
 export function storedMeasurement(stored, fileName, stat) {
-  const candidates = (Object.hasOwn(stored?.files ?? {}, fileName) ? stored.files[fileName] : []).filter((candidate) => candidate.bytes === stat.size);
+  const storedFiles = stored?.files ?? {};
+  const originalName = fileName.replace(/ \(older version(?: \d+)?\)(\.stl)$/i, '$1');
+  const name = Object.hasOwn(storedFiles, fileName) ? fileName : originalName;
+  const candidates = (Object.hasOwn(storedFiles, name) ? storedFiles[name] : []).filter((candidate) => candidate.bytes === stat.size);
   if (candidates.length !== 1) return null;
   const [known] = candidates;
   const entry = { bytes: stat.size, mtimeMs: stat.mtimeMs, hash: known.hash, triangles: known.triangles, size: known.size };
@@ -146,7 +159,9 @@ function measureAll(source, files, cachePath, stored) {
   const cache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')) : {};
   const measured = [];
   let read = 0;
-  for (const path of files) {
+  console.log(`  found ${files.length} STL files`);
+  for (const [index, path] of files.entries()) {
+    if ((index + 1) % 250 === 0) console.log(`  looked up ${index + 1} of ${files.length}`);
     const stat = statSync(path);
     const key = relative(source, path);
     let entry = cache[key];
@@ -155,7 +170,7 @@ function measureAll(source, files, cachePath, stored) {
       if (!entry) {
         entry = measureFile(path, stat);
         read++;
-        if (read % 100 === 0) console.log(`  measured ${read} files`);
+        if (read % 25 === 0) console.log(`  read ${read} files that have no stored measurement`);
       }
       cache[key] = entry;
     }
@@ -472,7 +487,7 @@ export async function buildLibrary({ source, library, copy = false, pictures: fo
 // Returns the slow work that is left: { toCut, needVision, classicJobs, pdfFor, report }.
 async function writeCatalog({ source, library, copy, dryRun, stored, positionsDir, forcePictures }) {
   console.log('Measuring STL files');
-  const measured = measureAll(source, findFiles(source, /\.stl$/i), measurementsPath(library), stored);
+  const measured = measureAll(source, findSourceStls(source), measurementsPath(library), stored);
   const files = resolveDuplicates(measured);
   console.log(`  ${measured.length} files, ${files.length} distinct models`);
 

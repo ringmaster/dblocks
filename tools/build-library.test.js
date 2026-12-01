@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { buildLibrary, planClassicGrid, storedClassicResults, storedMeasurement } from './build-library.js';
+import { buildLibrary, findSourceStls, planClassicGrid, storedClassicResults, storedMeasurement } from './build-library.js';
 import { ON_DEMAND_FILE } from './on-demand.js';
 import { METHOD_VERSION } from './regrid.js';
 
@@ -35,12 +35,30 @@ describe('storedMeasurement', () => {
     expect(storedMeasurement(stored, 'A.stl', { size: 100, mtimeMs: 9 })).toMatchObject({ hash: 'abc', mtimeMs: 9, unverified: true });
   });
 
+  it('looks up a file that an organized library renamed under its original name', () => {
+    expect(storedMeasurement(stored, 'A (older version).stl', { size: 200, mtimeMs: 5 })).toMatchObject({ hash: 'def' });
+    expect(storedMeasurement(stored, 'A (older version 2).stl', { size: 100, mtimeMs: 5 })).toMatchObject({ hash: 'abc' });
+    expect(storedMeasurement(stored, 'A (older version).stl', { size: 300, mtimeMs: 5 })).toBeNull();
+  });
+
   it('returns null for a size that is not stored, a name that is not stored, or two stored files with the same size', () => {
     expect(storedMeasurement(stored, 'A.stl', { size: 300, mtimeMs: 5 })).toBeNull();
     expect(storedMeasurement(stored, 'C.stl', { size: 100, mtimeMs: 5 })).toBeNull();
     expect(storedMeasurement(stored, '__proto__', { size: 100, mtimeMs: 5 })).toBeNull();
     expect(storedMeasurement(stored, 'B.stl', { size: 100, mtimeMs: 5 })).toBeNull();
     expect(storedMeasurement(null, 'A.stl', { size: 100, mtimeMs: 5 })).toBeNull();
+  });
+});
+
+describe('findSourceStls', () => {
+  it('leaves out the classic grid blocks that the build makes', () => {
+    mkdirSync(join(root, 'sets', 'cd', 'stl-classic'), { recursive: true });
+    mkdirSync(join(root, 'sets', 'cd', 'stl'), { recursive: true });
+    writeFileSync(join(root, 'sets', 'cd', 'stl', 'CD-001-NL-Ground.stl'), 'solid');
+    writeFileSync(join(root, 'sets', 'cd', 'stl-classic', 'CD-001-NL-Ground (classic grid).stl'), 'solid');
+    writeFileSync(join(root, 'sets', 'cd', 'stl', 'CD-002-NL-Wall (Classic Grid).STL'), 'solid');
+    writeFileSync(join(root, 'notes.txt'), 'text');
+    expect(findSourceStls(root)).toEqual([join(root, 'sets', 'cd', 'stl', 'CD-001-NL-Ground.stl')]);
   });
 });
 

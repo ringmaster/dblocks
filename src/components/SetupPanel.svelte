@@ -83,7 +83,7 @@
     <div class="setup-build" aria-live="polite">
       {#if running}
         <h3>Building the library</h3>
-        <p class="muted">The first build reads every STL file and can take a long time. Later builds only handle new or changed files.</p>
+        <p class="muted">The catalog shows once the build has listed your STL files. Files that the catalog has no stored measurements for are read first, which takes longer.</p>
       {:else}
         <h3 class="error">The library build failed</h3>
         <p class="error">{build.error}</p>
