@@ -6,6 +6,8 @@
 // build the library need. A relative folder is relative to the project folder.
 //
 //   stlFolder      the folder that holds the downloaded STL files and PDFs; only read
+//   organize       true to copy the STL files and PDFs into the library folder (default: false);
+//                  false serves them from stlFolder through a file map
 //   libraryFolder  where the library is built and served from (default: library)
 //   host           the address that `npm start` serves on (default: 127.0.0.1)
 //   port           the port that `npm start` serves on (default: 8080)
@@ -19,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 export const projectDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG_NAME = 'dblocks.config.json';
 
-const DEFAULTS = { stlFolder: null, libraryFolder: 'library', host: '127.0.0.1', port: 8080, deployFolder: null };
+const DEFAULTS = { stlFolder: null, organize: false, libraryFolder: 'library', host: '127.0.0.1', port: 8080, deployFolder: null };
 
 // Returns the settings with defaults filled in and folders made absolute.
 // A missing file gives the defaults. A file that is not valid JSON, or has a
@@ -42,6 +44,9 @@ export function loadConfig(path = join(projectDir, CONFIG_NAME)) {
     if (config[key] !== null && (typeof config[key] !== 'string' || config[key] === '')) {
       throw new Error(`In ${path}, "${key}" must be text.`);
     }
+  }
+  if (typeof config.organize !== 'boolean') {
+    throw new Error(`In ${path}, "organize" must be true or false.`);
   }
   if (!Number.isInteger(config.port) || config.port < 1 || config.port > 65535) {
     throw new Error(`In ${path}, "port" must be a whole number from 1 to 65535.`);
@@ -74,7 +79,10 @@ export function pathExample(platform = process.platform) {
   return '/home/you/Downloads/Dungeon Blocks';
 }
 
-// Checks the settings that the setup form sends: { stlFolder, libraryFolder }.
+// Checks the settings that the setup form sends: { stlFolder, organize, libraryFolder }.
+// Without `organize`, the library folder is always "library" in the project
+// folder, because it then holds only the catalog, the pictures and the
+// converted XL blocks. With `organize`, the library folder must be given.
 // Spaces and quotes around a folder are removed, because Windows Explorer's
 // "Copy as path" adds quotes. `~` at the start of a folder means the home folder. A relative library folder
 // is relative to the project folder; the STL folder must be a full path.
@@ -91,8 +99,12 @@ export function validateSettings(input, { home = homedir(), base = projectDir, p
   else if (!isFolder(stlFolder)) errors.stlFolder = 'This folder does not exist.';
   else if (!containsStl(stlFolder)) errors.stlFolder = 'This folder and its subfolders have no STL files.';
 
-  const libraryFolder = resolve(base, expand(text(input?.libraryFolder) || DEFAULTS.libraryFolder));
-  if (!errors.stlFolder && (isInside(libraryFolder, stlFolder) || isInside(stlFolder, libraryFolder))) {
+  const organize = input?.organize === true;
+  const libraryText = organize ? expand(text(input?.libraryFolder)) : DEFAULTS.libraryFolder;
+  const libraryFolder = libraryText ? resolve(base, libraryText) : null;
+  if (!libraryFolder) {
+    errors.libraryFolder = 'Enter the folder for the organized copies.';
+  } else if (!errors.stlFolder && (isInside(libraryFolder, stlFolder) || isInside(stlFolder, libraryFolder))) {
     errors.libraryFolder = 'The library folder cannot be inside the STL folder, or hold it.';
   } else if (existsSync(libraryFolder) && !isFolder(libraryFolder)) {
     errors.libraryFolder = 'This is a file, not a folder.';
@@ -101,7 +113,7 @@ export function validateSettings(input, { home = homedir(), base = projectDir, p
   }
 
   if (errors.stlFolder) stlFolder = null;
-  return { values: { stlFolder, libraryFolder }, errors };
+  return { values: { stlFolder, organize, libraryFolder }, errors };
 }
 
 // Writes the settings into the config file and keeps its other settings.
@@ -114,7 +126,8 @@ export function saveSettings(values, path = join(projectDir, CONFIG_NAME)) {
   } catch {
     current = {};
   }
-  writeFileSync(path, JSON.stringify({ ...current, stlFolder: values.stlFolder, libraryFolder: values.libraryFolder }, null, 2) + '\n');
+  const { stlFolder, organize, libraryFolder } = values;
+  writeFileSync(path, JSON.stringify({ ...current, stlFolder, organize, libraryFolder }, null, 2) + '\n');
 }
 
 function isFolder(path) {

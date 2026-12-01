@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { describe, expect, it, vi } from 'vitest';
-import { createLibraryRunner, LOG_LINES } from './library-runner.js';
+import { builderArgs, createLibraryRunner, LOG_LINES } from './library-runner.js';
 
 // The fake child process has the parts of a ChildProcess the runner uses:
 // `stdout` and `stderr` streams, and the 'exit' (code) and 'error' (Error) events.
@@ -98,5 +98,12 @@ describe('createLibraryRunner', () => {
     runner.state.log.push('changed');
     runner.state.status = 'changed';
     expect(runner.state).toMatchObject({ status: 'idle', log: [] });
+  });
+});
+
+describe('builderArgs', () => {
+  it('passes --copy only when organize is on', () => {
+    expect(builderArgs({ stlFolder: '/stls', organize: true, libraryFolder: '/library' })).toEqual(['--source', '/stls', '--library', '/library', '--copy']);
+    expect(builderArgs({ stlFolder: '/stls', organize: false, libraryFolder: '/library' })).toEqual(['--source', '/stls', '--library', '/library', '--no-copy']);
   });
 });

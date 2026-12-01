@@ -1590,3 +1590,8 @@ svg {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+.setup-note {
+  margin: -0.4rem 0 0 1.6rem;
+  font-size: 0.85rem;
+}

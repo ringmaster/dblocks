@@ -1,8 +1,9 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { createReadStream, statSync } from 'node:fs';
-import { extname, join, resolve, sep } from 'node:path';
+import { extname, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { loadConfig } from './tools/config.js';
+import { createLibraryResolver } from './tools/library-files.js';
 
 // The page is served next to the library/ folder. Relative asset URLs keep it
 // working from any folder.
@@ -36,12 +37,14 @@ function serveLibrary() {
   };
 }
 
-// Serves one file from the library folder, or passes the request on.
+const resolveLibraryFile = createLibraryResolver();
+
+// Serves one file from the library, or passes the request on. A library built
+// without copies serves its STL files and PDFs from the source folder.
 function libraryMiddleware(request, response, next) {
-  const root = libraryDir();
   try {
-    const path = resolve(join(root, decodeURIComponent(request.url.split('?')[0])));
-    if (!path.startsWith(root + sep)) return next();
+    const path = resolveLibraryFile(libraryDir(), decodeURIComponent(request.url.split('?')[0]).replace(/^\/+/, ''));
+    if (!path) return next();
     const stat = statSync(path);
     if (!stat.isFile()) return next();
     response.setHeader('Content-Type', CONTENT_TYPES[extname(path).toLowerCase()] ?? 'application/octet-stream');

@@ -1,16 +1,23 @@
 // Builds the organized model library and its catalog from the unsorted download folder.
 //
 // Usage:
-//   node tools/build-library.js [--source "<download folder>"] [--library "<library folder>"] [--pictures] [--dry-run]
+//   node tools/build-library.js [--source "<download folder>"] [--library "<library folder>"] [--copy | --no-copy] [--pictures] [--dry-run]
 //
 // --source and --library default to stlFolder and libraryFolder in dblocks.config.json.
+// --copy and --no-copy default to "organize" in dblocks.config.json, which defaults to false.
 // The source folder is only read. Nothing in it is changed, moved or deleted.
+//
+// With --copy, the STL files and set PDFs are copied into the library, so any
+// static web server can serve it. With --no-copy, the library gets files.json
+// instead, which maps each library path to its file in the source folder; only
+// the `npm start` and `npm run dev` servers can read it (see library-files.js).
 //
 // Result inside --library:
 //   catalog.json                      everything the web page needs to list and search models
-//   sets/<set slug>/stl/*.stl         the set's STL files
+//   files.json                        without --copy: library paths of STL files and PDFs, mapped to the source folder
+//   sets/<set slug>/stl/*.stl         with --copy: the set's STL files
 //   sets/<set slug>/images/*.jpg      one picture per model, cut from the set's PDF
-//   sets/<set slug>/<set PDF>.pdf     a copy of the set's "All blocks" PDF
+//   sets/<set slug>/<set PDF>.pdf     with --copy: a copy of the set's "All blocks" PDF
 //   sets/<alternate slug>/...         the same, for alternate sets such as HG2
 //   sets/<set slug>/stl-classic/*.stl XL blocks converted for the classic grid (see regrid.js)
 //   sets/basics/stl/*.stl             grids, borders, keys and adaptors
@@ -25,8 +32,8 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   attachAlternates,
@@ -44,6 +51,7 @@ import {
   tagsFor
 } from './catalog-lib.js';
 import { checkStlFolder, loadConfig } from './config.js';
+import { FILE_MAP_NAME } from './library-files.js';
 import { convertBlocks } from './regrid-pool.js';
 import { METHOD_VERSION } from './regrid.js';
 import { ALTERNATE_SETS, BASICS, CLASSIC_GRID, SETS } from './sets.js';
@@ -56,6 +64,8 @@ export function parseArgs(argv, config = loadConfig()) {
   const args = { pictures: false, dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--source') args.source = argv[++i];
+    else if (argv[i] === '--copy') args.copy = true;
+    else if (argv[i] === '--no-copy') args.copy = false;
     else if (argv[i] === '--library') args.library = argv[++i];
     else if (argv[i] === '--pictures') args.pictures = true;
     else if (argv[i] === '--dry-run') args.dryRun = true;
@@ -67,6 +77,7 @@ export function parseArgs(argv, config = loadConfig()) {
     args.source = config.stlFolder;
   }
   args.library ??= config.libraryFolder;
+  args.copy ??= config.organize === true;
   return args;
 }
 
@@ -155,6 +166,16 @@ export function resolveDuplicates(measured) {
     });
   }
   return unique;
+}
+
+// The file map that a library without copies uses: { source, files }, where
+// files maps each library path to its path relative to the source folder.
+// `files` holds { libraryPath, path } and `pdfs` holds { libraryPath, path },
+// with `path` absolute. Paths in the map always use forward slashes.
+export function fileMapFor(source, files, pdfs) {
+  const map = {};
+  for (const { libraryPath, path } of [...files, ...pdfs]) map[libraryPath] = relative(source, path).split(sep).join('/');
+  return { source, files: map };
 }
 
 function copyIfChanged(from, to) {
@@ -288,7 +309,9 @@ export function classicGridAlternate(entry, result) {
 }
 
 // Builds or updates the library in `library` from the STL files and PDFs in `source`.
-export async function buildLibrary({ source, library, pictures: forcePictures = false, dryRun = false }) {
+// With `copy`, the STL files and PDFs are copied into the library; otherwise the
+// library gets a file map that points at them in `source`.
+export async function buildLibrary({ source, library, copy = false, pictures: forcePictures = false, dryRun = false }) {
   mkdirSync(library, { recursive: true });
 
   console.log('Measuring STL files');
@@ -296,25 +319,33 @@ export async function buildLibrary({ source, library, pictures: forcePictures = 
   const files = resolveDuplicates(measured);
   console.log(`  ${measured.length} files, ${files.length} distinct models`);
 
-  console.log('Copying STL files');
+  console.log(copy ? 'Copying STL files' : 'Listing STL files');
   let copied = 0;
   for (const file of files) {
     file.parsed = parseFileName(file.fileName);
     const set = setForCode(file.parsed.set);
     file.libraryPath = `sets/${set.slug}/stl/${file.libraryName}`;
-    if (!dryRun && copyIfChanged(file.path, join(library, file.libraryPath))) {
+    if (copy && !dryRun && copyIfChanged(file.path, join(library, file.libraryPath))) {
       copied++;
       if (copied % 50 === 0) console.log(`  copied ${copied}`);
     }
   }
-  console.log(`  copied ${copied} new or changed files`);
+  if (copy) console.log(`  copied ${copied} new or changed files`);
 
-  console.log('Copying PDFs');
+  console.log(copy ? 'Copying PDFs' : 'Listing PDFs');
   const pdfFor = findSetPdfs([...SETS, ...ALTERNATE_SETS], source, findFiles(source, /\.pdf$/i));
-  for (const set of [...SETS, ...ALTERNATE_SETS]) {
-    if (!dryRun && pdfFor.has(set.code)) copyIfChanged(pdfFor.get(set.code), join(library, libraryPdfPath(set)));
+  const pdfs = [...SETS, ...ALTERNATE_SETS].filter((set) => pdfFor.has(set.code)).map((set) => ({ libraryPath: libraryPdfPath(set), path: pdfFor.get(set.code) }));
+  for (const pdf of pdfs) {
+    if (copy && !dryRun) copyIfChanged(pdf.path, join(library, pdf.libraryPath));
   }
   console.log(`  found ${pdfFor.size} set PDFs`);
+
+  // A library without copies serves the files from the source folder through the map.
+  // A library with copies must not keep an old map, which would win over the copies.
+  const mapPath = join(library, FILE_MAP_NAME);
+  if (copy) rmSync(mapPath, { force: true });
+  else writeFileSync(mapPath, JSON.stringify(fileMapFor(source, files, pdfs)));
+  const hasPdf = (set) => (copy ? existsSync(join(library, libraryPdfPath(set))) : pdfFor.has(set.code));
 
   console.log('Matching pictures');
   const pictures = extractPictures(pdfFor, library, forcePictures);
@@ -395,7 +426,7 @@ export async function buildLibrary({ source, library, pictures: forcePictures = 
         name: set.name,
         slug: set.slug,
         scale: set.scale,
-        pdf: set.pdf && existsSync(join(library, libraryPdfPath(set))) ? libraryPdfPath(set) : null,
+        pdf: set.pdf && hasPdf(set) ? libraryPdfPath(set) : null,
         count: entries.filter((entry) => entry.set === set.code).length
       }))
       .filter((set) => set.count > 0),
@@ -404,7 +435,7 @@ export async function buildLibrary({ source, library, pictures: forcePictures = 
       of: set.of,
       label: set.label,
       name: set.name,
-      pdf: set.pdf && existsSync(join(library, libraryPdfPath(set))) ? libraryPdfPath(set) : null,
+      pdf: set.pdf && hasPdf(set) ? libraryPdfPath(set) : null,
       count: alternates.filter((alternate) => alternate.set === set.code).length
     }))
       .concat({

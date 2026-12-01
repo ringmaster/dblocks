@@ -13,12 +13,17 @@ const builderPath = join(dirname(fileURLToPath(import.meta.url)), 'build-library
 // How many output lines the page can see.
 export const LOG_LINES = 200;
 
-// Starts tools/build-library.js. Returns a ChildProcess with stdout and stderr streams.
-function forkBuilder({ stlFolder, libraryFolder }) {
-  return fork(builderPath, ['--source', stlFolder, '--library', libraryFolder], { silent: true });
+// The command line for tools/build-library.js.
+export function builderArgs({ stlFolder, organize, libraryFolder }) {
+  return ['--source', stlFolder, '--library', libraryFolder, organize ? '--copy' : '--no-copy'];
 }
 
-// `spawn` starts a build for { stlFolder, libraryFolder } and returns an
+// Starts tools/build-library.js. Returns a ChildProcess with stdout and stderr streams.
+function forkBuilder(settings) {
+  return fork(builderPath, builderArgs(settings), { silent: true });
+}
+
+// `spawn` starts a build for { stlFolder, organize, libraryFolder } and returns an
 // EventEmitter with `stdout` and `stderr` streams that emits 'exit' (code) and
 // 'error' (Error). Tests pass a fake one.
 export function createLibraryRunner({ spawn = forkBuilder } = {}) {

@@ -119,11 +119,11 @@ describe('POST /api/settings', () => {
   it('saves good settings, keeps the other settings, and starts a build', async () => {
     writeFileSync(configPath, JSON.stringify({ port: 9000, deployFolder: '/srv/site' }));
     const libraryFolder = join(root, 'library');
-    const result = await postSettings({ stlFolder, libraryFolder });
+    const result = await postSettings({ stlFolder, organize: true, libraryFolder });
     expect(result.status).toBe(200);
-    expect(JSON.parse(readFileSync(configPath, 'utf8'))).toEqual({ port: 9000, deployFolder: '/srv/site', stlFolder, libraryFolder });
-    expect(runner.start).toHaveBeenCalledWith({ stlFolder, libraryFolder });
-    expect(result.body).toMatchObject({ configured: true, problem: null, hasCatalog: false, settings: { stlFolder, libraryFolder } });
+    expect(JSON.parse(readFileSync(configPath, 'utf8'))).toEqual({ port: 9000, deployFolder: '/srv/site', stlFolder, organize: true, libraryFolder });
+    expect(runner.start).toHaveBeenCalledWith({ stlFolder, organize: true, libraryFolder });
+    expect(result.body).toMatchObject({ configured: true, problem: null, hasCatalog: false, settings: { stlFolder, organize: true, libraryFolder } });
   });
 });
 
@@ -151,9 +151,9 @@ describe('GET /api/status', () => {
   it('reports a library that has a catalog', async () => {
     mkdirSync(join(root, 'library'));
     writeFileSync(join(root, 'library', 'catalog.json'), '{}');
-    writeFileSync(configPath, JSON.stringify({ stlFolder, libraryFolder: 'library' }));
+    writeFileSync(configPath, JSON.stringify({ stlFolder, organize: true, libraryFolder: 'library' }));
     const result = await call();
-    expect(result.body).toMatchObject({ configured: true, hasCatalog: true, settings: { stlFolder, libraryFolder: join(root, 'library') } });
+    expect(result.body).toMatchObject({ configured: true, hasCatalog: true, settings: { stlFolder, organize: true, libraryFolder: join(root, 'library') } });
   });
 
   it('only accepts GET', async () => {

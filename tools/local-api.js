@@ -1,7 +1,7 @@
 // The setup API that `npm start` adds to the local server.
 //
 //   GET  /api/status    the settings, whether a library exists, and the build progress
-//   POST /api/settings  checks { stlFolder, libraryFolder }, writes them to the
+//   POST /api/settings  checks { stlFolder, organize, libraryFolder }, writes them to the
 //                       config file, and starts a library build
 //
 // The API exists only under `npm start`. A static copy of the page gets a 404
@@ -26,9 +26,9 @@ export function readStatus(configPath, runner) {
   try {
     config = loadConfig(configPath);
   } catch (error) {
-    return { configured: false, problem: error.message, settings: { stlFolder: '', libraryFolder: '' }, hasCatalog: false, pathExample: pathExample(), build: runner.state };
+    return { configured: false, problem: error.message, settings: { stlFolder: '', organize: false, libraryFolder: '' }, hasCatalog: false, pathExample: pathExample(), build: runner.state };
   }
-  const settings = { stlFolder: config.stlFolder ?? '', libraryFolder: config.libraryFolder };
+  const settings = { stlFolder: config.stlFolder ?? '', organize: config.organize, libraryFolder: config.libraryFolder };
   let problem = null;
   if (config.found && config.stlFolder) {
     const { errors } = validateSettings(settings);

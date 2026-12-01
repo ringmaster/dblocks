@@ -21,7 +21,7 @@ const write = (settings) => writeFileSync(path, typeof settings === 'string' ? s
 describe('loadConfig', () => {
   it('gives the defaults when there is no file', () => {
     const config = loadConfig(path);
-    expect(config).toMatchObject({ found: false, stlFolder: null, libraryFolder: join(root, 'library'), host: '127.0.0.1', port: 8080, deployFolder: null });
+    expect(config).toMatchObject({ found: false, stlFolder: null, organize: false, libraryFolder: join(root, 'library'), host: '127.0.0.1', port: 8080, deployFolder: null });
   });
 
   it('makes relative folders relative to the config file and keeps absolute ones', () => {
@@ -53,6 +53,11 @@ describe('loadConfig', () => {
     expect(() => loadConfig(path)).toThrow(/"stlFolder" must be text/);
     write({ libraryFolder: '' });
     expect(() => loadConfig(path)).toThrow(/"libraryFolder" must be text/);
+  });
+
+  it('refuses organize that is not true or false', () => {
+    write({ organize: 'yes' });
+    expect(() => loadConfig(path)).toThrow(/"organize" must be true or false/);
   });
 
   it('refuses a port that is not a whole number from 1 to 65535', () => {
@@ -95,20 +100,35 @@ describe('validateSettings', () => {
     return join(root, 'stls');
   };
   const check = (input) => validateSettings(input, { home: root, base: join(root, 'project') });
+  const projectLibrary = () => join(root, 'project', 'library');
 
-  it('accepts an STL folder with an STL in a subfolder, and puts a relative library in the project folder', () => {
-    const result = check({ stlFolder: stl(), libraryFolder: 'library' });
-    expect(result).toEqual({ values: { stlFolder: join(root, 'stls'), libraryFolder: join(root, 'project', 'library') }, errors: {} });
+  it('accepts an STL folder with an STL in a subfolder, and uses the project library without organize', () => {
+    const result = check({ stlFolder: stl(), libraryFolder: '/ignored' });
+    expect(result).toEqual({ values: { stlFolder: join(root, 'stls'), organize: false, libraryFolder: projectLibrary() }, errors: {} });
   });
 
-  it('uses the default library folder when it is blank, and trims spaces', () => {
-    const result = check({ stlFolder: `  ${stl()}  `, libraryFolder: '  ' });
-    expect(result.values).toEqual({ stlFolder: join(root, 'stls'), libraryFolder: join(root, 'project', 'library') });
+  it('uses the given library folder with organize, relative to the project folder', () => {
+    const result = check({ stlFolder: stl(), organize: true, libraryFolder: 'copies' });
+    expect(result).toEqual({ values: { stlFolder: join(root, 'stls'), organize: true, libraryFolder: join(root, 'project', 'copies') }, errors: {} });
+  });
+
+  it('needs a library folder with organize', () => {
+    const result = check({ stlFolder: stl(), organize: true, libraryFolder: '  ' });
+    expect(result.errors.libraryFolder).toMatch(/Enter the folder for the organized copies/);
+    expect(result.values.libraryFolder).toBeNull();
+  });
+
+  it('only treats organize: true as organize', () => {
+    expect(check({ stlFolder: stl(), organize: 'yes', libraryFolder: '/x' }).values).toMatchObject({ organize: false, libraryFolder: projectLibrary() });
+  });
+
+  it('trims spaces', () => {
+    expect(check({ stlFolder: `  ${stl()}  ` }).values.stlFolder).toBe(join(root, 'stls'));
   });
 
   it('removes quotes around a folder, as Windows Explorer adds them', () => {
     const stlFolder = stl();
-    expect(check({ stlFolder: `"${stlFolder}"`, libraryFolder: ` '${join(root, 'library')}' ` }).values).toEqual({ stlFolder, libraryFolder: join(root, 'library') });
+    expect(check({ stlFolder: `"${stlFolder}"`, organize: true, libraryFolder: ` '${join(root, 'library')}' ` }).values).toEqual({ stlFolder, organize: true, libraryFolder: join(root, 'library') });
   });
 
   it('gives an example path for this kind of computer', () => {
@@ -119,7 +139,7 @@ describe('validateSettings', () => {
 
   it('expands ~ to the home folder', () => {
     stl();
-    expect(check({ stlFolder: '~/stls', libraryFolder: '~/library' }).values).toEqual({ stlFolder: join(root, 'stls'), libraryFolder: join(root, 'library') });
+    expect(check({ stlFolder: '~/stls', organize: true, libraryFolder: '~/library' }).values).toEqual({ stlFolder: join(root, 'stls'), organize: true, libraryFolder: join(root, 'library') });
   });
 
   it('needs an STL folder that is a full path, exists, and holds STL files', () => {
@@ -134,53 +154,54 @@ describe('validateSettings', () => {
 
   it('refuses a library inside the STL folder, or one that holds it', () => {
     const stlFolder = stl();
-    expect(check({ stlFolder, libraryFolder: join(stlFolder, 'library') }).errors.libraryFolder).toMatch(/inside the STL folder/);
-    expect(check({ stlFolder, libraryFolder: stlFolder }).errors.libraryFolder).toMatch(/inside the STL folder/);
-    expect(check({ stlFolder, libraryFolder: root }).errors.libraryFolder).toMatch(/inside the STL folder/);
+    const organized = (libraryFolder) => check({ stlFolder, organize: true, libraryFolder }).errors.libraryFolder;
+    expect(organized(join(stlFolder, 'library'))).toMatch(/inside the STL folder/);
+    expect(organized(stlFolder)).toMatch(/inside the STL folder/);
+    expect(organized(root)).toMatch(/inside the STL folder/);
   });
 
   it('accepts a library folder next to the STL folder whose name starts the same', () => {
     const stlFolder = stl();
-    expect(check({ stlFolder, libraryFolder: join(root, 'stls-library') }).errors).toEqual({});
+    expect(check({ stlFolder, organize: true, libraryFolder: join(root, 'stls-library') }).errors).toEqual({});
   });
 
   it('refuses a library folder that is a file or holds other files', () => {
     const stlFolder = stl();
     writeFileSync(join(root, 'file'), '');
-    expect(check({ stlFolder, libraryFolder: join(root, 'file') }).errors.libraryFolder).toMatch(/is a file/);
+    expect(check({ stlFolder, organize: true, libraryFolder: join(root, 'file') }).errors.libraryFolder).toMatch(/is a file/);
     mkdirSync(join(root, 'documents'));
     writeFileSync(join(root, 'documents', 'taxes.pdf'), '');
-    expect(check({ stlFolder, libraryFolder: join(root, 'documents') }).errors.libraryFolder).toMatch(/holds other files/);
+    expect(check({ stlFolder, organize: true, libraryFolder: join(root, 'documents') }).errors.libraryFolder).toMatch(/holds other files/);
   });
 
   it('accepts an empty library folder or an existing library', () => {
     const stlFolder = stl();
     mkdirSync(join(root, 'empty'));
     writeFileSync(join(root, 'empty', '.DS_Store'), '');
-    expect(check({ stlFolder, libraryFolder: join(root, 'empty') }).errors).toEqual({});
+    expect(check({ stlFolder, organize: true, libraryFolder: join(root, 'empty') }).errors).toEqual({});
     mkdirSync(join(root, 'old'));
     writeFileSync(join(root, 'old', 'catalog.json'), '{}');
-    expect(check({ stlFolder, libraryFolder: join(root, 'old') }).errors).toEqual({});
+    expect(check({ stlFolder, organize: true, libraryFolder: join(root, 'old') }).errors).toEqual({});
   });
 });
 
 describe('saveSettings', () => {
   it('writes the folders and keeps the other settings', () => {
     write({ port: 9000, stlFolder: '/old' });
-    saveSettings({ stlFolder: '/new/stls', libraryFolder: '/new/library' }, path);
-    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ port: 9000, stlFolder: '/new/stls', libraryFolder: '/new/library' });
+    saveSettings({ stlFolder: '/new/stls', organize: true, libraryFolder: '/new/library' }, path);
+    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ port: 9000, stlFolder: '/new/stls', organize: true, libraryFolder: '/new/library' });
   });
 
   it('replaces a file that is not valid JSON or not an object', () => {
     for (const text of ['{', '[1]', 'null']) {
       write(text);
-      saveSettings({ stlFolder: '/stls', libraryFolder: '/library' }, path);
-      expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ stlFolder: '/stls', libraryFolder: '/library' });
+      saveSettings({ stlFolder: '/stls', organize: false, libraryFolder: '/library' }, path);
+      expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ stlFolder: '/stls', organize: false, libraryFolder: '/library' });
     }
   });
 
   it('creates the file when there is none', () => {
-    saveSettings({ stlFolder: '/stls', libraryFolder: '/library' }, path);
-    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ stlFolder: '/stls', libraryFolder: '/library' });
+    saveSettings({ stlFolder: '/stls', organize: false, libraryFolder: '/library' }, path);
+    expect(JSON.parse(readFileSync(path, 'utf8'))).toEqual({ stlFolder: '/stls', organize: false, libraryFolder: '/library' });
   });
 });

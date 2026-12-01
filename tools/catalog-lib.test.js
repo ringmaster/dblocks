@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { attachAlternates, footprintFor, heightFor, isAlternateSet, matchPictures, nameWords, parseFileName, purposesFor, slugify, stlStats, tagsFor } from './catalog-lib.js';
-import { classicGridAlternate, classicGridPath, findSetPdfs, parseArgs, resolveDuplicates } from './build-library.js';
+import { classicGridAlternate, classicGridPath, fileMapFor, findSetPdfs, parseArgs, resolveDuplicates } from './build-library.js';
 
 // Builds a binary STL: 80-byte header, triangle count, 50 bytes per triangle.
 function binaryStl(triangles, header = 'binary') {
@@ -350,13 +350,21 @@ describe('parseArgs', () => {
   it('uses the folders from the command line', () =>
     withFolder((root) => {
       const args = parseArgs(['--source', join(root, 'stls'), '--library', '/srv/library', '--pictures', '--dry-run'], config(root));
-      expect(args).toEqual({ source: join(root, 'stls'), library: '/srv/library', pictures: true, dryRun: true });
+      expect(args).toEqual({ source: join(root, 'stls'), library: '/srv/library', copy: false, pictures: true, dryRun: true });
     }));
 
   it('falls back to stlFolder and libraryFolder from the config', () =>
     withFolder((root) => {
       const args = parseArgs([], config(root, { stlFolder: join(root, 'stls') }));
-      expect(args).toEqual({ source: join(root, 'stls'), library: join(root, 'library'), pictures: false, dryRun: false });
+      expect(args).toEqual({ source: join(root, 'stls'), library: join(root, 'library'), copy: false, pictures: false, dryRun: false });
+    }));
+
+  it('copies when the config says organize, and --copy or --no-copy wins', () =>
+    withFolder((root) => {
+      const organized = config(root, { stlFolder: join(root, 'stls'), organize: true });
+      expect(parseArgs([], organized).copy).toBe(true);
+      expect(parseArgs(['--no-copy'], organized).copy).toBe(false);
+      expect(parseArgs(['--copy'], config(root, { stlFolder: join(root, 'stls') })).copy).toBe(true);
     }));
 
   it('refuses a source folder that does not exist', () =>
@@ -385,5 +393,20 @@ describe('findSetPdfs', () => {
       ['AA', '/src/ToBuild/AA-PDF.pdf'],
       ['BB', '/src/Sets/BB/BB PDF.pdf']
     ]);
+  });
+});
+
+describe('fileMapFor', () => {
+  it('maps library paths of STL files and PDFs to paths relative to the source folder', () => {
+    const source = join('/', 'downloads', 'stls');
+    const map = fileMapFor(
+      source,
+      [{ libraryPath: 'sets/mt1/stl/MT1-012-NL-Path Angle.stl', path: join(source, '01-Grounds', 'MT1-012-NL-Path Angle.stl') }],
+      [{ libraryPath: 'sets/mt1/MT1-PDF V2.pdf', path: join(source, 'MT1-PDF V2.pdf') }]
+    );
+    expect(map).toEqual({
+      source,
+      files: { 'sets/mt1/stl/MT1-012-NL-Path Angle.stl': '01-Grounds/MT1-012-NL-Path Angle.stl', 'sets/mt1/MT1-PDF V2.pdf': 'MT1-PDF V2.pdf' }
+    });
   });
 });
