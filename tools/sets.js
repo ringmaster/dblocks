@@ -20,7 +20,8 @@ export const SETS = [
   { code: 'TS', name: 'The Toxic Sewer', slug: 'ts-toxic-sewer', scale: 'standard', pdf: 'ToBuild/TS-PDF.pdf' },
   { code: 'MH', name: 'Majestic Highlands', slug: 'mh-majestic-highlands', scale: 'xl', pdf: 'MH-PDF (HD).pdf' },
   { code: 'MN', name: 'Mythic Northlands', slug: 'mn-mythic-northlands', scale: 'xl', pdf: 'ToBuild/MN-PDF (HD).pdf' },
-  { code: 'CD', name: 'Colossal Dungeon', slug: 'cd-colossal-dungeon', scale: 'xl', pdf: 'CD-PDF.pdf' }
+  { code: 'CD', name: 'Colossal Dungeon', slug: 'cd-colossal-dungeon', scale: 'xl', pdf: 'CD-PDF.pdf' },
+  { code: 'MJ', name: 'Maxi Jungle', slug: 'mj-maxi-jungle', scale: 'xl', pdf: 'ToBuild/MJ-PDF.pdf' }
 ];
 
 // Sets that hold other versions of the blocks in another set. They are not

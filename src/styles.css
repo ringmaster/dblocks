@@ -37,6 +37,7 @@
   --set-PS: #4f9fc4;
   --set-TS: #6ad13c;
   --set-MN: #9cc8e0;
+  --set-MJ: #2f8f4e;
   --set-BASE: #8a8a8a;
   color-scheme: dark;
 }
@@ -408,6 +409,7 @@ svg {
 [data-set='CS'] { --set-color: var(--set-CS); }
 [data-set='PS'] { --set-color: var(--set-PS); }
 [data-set='TS'] { --set-color: var(--set-TS); }
+[data-set='MJ'] { --set-color: var(--set-MJ); }
 [data-set='MN'] { --set-color: var(--set-MN); }
 [data-set='BASE'] { --set-color: var(--set-BASE); }
 
