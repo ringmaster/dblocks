@@ -1,27 +1,22 @@
-// Prototype: colors one model from its picture in the set PDF.
+// Prototype: colors models from their pictures in the set PDFs, for painting
+// and for printing in a few filaments.
 //
-// Usage:
-//   node tools/colorize.js <SET> <number> [--out <folder>] [--filaments <count>]
-//   node tools/colorize.js UD 044 --out ~/Downloads/UD-044-colors
+// Make a set's filament scheme (see colorize-scheme.js):
+//   node tools/colorize.js scheme <SET> [--materials 12] [--filaments 4] [--workers 12] [--fresh] [--out <folder>]
+// 1. Finds the camera and colors of every model of the set that has an STL file
+//    and a picture, in worker threads (colorize-worker.js). The results are kept
+//    in <folder>/cache, and reused unless --fresh is given.
+// 2. Groups the colors of all the pictures into materials, gives each a filament,
+//    applies the rules in the scheme file, and writes the scheme file
+//    tools/colorize-schemes/<set slug>.json. Models whose outline fits their
+//    picture less than MIN_FIT are left out.
+// 3. Writes <folder>/set.html: every model in its filaments, with the materials.
+// <folder> is colorize-out/<SET> unless --out is given.
 //
-// Steps:
-//   1. Reads the model's STL file from stlFolder in dblocks.config.json, and its
-//      picture from the set PDF, using the stored picture positions. A page
-//      drawn from layers (see pdf-reader.js) gives the picture's own mask; on a
-//      page that is one photo, the mask is everything that is not paper.
-//   2. Finds the camera of the picture by matching the model's outline to the
-//      mask (colorize-camera.js).
-//   3. Gives each triangle the camera sees the color under it in the picture.
-//      Hidden triangles on the outer sides and bottom take the color of the seen
-//      outer sides, since a block's base and wall backs are one material. Other
-//      hidden triangles take the color of the nearest seen one (colorize-color.js).
-//   4. Chooses filaments from colorize-filaments.json and paints each triangle
-//      with the nearest one.
-//   5. For an XL set, converts the block for the classic grid (regrid.js) and
-//      gives each triangle of the result the colors of the block's surface it
-//      lies on; the faces of the cut channels take the outer-side color.
-//
-// Writes to the output folder:
+// Color one model:
+//   node tools/colorize.js <SET> <number> [--out <folder>] [--filaments 4]
+// Uses the set's scheme when there is one; otherwise chooses the filaments that
+// best fit the model's own picture. Writes, to colorize-out/<SET>-<number> unless --out is given:
 //   <code> full color.ply       a color per vertex, as a painting reference
 //   <code> filaments.ply        a filament color per triangle, for a viewer
 //   <code> filaments.3mf        each triangle painted with its filament, for Snapmaker Orca;
@@ -32,194 +27,169 @@
 //                               row 3 (XL sets): from below, the block, then the classic version in both
 //   <code> colorize.json        the camera, how well it fits, and the filaments
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
-import { inflateSync } from 'node:zlib';
-import jpeg from 'jpeg-js';
-import { findFiles, findSetPdfs, findSourceStls } from './build-library.js';
-import { parseFileName } from './catalog-lib.js';
-import { fitCamera, meshCenter, rasterize } from './colorize-camera.js';
-import {
-  assignFilaments, choosePalette, colorOuterSides, evenHiddenPlanes, fillHidden, hexToRgb, outerSides,
-  sampleColors, seenHistogram, smoothLabels, vertexColors
-} from './colorize-color.js';
-import { readStl, surfaceMatches, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
-import { paintedThreeMf, plyFile, renderColored, sheet } from './colorize-output.js';
-import { paperMask, pictureLayer, pictureOnWhite, shrinkEdges } from './colorize-picture.js';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism, homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { Worker } from 'node:worker_threads';
+import { analyzeModel, LIGHTNESS_WEIGHT, modelNumbers, setFor, writeModel } from './colorize-model.js';
+import { clusterMaterials, colorWithoutScheme, colorWithScheme, loadPalette, loadScheme, materialFilaments, SCHEMES_DIR } from './colorize-scheme.js';
 import { loadConfig } from './config.js';
-import { cropPicture, findImages, loadPositions, shrink } from './pdf-pictures.js';
-import { convertToClassicGrid } from './regrid.js';
-import { SETS } from './sets.js';
 
-const toolsDir = new URL('.', import.meta.url).pathname;
+// Models whose outline matches their picture less than this are left out of a scheme.
+export const MIN_FIT = 0.9;
 
-// How much lightness counts when matching a color to a filament, against hue and
-// saturation. The pictures are lit and shaded, so one material shows in many
-// lightnesses; a low weight keeps them on one filament.
-const LIGHTNESS_WEIGHT = 0.3;
+const workerUrl = new URL('./colorize-worker.js', import.meta.url);
 
-function decodeJpeg(bytes) {
-  const image = jpeg.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 1024 });
-  image.data = Buffer.from(image.data.buffer, image.data.byteOffset, image.data.byteLength);
-  return image;
-}
-
-// The model's set, STL path, picture { width, height, data } and mask (one byte per pixel).
-function loadInputs(setCode, number, source) {
-  const set = SETS.find((candidate) => candidate.code === setCode);
-  if (!set) throw new Error(`Unknown set ${setCode}.`);
-  const stl = findSourceStls(source).find((path) => {
-    const parsed = parseFileName(basename(path));
-    return parsed?.set === setCode && parsed.number === number;
+function inWorker(workerData) {
+  return new Promise((resolvePromise) => {
+    let answered = false;
+    const worker = new Worker(workerUrl, { workerData });
+    worker.once('message', (message) => {
+      answered = true;
+      resolvePromise(message);
+    });
+    worker.once('error', (error) => {
+      answered = true;
+      resolvePromise({ ok: false, reason: error.message });
+    });
+    worker.once('exit', (code) => {
+      if (!answered) resolvePromise({ ok: false, reason: `the worker stopped with exit code ${code}` });
+    });
   });
-  if (!stl) throw new Error(`No STL file for ${setCode}-${number} in ${source}.`);
-  const pdfPath = findSetPdfs([set], source, findFiles(source, /\.pdf$/i)).get(setCode);
-  const positions = loadPositions(set);
-  const record = positions?.pictures.find((picture) => picture.number === number);
-  if (!pdfPath || !record) throw new Error(`No PDF or stored picture for ${setCode}-${number}.`);
-  const page = positions.pages.find((entry) => entry.page === record.page);
-  const images = new Map(findImages(readFileSync(pdfPath)).map((image) => [image.sha256, image.bytes]));
-  const layer = pictureLayer(page, record.crop);
-  if (layer) {
-    const picture = decodeJpeg(images.get(layer.image));
-    const mask = inflateSync(images.get(layer.mask.image));
-    if (picture.width !== layer.mask.width || picture.height !== layer.mask.height) throw new Error('The picture and its mask differ in size.');
-    return { set, stl, picture, mask, caption: record.caption };
-  }
-  if (!page?.image || !images.has(page.image)) throw new Error(`The page of ${setCode}-${number} is not in the PDF as one image.`);
-  const picture = cropPicture(decodeJpeg(images.get(page.image)), record);
-  return { set, stl, picture, mask: paperMask(picture), caption: record.caption };
 }
 
-// The classic grid version of an XL block with the block's colors: each triangle
-// that lies on the block's surface takes that triangle's color and filament;
-// the faces of the cut channels take `cutColor` and its nearest filament.
-// Returns null, with the reason logged, when the block does not convert.
-async function classicVersion(stlBuffer, mesh, colors, labels, chosen, cutColor, log) {
-  const converted = await convertToClassicGrid(stlBuffer);
-  if (!converted.ok) {
-    log(`no classic grid version: ${converted.reason}`);
-    return null;
-  }
-  const classic = readStl(converted.buffer);
-  // convertToClassicGrid moves the block's bottom to z = 0.
-  let bottom = Infinity;
-  for (let i = 2; i < mesh.vertices.length; i += 3) bottom = Math.min(bottom, mesh.vertices[i]);
-  const matches = surfaceMatches(mesh, classic, { offset: [0, 0, bottom] });
-  const count = classic.indices.length / 3;
-  const classicColors = new Float32Array(count * 3);
-  const classicLabels = new Uint8Array(count);
-  const cutLabel = assignFilaments(Float32Array.from(cutColor), chosen, LIGHTNESS_WEIGHT)[0];
-  let cut = 0;
-  for (let t = 0; t < count; t++) {
-    const match = matches[t];
-    if (match >= 0) {
-      classicColors.set(colors.subarray(match * 3, match * 3 + 3), t * 3);
-      classicLabels[t] = labels[match];
-    } else {
-      classicColors.set(cutColor, t * 3);
-      classicLabels[t] = cutLabel;
-      cut++;
+// Runs each job in its own worker, `workers` at a time. Resolves to the results in order.
+async function runJobs(jobs, workers, onDone) {
+  const results = new Array(jobs.length);
+  let next = 0;
+  let done = 0;
+  const runNext = async () => {
+    while (next < jobs.length) {
+      const index = next++;
+      results[index] = await inWorker(jobs[index]);
+      onDone(jobs[index], results[index], ++done);
     }
+  };
+  await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, runNext));
+  return results;
+}
+
+const html = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function setPage(scheme, cards) {
+  const swatch = (hex) => `<span class="swatch" style="background:${hex}"></span>`;
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>${html(scheme.set)} filament scheme</title>
+<style>
+body { font: 14px system-ui, sans-serif; margin: 24px; color: #222; }
+.swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #0003; vertical-align: middle; margin-right: 4px; }
+table { border-collapse: collapse; margin-bottom: 24px; } td, th { padding: 3px 10px; text-align: left; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.card img { width: 100%; background: #fff; } .card { font-size: 12px; } .card b { font-size: 13px; }
+</style></head><body>
+<h1>${html(scheme.set)} filament scheme</h1>
+<p>${scheme.models.length} models; ${scheme.skipped.length} left out.</p>
+<table><tr><th>Material in the pictures</th><th>Filament</th><th>Share</th><th></th></tr>
+${scheme.materials.map((material) => `<tr><td>${swatch(material.color)}${material.color}</td><td>${swatch(material.hex)}${html(material.filament)}</td><td>${(material.share * 100).toFixed(1)}%</td><td>${material.rule ? 'rule' : ''}</td></tr>`).join('\n')}
+</table>
+<div class="grid">
+${cards.map((card) => `<div class="card"><img src="${html(card.image)}" alt=""><br><b>${html(card.code)}</b> ${html(card.caption)} (fit ${card.fit.toFixed(3)})<br>${card.filaments.map((filament) => `${swatch(filament.hex)}${html(filament.name)} ${Math.round(filament.share * 100)}%`).join('<br>')}</div>`).join('\n')}
+</div>
+${scheme.skipped.length ? `<h2>Left out</h2><ul>${scheme.skipped.map((item) => `<li>${html(item.code)}: ${html(item.reason)}</li>`).join('')}</ul>` : ''}
+</body></html>
+`;
+}
+
+export async function makeScheme({ setCode, source, out, materialCount = 12, maxFilaments = 4, workers, fresh = false, log = console.log }) {
+  const set = setFor(setCode);
+  const cacheDir = join(out, 'cache');
+  const thumbsDir = join(out, 'thumbnails');
+  mkdirSync(cacheDir, { recursive: true });
+  mkdirSync(thumbsDir, { recursive: true });
+  const numbers = modelNumbers(setCode, source);
+  const toAnalyze = numbers.filter((number) => fresh || !existsSync(join(cacheDir, `${setCode}-${number}.json`)));
+  log(`${setCode}: ${numbers.length} models with an STL file and a picture; analyzing ${toAnalyze.length}`);
+  const failures = new Map();
+  await runJobs(toAnalyze.map((number) => ({ mode: 'analyze', setCode, number, source, cacheDir })), workers, (job, result, done) => {
+    if (!result.ok) failures.set(`${setCode}-${job.number}`, result.reason);
+    log(`  ${done}/${toAnalyze.length} ${setCode}-${job.number}: ${result.ok ? `fit ${result.fit.toFixed(3)}` : result.reason}`);
+  });
+
+  const models = [];
+  const skipped = [];
+  for (const number of numbers) {
+    const code = `${setCode}-${number}`;
+    const path = join(cacheDir, `${code}.json`);
+    if (!existsSync(path)) {
+      skipped.push({ code, reason: failures.get(code) ?? 'not analyzed' });
+      continue;
+    }
+    const cached = JSON.parse(readFileSync(path, 'utf8'));
+    if (cached.fit < MIN_FIT) skipped.push({ code, reason: `the outline fits the picture only ${cached.fit.toFixed(3)}` });
+    else models.push({ number, ...cached });
   }
-  log(`classic grid version: ${count} triangles, ${cut} on the cut channels`);
-  return { mesh: classic, colors: classicColors, labels: classicLabels };
+
+  const palette = loadPalette();
+  const rules = loadScheme(set)?.rules ?? [];
+  const materials = materialFilaments(clusterMaterials(models.map((model) => model.bins), materialCount, LIGHTNESS_WEIGHT), rules, palette, LIGHTNESS_WEIGHT);
+  const scheme = { set: setCode, rules, materials, models: models.map((model) => ({ code: model.code, fit: Math.round(model.fit * 10000) / 10000 })), skipped };
+  mkdirSync(SCHEMES_DIR, { recursive: true });
+  const schemePath = join(SCHEMES_DIR, `${set.slug}.json`);
+  writeFileSync(schemePath, JSON.stringify(scheme, null, 1) + '\n');
+  log(`wrote ${schemePath}`);
+  materials.forEach((material) => log(`  ${material.color} -> ${material.filament} ${material.hex}, ${(material.share * 100).toFixed(1)}%${material.rule ? ' (rule)' : ''}`));
+
+  const cards = [];
+  await runJobs(models.map((model) => ({ mode: 'thumbnail', setCode, number: model.number, source, cacheDir, scheme, maxFilaments, size: 260, outPath: join(thumbsDir, `${model.code}.jpg`) })), workers, (job, result, done) => {
+    const model = models.find((candidate) => candidate.number === job.number);
+    if (result.ok) cards.push({ code: model.code, caption: model.caption, fit: model.fit, image: `thumbnails/${model.code}.jpg`, filaments: result.filaments });
+    else log(`  thumbnail ${model.code}: ${result.reason}`);
+    if (done % 20 === 0 || done === models.length) log(`  thumbnails ${done}/${models.length}`);
+  });
+  cards.sort((a, b) => a.code.localeCompare(b.code));
+  writeFileSync(join(out, 'set.html'), setPage(scheme, cards));
+  log(`wrote ${join(out, 'set.html')}`);
 }
 
 export async function colorize({ setCode, number, out, filamentCount = 4, source, log = console.log }) {
-  const { set, stl, picture, mask, caption } = loadInputs(setCode, number, source);
-  const code = `${setCode}-${number}`;
-  log(`${code} ${caption}: ${stl}`);
-  const stlBuffer = readFileSync(stl);
-  const mesh = readStl(stlBuffer);
-  const count = mesh.indices.length / 3;
-  log(`${count} triangles; finding the camera in a ${picture.width} x ${picture.height} picture`);
-  const outline = Uint8Array.from(mask, (a) => (a > 128 ? 1 : 0));
-  const { camera, score, center } = fitCamera(mesh, outline, picture.width, picture.height, { log });
-  log(`camera fits the outline with intersection over union ${score.toFixed(4)}`);
-
-  const { normals, areas } = triangleNormals(mesh);
-  const neighbors = triangleNeighbors(mesh);
-  const raster = rasterize(mesh, camera, picture.width, picture.height, center);
-  const sampleMask = shrinkEdges(mask, picture.width, picture.height, 2);
-  const { colors, seen } = sampleColors(mesh, camera, center, raster, picture, sampleMask, normals);
-  const inPicture = Uint8Array.from(seen);
-  const seenArea = areas.reduce((sum, area, t) => sum + (seen[t] ? area : 0), 0);
-  const totalArea = areas.reduce((sum, area) => sum + area, 0);
-  log(`the picture shows ${Math.round((100 * seenArea) / totalArea)}% of the surface`);
-  const outerColor = colorOuterSides(colors, seen, outerSides(mesh, normals), areas) ?? [128, 128, 128];
-  log(`outer sides: ${outerColor.map(Math.round).join(', ')}`);
-  fillHidden(colors, seen, neighbors);
-  log(`evened ${evenHiddenPlanes(colors, seen, neighbors, normals, areas)} hidden flat areas`);
-
-  const palette = JSON.parse(readFileSync(join(toolsDir, 'colorize-filaments.json'), 'utf8')).filaments;
-  const chosen = choosePalette(seenHistogram(colors, inPicture, areas), palette, filamentCount, LIGHTNESS_WEIGHT);
-  const labels = smoothLabels(assignFilaments(colors, chosen, LIGHTNESS_WEIGHT), neighbors, areas, 5, filamentCount);
-  const share = chosen.map((_, i) => areas.reduce((sum, area, t) => sum + (labels[t] === i ? area : 0), 0) / totalArea);
-  chosen.forEach((filament, i) => log(`filament ${i + 1}: ${filament.brand} ${filament.line} ${filament.name} ${filament.hex}, ${Math.round(share[i] * 100)}% of the surface`));
-  const filamentNames = chosen.map((filament) => ({ name: `${filament.brand} ${filament.line} ${filament.name}`, hex: filament.hex }));
-  const filamentColorsOf = (triangleLabels) => {
-    const out = new Float32Array(triangleLabels.length * 3);
-    triangleLabels.forEach((label, t) => out.set(hexToRgb(chosen[label].hex), t * 3));
-    return out;
-  };
-
-  const versions = [{ prefix: code, mesh, colors, labels, areas, normals }];
-  const classic = set.scale === 'xl' ? await classicVersion(stlBuffer, mesh, colors, labels, chosen, outerColor, log) : null;
-  if (classic) versions.push({ prefix: `${code} classic`, ...classic, ...triangleNormals(classic.mesh) });
-
-  mkdirSync(out, { recursive: true });
-  for (const version of versions) {
-    writeFileSync(join(out, `${version.prefix} full color.ply`), plyFile(version.mesh, { vertexColors: vertexColors(version.mesh, version.colors, version.areas) }));
-    writeFileSync(join(out, `${version.prefix} filaments.ply`), plyFile(version.mesh, { faceColors: Uint8Array.from(filamentColorsOf(version.labels)) }));
-    writeFileSync(join(out, `${version.prefix} filaments.3mf`), paintedThreeMf(version.mesh, version.labels, filamentNames, `${version.prefix} ${caption}`));
-  }
-
-  // Previews at most 540 pixels on the longest side.
-  const original = shrink(pictureOnWhite(picture, mask), 540);
-  const factor = original.width / picture.width;
-  const small = { ...camera, scale: camera.scale * factor, cx: camera.cx * factor, cy: camera.cy * factor };
-  const behind = { ...small, yaw: small.yaw + Math.PI };
-  const below = { ...small, pitch: -small.pitch };
-  const draw = (version, view, perTriangle, viewCenter = center) => renderColored(version.mesh, view, viewCenter, original.width, original.height, perTriangle, version.normals);
-  const [block] = versions;
-  const rows = [
-    [original, draw(block, small, colors), draw(block, small, filamentColorsOf(labels))],
-    [null, draw(block, behind, colors), draw(block, behind, filamentColorsOf(labels))]
-  ];
-  if (classic) {
-    const classicVersionEntry = versions[1];
-    const classicCenter = meshCenter(classic.mesh);
-    rows.push([draw(block, below, colors), draw(classicVersionEntry, below, classic.colors, classicCenter), draw(classicVersionEntry, below, filamentColorsOf(classic.labels), classicCenter)]);
-  }
-  writeFileSync(join(out, `${code} preview.jpg`), sheet(rows));
-  writeFileSync(join(out, `${code} colorize.json`), JSON.stringify({
-    model: `${code} ${caption}`,
-    stl,
-    camera: { ...camera, yawDegrees: (camera.yaw * 180) / Math.PI, pitchDegrees: (camera.pitch * 180) / Math.PI },
-    outlineFit: score,
-    seenSurface: seenArea / totalArea,
-    outerSideColor: outerColor.map(Math.round),
-    classicGridVersion: Boolean(classic),
-    filaments: chosen.map(({ brand, line, name, code: colorCode, hex }, i) => ({ slot: i + 1, brand, line, name, code: colorCode, hex, surface: share[i] }))
-  }, null, 2) + '\n');
-  log(`wrote ${out}`);
+  const analysis = analyzeModel({ setCode, number, source, log: (line) => { if (!line.startsWith('refined')) log(line); } });
+  log(`${analysis.code} ${analysis.caption}: ${analysis.stl}`);
+  log(`camera fits the outline with intersection over union ${analysis.score.toFixed(4)}; the picture shows ${Math.round(analysis.seenSurface * 100)}% of the surface`);
+  const palette = loadPalette();
+  const scheme = loadScheme(analysis.set);
+  log(scheme ? `using the ${setCode} scheme` : `no ${setCode} scheme; choosing filaments for this model alone`);
+  const coloring = scheme
+    ? colorWithScheme(analysis, scheme, palette, filamentCount, LIGHTNESS_WEIGHT)
+    : colorWithoutScheme(analysis, palette, filamentCount, LIGHTNESS_WEIGHT);
+  await writeModel(analysis, coloring, out, log);
 }
 
 async function main(argv) {
-  const [setCode, number] = argv.filter((arg, i) => !arg.startsWith('--') && !argv[i - 1]?.startsWith('--'));
   const option = (name) => {
     const index = argv.indexOf(name);
     return index >= 0 ? argv[index + 1] : undefined;
   };
+  const words = argv.filter((arg, i) => !arg.startsWith('--') && !(argv[i - 1]?.startsWith('--') && argv[i - 1] !== '--fresh'));
+  const config = loadConfig();
+  const outOption = option('--out')?.replace(/^~(?=\/)/, homedir());
+  if (words[0] === 'scheme' && words[1]) {
+    await makeScheme({
+      setCode: words[1],
+      source: config.stlFolder,
+      out: resolve(outOption ?? join('colorize-out', words[1])),
+      materialCount: Number(option('--materials') ?? 12),
+      maxFilaments: Number(option('--filaments') ?? 4),
+      workers: Number(option('--workers') ?? Math.max(1, availableParallelism() - 4)),
+      fresh: argv.includes('--fresh')
+    });
+    return;
+  }
+  const [setCode, number] = words;
   if (!setCode || !/^\d{3}$/.test(number ?? '')) {
-    console.error('Usage: node tools/colorize.js <SET> <number> [--out <folder>] [--filaments <count>]');
+    console.error('Usage: node tools/colorize.js <SET> <number> [--out <folder>] [--filaments <count>]\n       node tools/colorize.js scheme <SET> [--materials 12] [--filaments 4] [--workers <n>] [--fresh] [--out <folder>]');
     process.exit(1);
   }
-  const config = loadConfig();
-  const out = resolve((option('--out') ?? join('colorize-out', `${setCode}-${number}`)).replace(/^~(?=\/)/, homedir()));
-  await colorize({ setCode, number, out, filamentCount: Number(option('--filaments') ?? 4), source: config.stlFolder });
+  await colorize({ setCode, number, out: resolve(outOption ?? join('colorize-out', `${setCode}-${number}`)), filamentCount: Number(option('--filaments') ?? 4), source: config.stlFolder });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {

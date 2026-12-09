@@ -4,6 +4,7 @@ import { cameraAxes, fitCamera, iou, maskBox, meshCenter, projectVertices, raste
 import { assignFilaments, choosePalette, colorOuterSides, evenHiddenPlanes, outerSides, fillHidden, hexToRgb, labDistance, labHistogram, rgbToLab, sampleColors, seenHistogram, smoothLabels, vertexColors } from './colorize-color.js';
 import { closestPointOnTriangle, readStl, surfaceMatches, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
 import { paintColor, paintedThreeMf, plyFile, renderColored, sheet, zipFile } from './colorize-output.js';
+import { clusterMaterials, colorWithoutScheme, colorWithScheme, findFilament, keptFilaments, labToRgb, loadScheme, materialFilaments, rgbToHex } from './colorize-scheme.js';
 import { dropSmallParts, paperMask, pictureLayer, pictureOnWhite, shrinkEdges } from './colorize-picture.js';
 
 // A binary STL from triangles given as [[x, y, z], [x, y, z], [x, y, z]].
@@ -342,5 +343,91 @@ describe('colorize-picture', () => {
     const picture = { width: 2, height: 1, data: Buffer.from([0, 0, 0, 255, 100, 100, 100, 255]) };
     const out = pictureOnWhite(picture, Uint8Array.from([0, 255]));
     expect([...out.data]).toEqual([255, 255, 255, 255, 100, 100, 100, 255]);
+  });
+});
+
+describe('colorize-scheme', () => {
+  const palette = [
+    { brand: 'B', line: 'PLA Basic', name: 'Red', hex: '#FF0000' },
+    { brand: 'B', line: 'PLA Basic', name: 'Green', hex: '#00FF00' },
+    { brand: 'B', line: 'PLA Basic', name: 'Blue', hex: '#0000FF' },
+    { brand: 'B', line: 'PLA Matte', name: 'Gray', hex: '#808080' }
+  ].map((filament) => ({ ...filament, lab: rgbToLab(hexToRgb(filament.hex)) }));
+  const bin = (rgb, weight) => ({ lab: rgbToLab(rgb), weight });
+
+  it('turns CIELAB back into sRGB and hex', () => {
+    for (const rgb of [[255, 255, 255], [0, 0, 0], [62, 193, 147], [200, 30, 90]]) expect(labToRgb(rgbToLab(rgb))).toEqual(rgb);
+    expect(rgbToHex([62, 193, 147])).toBe('#3EC193');
+  });
+
+  it('finds filaments by line and name, or by name', () => {
+    expect(findFilament(palette, 'PLA Matte Gray').hex).toBe('#808080');
+    expect(findFilament(palette, 'Blue').hex).toBe('#0000FF');
+    expect(() => findFilament(palette, 'Plaid')).toThrow(/No filament named Plaid/);
+  });
+
+  it('groups the colors of a set into materials, counting each model the same', () => {
+    // One model is mostly red and much larger; the other is all blue.
+    const materials = clusterMaterials([[bin([250, 0, 0], 900), bin([240, 10, 10], 100)], [bin([0, 0, 250], 5)]], 2, 0.5);
+    expect(materials.length).toBe(2);
+    expect(materials[0].share).toBeCloseTo(0.5);
+    expect(materials.map((material) => labToRgb(material.lab)[2] > 200).sort()).toEqual([false, true]);
+    expect(clusterMaterials([], 3, 0.5)).toEqual([]);
+  });
+
+  it('gives each material its nearest filament, and lets a rule choose another', () => {
+    const materials = [{ lab: rgbToLab([20, 230, 40]), share: 0.6 }, { lab: rgbToLab([120, 120, 120]), share: 0.4 }];
+    const plain = materialFilaments(materials, [], palette, 0.3);
+    expect(plain.map((material) => material.filament)).toEqual(['PLA Basic Green', 'PLA Matte Gray']);
+    const ruled = materialFilaments(materials, [{ near: "#14E628", filament: "Blue" }], palette, 0.3);
+    expect(ruled[0]).toMatchObject({ filament: 'PLA Basic Blue', hex: '#0000FF', rule: true });
+    expect(ruled[1].rule).toBe(false);
+    const both = materialFilaments(materials, [{ near: ['#14E628', '#787878'], filament: 'Red' }], palette, 0.3);
+    expect(both.map((material) => material.filament)).toEqual(['PLA Basic Red', 'PLA Basic Red']);
+  });
+
+  it('keeps the filaments that leave the least color error, not the most area', () => {
+    const materials = [
+      { lab: rgbToLab([110, 80, 50]), filament: 'Brown' },
+      { lab: rgbToLab([100, 75, 50]), filament: 'Dark Brown' },
+      { lab: rgbToLab([60, 190, 150]), filament: 'Turquoise' }
+    ];
+    // The two browns are nearly the same; the water is small but unlike anything else.
+    expect(keptFilaments(materials, [50, 40, 10], ['Brown', 'Dark Brown', 'Turquoise'], 2, 0.3).sort()).toEqual(['Brown', 'Turquoise']);
+    expect(keptFilaments(materials, [50, 40, 10], ['Brown', 'Turquoise'], 3, 0.3)).toEqual(['Brown', 'Turquoise']);
+  });
+
+  it('colors a model with the scheme, keeping the filaments with the most area', () => {
+    const scheme = { materials: [
+      { lab: rgbToLab([250, 0, 0]), filament: 'PLA Basic Red' },
+      { lab: rgbToLab([0, 250, 0]), filament: 'PLA Basic Green' },
+      { lab: rgbToLab([0, 0, 250]), filament: 'PLA Basic Blue' }
+    ] };
+    // Red covers the most, then green; one small blue triangle.
+    const colors = Float32Array.from([250, 0, 0, 240, 0, 0, 0, 250, 0, 0, 0, 240]);
+    const areas = Float32Array.from([5, 5, 3, 1]);
+    const neighbors = [[], [], [], []];
+    const coloring = colorWithScheme({ colors, areas, neighbors, outerColor: [0, 200, 0] }, scheme, palette, 2, 0.3);
+    expect(coloring.filaments.map((filament) => filament.name)).toEqual(['Red', 'Green']);
+    expect([...coloring.labels.subarray(0, 3)]).toEqual([0, 0, 1]);
+    expect(coloring.cutLabel).toBe(1);
+    // The blue triangle takes the nearest kept material.
+    expect(coloring.labels[3]).toBeLessThan(2);
+    // With room for three, blue is still left out when it covers too little.
+    const three = colorWithScheme({ colors, areas, neighbors, outerColor: [0, 200, 0] }, scheme, palette, 3, 0.3, 0.1);
+    expect(three.filaments.map((filament) => filament.name)).toEqual(['Red', 'Green']);
+    expect(colorWithScheme({ colors, areas, neighbors, outerColor: [0, 200, 0] }, scheme, palette, 3, 0.3, 0.05).filaments.length).toBe(3);
+  });
+
+  it('colors a model without a scheme from its own colors', () => {
+    const colors = Float32Array.from([250, 0, 0, 0, 0, 250]);
+    const areas = Float32Array.from([1, 1]);
+    const coloring = colorWithoutScheme({ colors, areas, neighbors: [[], []], outerColor: [240, 0, 0], bins: labHistogram(colors, areas) }, palette, 2, 0.3);
+    expect(coloring.filaments.map((filament) => filament.name).sort()).toEqual(['Blue', 'Red']);
+    expect(coloring.filaments[coloring.cutLabel].name).toBe('Red');
+  });
+
+  it('reads a scheme file, or gives null', () => {
+    expect(loadScheme({ slug: 'none' }, '/nonexistent')).toBeNull();
   });
 });

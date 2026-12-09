@@ -1,0 +1,538 @@
+{
+ "set": "UD",
+ "rules": [],
+ "materials": [
+  {
+   "color": "#8F9699",
+   "lab": [
+    61.58,
+    -1.8,
+    -2.72
+   ],
+   "filament": "PLA Matte Ash Gray",
+   "hex": "#9B9EA0",
+   "share": 0.2675,
+   "rule": false
+  },
+  {
+   "color": "#596165",
+   "lab": [
+    40.55,
+    -2.15,
+    -3.17
+   ],
+   "filament": "PLA Basic Dark Gray",
+   "hex": "#545454",
+   "share": 0.2632,
+   "rule": false
+  },
+  {
+   "color": "#3C4644",
+   "lab": [
+    28.69,
+    -4.61,
+    -0.01
+   ],
+   "filament": "PLA Basic Dark Gray",
+   "hex": "#545454",
+   "share": 0.2197,
+   "rule": false
+  },
+  {
+   "color": "#827F79",
+   "lab": [
+    53.38,
+    -0.01,
+    3.82
+   ],
+   "filament": "PLA Basic Gray",
+   "hex": "#8E9089",
+   "share": 0.1103,
+   "rule": false
+  },
+  {
+   "color": "#585445",
+   "lab": [
+    35.64,
+    -1.45,
+    9.3
+   ],
+   "filament": "PLA Basic Gray",
+   "hex": "#8E9089",
+   "share": 0.0533,
+   "rule": false
+  },
+  {
+   "color": "#83AFCD",
+   "lab": [
+    69.52,
+    -7.29,
+    -19.88
+   ],
+   "filament": "PLA Matte Ice Blue",
+   "hex": "#A3D8E1",
+   "share": 0.025,
+   "rule": false
+  },
+  {
+   "color": "#A5A483",
+   "lab": [
+    66.7,
+    -5.08,
+    17.13
+   ],
+   "filament": "PLA Matte Desert Tan",
+   "hex": "#E8DBB7",
+   "share": 0.0209,
+   "rule": false
+  },
+  {
+   "color": "#96795C",
+   "lab": [
+    52.98,
+    7,
+    20.26
+   ],
+   "filament": "PLA Basic Cocoa Brown",
+   "hex": "#6F5034",
+   "share": 0.016,
+   "rule": false
+  },
+  {
+   "color": "#ABA264",
+   "lab": [
+    66.08,
+    -5.74,
+    33.64
+   ],
+   "filament": "PLA Basic Bronze",
+   "hex": "#847D48",
+   "share": 0.0099,
+   "rule": false
+  },
+  {
+   "color": "#C88E82",
+   "lab": [
+    64.19,
+    20.47,
+    15.17
+   ],
+   "filament": "PLA Matte Latte Brown",
+   "hex": "#D3B7A7",
+   "share": 0.0059,
+   "rule": false
+  },
+  {
+   "color": "#C7D451",
+   "lab": [
+    81.75,
+    -21.6,
+    61.3
+   ],
+   "filament": "PLA Matte Lemon Yellow",
+   "hex": "#F7D959",
+   "share": 0.0052,
+   "rule": false
+  },
+  {
+   "color": "#9186B3",
+   "lab": [
+    58.38,
+    13.28,
+    -21.96
+   ],
+   "filament": "PLA Matte Lilac Purple",
+   "hex": "#AE96D4",
+   "share": 0.0031,
+   "rule": false
+  }
+ ],
+ "models": [
+  {
+   "code": "UD-001",
+   "fit": 0.9718
+  },
+  {
+   "code": "UD-002",
+   "fit": 0.9457
+  },
+  {
+   "code": "UD-003",
+   "fit": 0.9699
+  },
+  {
+   "code": "UD-004",
+   "fit": 0.9449
+  },
+  {
+   "code": "UD-005",
+   "fit": 0.9719
+  },
+  {
+   "code": "UD-007",
+   "fit": 0.9776
+  },
+  {
+   "code": "UD-008",
+   "fit": 0.9707
+  },
+  {
+   "code": "UD-009",
+   "fit": 0.9768
+  },
+  {
+   "code": "UD-010",
+   "fit": 0.9698
+  },
+  {
+   "code": "UD-011",
+   "fit": 0.9602
+  },
+  {
+   "code": "UD-012",
+   "fit": 0.9862
+  },
+  {
+   "code": "UD-013",
+   "fit": 0.9665
+  },
+  {
+   "code": "UD-014",
+   "fit": 0.9737
+  },
+  {
+   "code": "UD-015",
+   "fit": 0.9203
+  },
+  {
+   "code": "UD-018",
+   "fit": 0.9294
+  },
+  {
+   "code": "UD-019",
+   "fit": 0.9027
+  },
+  {
+   "code": "UD-020",
+   "fit": 0.9777
+  },
+  {
+   "code": "UD-021",
+   "fit": 0.9767
+  },
+  {
+   "code": "UD-022",
+   "fit": 0.9766
+  },
+  {
+   "code": "UD-023",
+   "fit": 0.9693
+  },
+  {
+   "code": "UD-024",
+   "fit": 0.9676
+  },
+  {
+   "code": "UD-025",
+   "fit": 0.9426
+  },
+  {
+   "code": "UD-026",
+   "fit": 0.9547
+  },
+  {
+   "code": "UD-027",
+   "fit": 0.9447
+  },
+  {
+   "code": "UD-028",
+   "fit": 0.9674
+  },
+  {
+   "code": "UD-030",
+   "fit": 0.9226
+  },
+  {
+   "code": "UD-031",
+   "fit": 0.9558
+  },
+  {
+   "code": "UD-032",
+   "fit": 0.963
+  },
+  {
+   "code": "UD-033",
+   "fit": 0.9649
+  },
+  {
+   "code": "UD-034",
+   "fit": 0.9728
+  },
+  {
+   "code": "UD-035",
+   "fit": 0.9263
+  },
+  {
+   "code": "UD-036",
+   "fit": 0.9792
+  },
+  {
+   "code": "UD-037",
+   "fit": 0.9793
+  },
+  {
+   "code": "UD-038",
+   "fit": 0.9684
+  },
+  {
+   "code": "UD-040",
+   "fit": 0.9702
+  },
+  {
+   "code": "UD-041",
+   "fit": 0.9742
+  },
+  {
+   "code": "UD-042",
+   "fit": 0.9761
+  },
+  {
+   "code": "UD-043",
+   "fit": 0.9724
+  },
+  {
+   "code": "UD-044",
+   "fit": 0.9733
+  },
+  {
+   "code": "UD-045",
+   "fit": 0.9264
+  },
+  {
+   "code": "UD-046",
+   "fit": 0.9328
+  },
+  {
+   "code": "UD-047",
+   "fit": 0.9196
+  },
+  {
+   "code": "UD-048",
+   "fit": 0.9265
+  },
+  {
+   "code": "UD-049",
+   "fit": 0.9338
+  },
+  {
+   "code": "UD-050",
+   "fit": 0.9292
+  },
+  {
+   "code": "UD-052",
+   "fit": 0.9384
+  },
+  {
+   "code": "UD-053",
+   "fit": 0.9361
+  },
+  {
+   "code": "UD-057",
+   "fit": 0.9252
+  },
+  {
+   "code": "UD-058",
+   "fit": 0.955
+  },
+  {
+   "code": "UD-061",
+   "fit": 0.9697
+  },
+  {
+   "code": "UD-062",
+   "fit": 0.9821
+  },
+  {
+   "code": "UD-063",
+   "fit": 0.954
+  },
+  {
+   "code": "UD-064",
+   "fit": 0.9506
+  },
+  {
+   "code": "UD-065",
+   "fit": 0.9295
+  },
+  {
+   "code": "UD-067",
+   "fit": 0.9579
+  },
+  {
+   "code": "UD-068",
+   "fit": 0.9788
+  },
+  {
+   "code": "UD-069",
+   "fit": 0.9547
+  },
+  {
+   "code": "UD-070",
+   "fit": 0.9643
+  },
+  {
+   "code": "UD-071",
+   "fit": 0.9658
+  },
+  {
+   "code": "UD-072",
+   "fit": 0.9625
+  },
+  {
+   "code": "UD-073",
+   "fit": 0.9591
+  },
+  {
+   "code": "UD-074",
+   "fit": 0.9308
+  },
+  {
+   "code": "UD-075",
+   "fit": 0.9212
+  },
+  {
+   "code": "UD-076",
+   "fit": 0.9186
+  },
+  {
+   "code": "UD-077",
+   "fit": 0.9684
+  },
+  {
+   "code": "UD-078",
+   "fit": 0.9354
+  },
+  {
+   "code": "UD-079",
+   "fit": 0.9797
+  },
+  {
+   "code": "UD-080",
+   "fit": 0.9567
+  },
+  {
+   "code": "UD-081",
+   "fit": 0.9426
+  },
+  {
+   "code": "UD-082",
+   "fit": 0.9837
+  },
+  {
+   "code": "UD-083",
+   "fit": 0.9808
+  },
+  {
+   "code": "UD-084",
+   "fit": 0.9469
+  },
+  {
+   "code": "UD-085",
+   "fit": 0.9637
+  },
+  {
+   "code": "UD-086",
+   "fit": 0.9797
+  },
+  {
+   "code": "UD-087",
+   "fit": 0.946
+  },
+  {
+   "code": "UD-088",
+   "fit": 0.9679
+  },
+  {
+   "code": "UD-089",
+   "fit": 0.9585
+  },
+  {
+   "code": "UD-090",
+   "fit": 0.9782
+  },
+  {
+   "code": "UD-091",
+   "fit": 0.9769
+  },
+  {
+   "code": "UD-092",
+   "fit": 0.9474
+  },
+  {
+   "code": "UD-093",
+   "fit": 0.9846
+  },
+  {
+   "code": "UD-094",
+   "fit": 0.9959
+  },
+  {
+   "code": "UD-095",
+   "fit": 0.9869
+  },
+  {
+   "code": "UD-096",
+   "fit": 0.9879
+  },
+  {
+   "code": "UD-097",
+   "fit": 0.9953
+  }
+ ],
+ "skipped": [
+  {
+   "code": "UD-016",
+   "reason": "the outline fits the picture only 0.896"
+  },
+  {
+   "code": "UD-017",
+   "reason": "the outline fits the picture only 0.897"
+  },
+  {
+   "code": "UD-029",
+   "reason": "the outline fits the picture only 0.889"
+  },
+  {
+   "code": "UD-039",
+   "reason": "the outline fits the picture only 0.818"
+  },
+  {
+   "code": "UD-054",
+   "reason": "the outline fits the picture only 0.860"
+  },
+  {
+   "code": "UD-055",
+   "reason": "the outline fits the picture only 0.803"
+  },
+  {
+   "code": "UD-056",
+   "reason": "the outline fits the picture only 0.852"
+  },
+  {
+   "code": "UD-059",
+   "reason": "the outline fits the picture only 0.870"
+  },
+  {
+   "code": "UD-060",
+   "reason": "the outline fits the picture only 0.868"
+  },
+  {
+   "code": "UD-066",
+   "reason": "the outline fits the picture only 0.851"
+  },
+  {
+   "code": "UD-098",
+   "reason": "the outline fits the picture only 0.795"
+  }
+ ]
+}

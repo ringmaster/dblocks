@@ -1,0 +1,1051 @@
+{
+ "set": "MJ",
+ "rules": [
+  {
+   "near": [
+    "#3EC193",
+    "#4C9175"
+   ],
+   "filament": "PLA Basic Turquoise",
+   "note": "Water, lit and shaded. By color alone its nearest filaments are Grass Green and Dark Green, which read as grass."
+  }
+ ],
+ "materials": [
+  {
+   "color": "#5F5848",
+   "lab": [
+    37.67,
+    -0.23,
+    10.13
+   ],
+   "filament": "PLA Matte Dark Brown",
+   "hex": "#7D6556",
+   "share": 0.1834,
+   "rule": false
+  },
+  {
+   "color": "#71583E",
+   "lab": [
+    39.41,
+    6.19,
+    19.4
+   ],
+   "filament": "PLA Basic Cocoa Brown",
+   "hex": "#6F5034",
+   "share": 0.1829,
+   "rule": false
+  },
+  {
+   "color": "#CBAC7A",
+   "lab": [
+    72.05,
+    4.24,
+    30.18
+   ],
+   "filament": "PLA Matte Caramel",
+   "hex": "#AE835B",
+   "share": 0.1257,
+   "rule": false
+  },
+  {
+   "color": "#5D6238",
+   "lab": [
+    40.12,
+    -9.41,
+    23.23
+   ],
+   "filament": "PLA Matte Dark Green",
+   "hex": "#68724D",
+   "share": 0.1135,
+   "rule": false
+  },
+  {
+   "color": "#48C397",
+   "lab": [
+    71.3,
+    -44.58,
+    12.11
+   ],
+   "filament": "PLA Basic Turquoise",
+   "hex": "#00B1B7",
+   "share": 0.0942,
+   "rule": true
+  },
+  {
+   "color": "#77863E",
+   "lab": [
+    53.29,
+    -17.13,
+    36.56
+   ],
+   "filament": "PLA Matte Apple Green",
+   "hex": "#C2E189",
+   "share": 0.0876,
+   "rule": false
+  },
+  {
+   "color": "#8D6037",
+   "lab": [
+    44.71,
+    13.79,
+    30.32
+   ],
+   "filament": "PLA Matte Caramel",
+   "hex": "#AE835B",
+   "share": 0.0706,
+   "rule": false
+  },
+  {
+   "color": "#4C9175",
+   "lab": [
+    55.11,
+    -28.71,
+    7.89
+   ],
+   "filament": "PLA Basic Turquoise",
+   "hex": "#00B1B7",
+   "share": 0.0641,
+   "rule": true
+  },
+  {
+   "color": "#97B340",
+   "lab": [
+    69.01,
+    -26.22,
+    53.65
+   ],
+   "filament": "PLA Matte Apple Green",
+   "hex": "#C2E189",
+   "share": 0.0389,
+   "rule": false
+  },
+  {
+   "color": "#A24B2E",
+   "lab": [
+    42.59,
+    34.04,
+    34.06
+   ],
+   "filament": "PLA Basic Brown",
+   "hex": "#9D432C",
+   "share": 0.0169,
+   "rule": false
+  },
+  {
+   "color": "#E3562B",
+   "lab": [
+    55.3,
+    52.73,
+    51.87
+   ],
+   "filament": "PLA Basic Red",
+   "hex": "#C12E1F",
+   "share": 0.0146,
+   "rule": false
+  },
+  {
+   "color": "#D3AE2E",
+   "lab": [
+    72.4,
+    0.9,
+    65.79
+   ],
+   "filament": "PLA Matte Lemon Yellow",
+   "hex": "#F7D959",
+   "share": 0.0076,
+   "rule": false
+  }
+ ],
+ "models": [
+  {
+   "code": "MJ-001",
+   "fit": 0.9792
+  },
+  {
+   "code": "MJ-002",
+   "fit": 0.9735
+  },
+  {
+   "code": "MJ-003",
+   "fit": 0.9938
+  },
+  {
+   "code": "MJ-004",
+   "fit": 0.965
+  },
+  {
+   "code": "MJ-005",
+   "fit": 0.9542
+  },
+  {
+   "code": "MJ-006",
+   "fit": 0.9466
+  },
+  {
+   "code": "MJ-007",
+   "fit": 0.9476
+  },
+  {
+   "code": "MJ-008",
+   "fit": 0.9992
+  },
+  {
+   "code": "MJ-009",
+   "fit": 0.9553
+  },
+  {
+   "code": "MJ-010",
+   "fit": 0.9333
+  },
+  {
+   "code": "MJ-011",
+   "fit": 0.9988
+  },
+  {
+   "code": "MJ-012",
+   "fit": 0.9996
+  },
+  {
+   "code": "MJ-013",
+   "fit": 0.9981
+  },
+  {
+   "code": "MJ-014",
+   "fit": 0.9983
+  },
+  {
+   "code": "MJ-015",
+   "fit": 0.9979
+  },
+  {
+   "code": "MJ-016",
+   "fit": 0.9982
+  },
+  {
+   "code": "MJ-017",
+   "fit": 0.9969
+  },
+  {
+   "code": "MJ-018",
+   "fit": 0.957
+  },
+  {
+   "code": "MJ-019",
+   "fit": 0.9575
+  },
+  {
+   "code": "MJ-020",
+   "fit": 0.9407
+  },
+  {
+   "code": "MJ-021",
+   "fit": 0.9843
+  },
+  {
+   "code": "MJ-022",
+   "fit": 0.9462
+  },
+  {
+   "code": "MJ-023",
+   "fit": 0.9733
+  },
+  {
+   "code": "MJ-024",
+   "fit": 0.9786
+  },
+  {
+   "code": "MJ-025",
+   "fit": 0.9944
+  },
+  {
+   "code": "MJ-026",
+   "fit": 0.9558
+  },
+  {
+   "code": "MJ-027",
+   "fit": 0.9352
+  },
+  {
+   "code": "MJ-028",
+   "fit": 0.9521
+  },
+  {
+   "code": "MJ-029",
+   "fit": 0.9503
+  },
+  {
+   "code": "MJ-030",
+   "fit": 0.9996
+  },
+  {
+   "code": "MJ-031",
+   "fit": 0.9543
+  },
+  {
+   "code": "MJ-032",
+   "fit": 0.9664
+  },
+  {
+   "code": "MJ-033",
+   "fit": 0.9551
+  },
+  {
+   "code": "MJ-034",
+   "fit": 0.9614
+  },
+  {
+   "code": "MJ-035",
+   "fit": 0.9523
+  },
+  {
+   "code": "MJ-036",
+   "fit": 0.9377
+  },
+  {
+   "code": "MJ-037",
+   "fit": 0.9832
+  },
+  {
+   "code": "MJ-038",
+   "fit": 0.9926
+  },
+  {
+   "code": "MJ-039",
+   "fit": 0.9863
+  },
+  {
+   "code": "MJ-040",
+   "fit": 0.9989
+  },
+  {
+   "code": "MJ-041",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-042",
+   "fit": 0.9985
+  },
+  {
+   "code": "MJ-043",
+   "fit": 0.999
+  },
+  {
+   "code": "MJ-044",
+   "fit": 0.9886
+  },
+  {
+   "code": "MJ-045",
+   "fit": 0.9876
+  },
+  {
+   "code": "MJ-046",
+   "fit": 0.9983
+  },
+  {
+   "code": "MJ-047",
+   "fit": 0.9992
+  },
+  {
+   "code": "MJ-048",
+   "fit": 0.9985
+  },
+  {
+   "code": "MJ-049",
+   "fit": 0.9863
+  },
+  {
+   "code": "MJ-050",
+   "fit": 0.9949
+  },
+  {
+   "code": "MJ-051",
+   "fit": 0.9801
+  },
+  {
+   "code": "MJ-052",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-053",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-055",
+   "fit": 0.9857
+  },
+  {
+   "code": "MJ-056",
+   "fit": 0.9088
+  },
+  {
+   "code": "MJ-057",
+   "fit": 0.9346
+  },
+  {
+   "code": "MJ-058",
+   "fit": 0.9901
+  },
+  {
+   "code": "MJ-059",
+   "fit": 0.9914
+  },
+  {
+   "code": "MJ-060",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-062",
+   "fit": 0.968
+  },
+  {
+   "code": "MJ-063",
+   "fit": 0.9973
+  },
+  {
+   "code": "MJ-064",
+   "fit": 0.965
+  },
+  {
+   "code": "MJ-065",
+   "fit": 0.9991
+  },
+  {
+   "code": "MJ-066",
+   "fit": 0.9511
+  },
+  {
+   "code": "MJ-067",
+   "fit": 0.9986
+  },
+  {
+   "code": "MJ-068",
+   "fit": 0.9994
+  },
+  {
+   "code": "MJ-069",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-070",
+   "fit": 0.9994
+  },
+  {
+   "code": "MJ-071",
+   "fit": 0.9991
+  },
+  {
+   "code": "MJ-072",
+   "fit": 0.999
+  },
+  {
+   "code": "MJ-073",
+   "fit": 0.9991
+  },
+  {
+   "code": "MJ-074",
+   "fit": 0.9929
+  },
+  {
+   "code": "MJ-075",
+   "fit": 0.9988
+  },
+  {
+   "code": "MJ-076",
+   "fit": 0.9994
+  },
+  {
+   "code": "MJ-077",
+   "fit": 0.9996
+  },
+  {
+   "code": "MJ-078",
+   "fit": 0.9992
+  },
+  {
+   "code": "MJ-079",
+   "fit": 0.995
+  },
+  {
+   "code": "MJ-080",
+   "fit": 0.9977
+  },
+  {
+   "code": "MJ-081",
+   "fit": 0.9897
+  },
+  {
+   "code": "MJ-082",
+   "fit": 0.9885
+  },
+  {
+   "code": "MJ-083",
+   "fit": 0.9705
+  },
+  {
+   "code": "MJ-084",
+   "fit": 0.9866
+  },
+  {
+   "code": "MJ-085",
+   "fit": 0.9881
+  },
+  {
+   "code": "MJ-086",
+   "fit": 0.9894
+  },
+  {
+   "code": "MJ-087",
+   "fit": 0.9576
+  },
+  {
+   "code": "MJ-088",
+   "fit": 0.9697
+  },
+  {
+   "code": "MJ-089",
+   "fit": 0.9784
+  },
+  {
+   "code": "MJ-090",
+   "fit": 0.9748
+  },
+  {
+   "code": "MJ-091",
+   "fit": 0.9658
+  },
+  {
+   "code": "MJ-092",
+   "fit": 0.9769
+  },
+  {
+   "code": "MJ-093",
+   "fit": 0.9809
+  },
+  {
+   "code": "MJ-094",
+   "fit": 0.9806
+  },
+  {
+   "code": "MJ-095",
+   "fit": 0.9783
+  },
+  {
+   "code": "MJ-096",
+   "fit": 0.9856
+  },
+  {
+   "code": "MJ-097",
+   "fit": 0.988
+  },
+  {
+   "code": "MJ-098",
+   "fit": 0.9848
+  },
+  {
+   "code": "MJ-099",
+   "fit": 0.9631
+  },
+  {
+   "code": "MJ-100",
+   "fit": 0.9862
+  },
+  {
+   "code": "MJ-101",
+   "fit": 0.9579
+  },
+  {
+   "code": "MJ-102",
+   "fit": 0.9933
+  },
+  {
+   "code": "MJ-103",
+   "fit": 0.9853
+  },
+  {
+   "code": "MJ-104",
+   "fit": 0.9568
+  },
+  {
+   "code": "MJ-105",
+   "fit": 0.9938
+  },
+  {
+   "code": "MJ-106",
+   "fit": 0.9801
+  },
+  {
+   "code": "MJ-107",
+   "fit": 0.9798
+  },
+  {
+   "code": "MJ-108",
+   "fit": 0.9928
+  },
+  {
+   "code": "MJ-109",
+   "fit": 0.9772
+  },
+  {
+   "code": "MJ-110",
+   "fit": 0.9943
+  },
+  {
+   "code": "MJ-111",
+   "fit": 0.9667
+  },
+  {
+   "code": "MJ-112",
+   "fit": 0.9986
+  },
+  {
+   "code": "MJ-113",
+   "fit": 0.9894
+  },
+  {
+   "code": "MJ-114",
+   "fit": 0.9827
+  },
+  {
+   "code": "MJ-115",
+   "fit": 0.9587
+  },
+  {
+   "code": "MJ-116",
+   "fit": 0.9878
+  },
+  {
+   "code": "MJ-117",
+   "fit": 0.9943
+  },
+  {
+   "code": "MJ-118",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-119",
+   "fit": 0.9952
+  },
+  {
+   "code": "MJ-120",
+   "fit": 0.9718
+  },
+  {
+   "code": "MJ-121",
+   "fit": 0.9973
+  },
+  {
+   "code": "MJ-122",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-123",
+   "fit": 0.9653
+  },
+  {
+   "code": "MJ-124",
+   "fit": 0.9979
+  },
+  {
+   "code": "MJ-125",
+   "fit": 0.995
+  },
+  {
+   "code": "MJ-126",
+   "fit": 0.9989
+  },
+  {
+   "code": "MJ-127",
+   "fit": 0.9948
+  },
+  {
+   "code": "MJ-128",
+   "fit": 0.9607
+  },
+  {
+   "code": "MJ-129",
+   "fit": 0.9596
+  },
+  {
+   "code": "MJ-130",
+   "fit": 0.9626
+  },
+  {
+   "code": "MJ-131",
+   "fit": 0.9969
+  },
+  {
+   "code": "MJ-132",
+   "fit": 0.9966
+  },
+  {
+   "code": "MJ-133",
+   "fit": 0.9977
+  },
+  {
+   "code": "MJ-134",
+   "fit": 0.996
+  },
+  {
+   "code": "MJ-135",
+   "fit": 0.9901
+  },
+  {
+   "code": "MJ-136",
+   "fit": 0.9965
+  },
+  {
+   "code": "MJ-137",
+   "fit": 0.9862
+  },
+  {
+   "code": "MJ-138",
+   "fit": 0.9906
+  },
+  {
+   "code": "MJ-139",
+   "fit": 0.9972
+  },
+  {
+   "code": "MJ-140",
+   "fit": 0.9924
+  },
+  {
+   "code": "MJ-141",
+   "fit": 0.9808
+  },
+  {
+   "code": "MJ-142",
+   "fit": 0.9668
+  },
+  {
+   "code": "MJ-143",
+   "fit": 0.9979
+  },
+  {
+   "code": "MJ-144",
+   "fit": 0.9994
+  },
+  {
+   "code": "MJ-145",
+   "fit": 0.9883
+  },
+  {
+   "code": "MJ-146",
+   "fit": 0.9958
+  },
+  {
+   "code": "MJ-147",
+   "fit": 0.9992
+  },
+  {
+   "code": "MJ-148",
+   "fit": 0.9906
+  },
+  {
+   "code": "MJ-149",
+   "fit": 0.9973
+  },
+  {
+   "code": "MJ-150",
+   "fit": 0.9898
+  },
+  {
+   "code": "MJ-151",
+   "fit": 0.9934
+  },
+  {
+   "code": "MJ-152",
+   "fit": 0.9914
+  },
+  {
+   "code": "MJ-153",
+   "fit": 0.9814
+  },
+  {
+   "code": "MJ-154",
+   "fit": 0.9949
+  },
+  {
+   "code": "MJ-155",
+   "fit": 0.9908
+  },
+  {
+   "code": "MJ-156",
+   "fit": 0.9921
+  },
+  {
+   "code": "MJ-157",
+   "fit": 0.9827
+  },
+  {
+   "code": "MJ-158",
+   "fit": 0.9555
+  },
+  {
+   "code": "MJ-159",
+   "fit": 0.9938
+  },
+  {
+   "code": "MJ-160",
+   "fit": 0.987
+  },
+  {
+   "code": "MJ-161",
+   "fit": 0.9989
+  },
+  {
+   "code": "MJ-162",
+   "fit": 0.9988
+  },
+  {
+   "code": "MJ-163",
+   "fit": 0.9967
+  },
+  {
+   "code": "MJ-164",
+   "fit": 0.9744
+  },
+  {
+   "code": "MJ-165",
+   "fit": 0.9852
+  },
+  {
+   "code": "MJ-166",
+   "fit": 0.9772
+  },
+  {
+   "code": "MJ-167",
+   "fit": 0.9956
+  },
+  {
+   "code": "MJ-168",
+   "fit": 0.991
+  },
+  {
+   "code": "MJ-169",
+   "fit": 0.9954
+  },
+  {
+   "code": "MJ-170",
+   "fit": 0.999
+  },
+  {
+   "code": "MJ-171",
+   "fit": 0.9988
+  },
+  {
+   "code": "MJ-172",
+   "fit": 0.9958
+  },
+  {
+   "code": "MJ-173",
+   "fit": 0.9987
+  },
+  {
+   "code": "MJ-174",
+   "fit": 0.9046
+  },
+  {
+   "code": "MJ-175",
+   "fit": 0.995
+  },
+  {
+   "code": "MJ-176",
+   "fit": 0.997
+  },
+  {
+   "code": "MJ-177",
+   "fit": 0.9996
+  },
+  {
+   "code": "MJ-178",
+   "fit": 0.9884
+  },
+  {
+   "code": "MJ-179",
+   "fit": 0.9852
+  },
+  {
+   "code": "MJ-180",
+   "fit": 0.99
+  },
+  {
+   "code": "MJ-181",
+   "fit": 0.9988
+  },
+  {
+   "code": "MJ-182",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-183",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-184",
+   "fit": 0.9904
+  },
+  {
+   "code": "MJ-185",
+   "fit": 0.9942
+  },
+  {
+   "code": "MJ-186",
+   "fit": 0.9953
+  },
+  {
+   "code": "MJ-187",
+   "fit": 0.9879
+  },
+  {
+   "code": "MJ-188",
+   "fit": 0.9929
+  },
+  {
+   "code": "MJ-189",
+   "fit": 0.9892
+  },
+  {
+   "code": "MJ-190",
+   "fit": 0.9816
+  },
+  {
+   "code": "MJ-191",
+   "fit": 0.9873
+  },
+  {
+   "code": "MJ-192",
+   "fit": 0.9997
+  },
+  {
+   "code": "MJ-193",
+   "fit": 0.9855
+  },
+  {
+   "code": "MJ-194",
+   "fit": 0.9911
+  },
+  {
+   "code": "MJ-195",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-196",
+   "fit": 0.9923
+  },
+  {
+   "code": "MJ-197",
+   "fit": 0.9929
+  },
+  {
+   "code": "MJ-198",
+   "fit": 0.9984
+  },
+  {
+   "code": "MJ-199",
+   "fit": 0.9976
+  },
+  {
+   "code": "MJ-200",
+   "fit": 0.9954
+  },
+  {
+   "code": "MJ-201",
+   "fit": 0.9986
+  },
+  {
+   "code": "MJ-202",
+   "fit": 0.9975
+  },
+  {
+   "code": "MJ-203",
+   "fit": 0.987
+  },
+  {
+   "code": "MJ-204",
+   "fit": 0.995
+  },
+  {
+   "code": "MJ-205",
+   "fit": 0.9971
+  },
+  {
+   "code": "MJ-206",
+   "fit": 0.9993
+  },
+  {
+   "code": "MJ-207",
+   "fit": 0.9994
+  },
+  {
+   "code": "MJ-208",
+   "fit": 0.9992
+  },
+  {
+   "code": "MJ-209",
+   "fit": 0.9995
+  },
+  {
+   "code": "MJ-210",
+   "fit": 0.9985
+  },
+  {
+   "code": "MJ-211",
+   "fit": 0.9945
+  },
+  {
+   "code": "MJ-212",
+   "fit": 0.9885
+  },
+  {
+   "code": "MJ-213",
+   "fit": 0.9974
+  },
+  {
+   "code": "MJ-214",
+   "fit": 0.9963
+  },
+  {
+   "code": "MJ-217",
+   "fit": 0.9843
+  },
+  {
+   "code": "MJ-218",
+   "fit": 0.9142
+  },
+  {
+   "code": "MJ-219",
+   "fit": 0.9996
+  },
+  {
+   "code": "MJ-221",
+   "fit": 0.9192
+  },
+  {
+   "code": "MJ-222",
+   "fit": 0.9901
+  }
+ ],
+ "skipped": [
+  {
+   "code": "MJ-054",
+   "reason": "the outline fits the picture only 0.875"
+  },
+  {
+   "code": "MJ-061",
+   "reason": "the outline fits the picture only 0.895"
+  },
+  {
+   "code": "MJ-215",
+   "reason": "the outline fits the picture only 0.801"
+  },
+  {
+   "code": "MJ-216",
+   "reason": "the outline fits the picture only 0.872"
+  },
+  {
+   "code": "MJ-220",
+   "reason": "the outline fits the picture only 0.737"
+  }
+ ]
+}
