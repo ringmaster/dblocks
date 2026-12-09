@@ -1,0 +1,7821 @@
+{
+ "set": "MJ",
+ "pdf": {
+  "name": "MJ-PDF.pdf",
+  "bytes": 87892426,
+  "sha256": "883070ecc5826c322d863c19e9879dc8c53000159ce8144530611847531b0e41"
+ },
+ "pages": [
+  {
+   "page": 1
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 2
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "171ee57aa1c4f2a4d38af15d49b0b9b4deab9a32a233b7ca8c352e6b6eb6dfaa",
+     "rect": [
+      0.057425,
+      0.191394,
+      0.431193,
+      0.19981
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "53379e74ca428cf1935a3c7f383654172506913ede62b5f6e96fe65d3fd13a71",
+      "width": 1069,
+      "height": 701
+     }
+    },
+    {
+     "image": "76cdeae57ebb3bce30915c833bea12910bb052e0b39ad72b1c05228b74ea2d1b",
+     "rect": [
+      0.511469,
+      0.191964,
+      0.431193,
+      0.19924
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b32ca40324d5445d1bec246a88151fc342226e5506b661472b8d1295798f9e25",
+      "width": 1069,
+      "height": 699
+     }
+    },
+    {
+     "image": "4b12e55be35f8d7151cd6547c5492b5b173553dd41ea2a4900fbe04d3801a054",
+     "rect": [
+      0.057425,
+      0.571046,
+      0.431193,
+      0.199525
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "49fd69a2f9a63cf306948a1a549ddebcc0e3501904b1215bd08733d8a7be498e",
+      "width": 1069,
+      "height": 700
+     }
+    },
+    {
+     "image": "8a136b497de2ad0cad7b6c1ad31994dd8885cec634b8596a046aadfa3386e2c5",
+     "rect": [
+      0.51147,
+      0.569621,
+      0.431193,
+      0.20095
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "fe0489d426064440fba09b7ea67b1d52bf88cdf2604e46d1224c0676b2ab00a1",
+      "width": 1069,
+      "height": 705
+     }
+    }
+   ],
+   "page": 3,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "2121ee78420b838d0b16586c1a0aaf44fbe01f08fe244bf0d95b62b1722e3d5b",
+     "rect": [
+      0.057427,
+      0.180768,
+      0.431193,
+      0.20152
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "aadc4e9c397630e8ec3b4f6e2f3aeb5dbf1e4869a005069dd5d3a27d5a551e51",
+      "width": 1069,
+      "height": 707
+     }
+    },
+    {
+     "image": "3ed34fcfd823287134507f8943103c88df69b50360e99424ef224ea1dc883d2a",
+     "rect": [
+      0.511479,
+      0.174212,
+      0.431193,
+      0.208076
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cc1f1a7bf851e0cec133d882588f3cc181b9e308470c15f6d57cecc56fb7eea8",
+      "width": 1069,
+      "height": 730
+     }
+    },
+    {
+     "image": "36081187c60e243017fe14bcd839554f658bdd120a190c29e2e0b7cfb910edfc",
+     "rect": [
+      0.057437,
+      0.572292,
+      0.431193,
+      0.215487
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "53e3035f34529d04044564e7d87af84a74053dc0a0c7efacb96e716cf8e69e99",
+      "width": 1069,
+      "height": 756
+     }
+    },
+    {
+     "image": "0253de727362b710356fa6fdb4bc379e82feb52d2e5f80784332eb0ab7d1a53e",
+     "rect": [
+      0.511487,
+      0.543503,
+      0.431193,
+      0.244276
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3d390501f0e2b0a821983fb4300de37865753b88120ac7f77e267d7245a7c18d",
+      "width": 1069,
+      "height": 857
+     }
+    }
+   ],
+   "page": 4,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "3a589697c674c9c650eb111f97552fc7202368854c410a57add5f5ee785169d1",
+     "rect": [
+      0.057437,
+      0.169583,
+      0.431193,
+      0.223468
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6039307a1f6f00a894877b9f15c09035c5f0b2e823ae7980eb32285f002d9963",
+      "width": 1069,
+      "height": 784
+     }
+    },
+    {
+     "image": "27b10ff8c247dc355bdfe4e25ea1a1c663c4b6a894c455d142581f37f7368383",
+     "rect": [
+      0.511505,
+      0.1502,
+      0.431193,
+      0.24285
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "224d5a50e173ae3b87c1bfbd3d636dec51624407da8c3e7fe44abf145fe49e9e",
+      "width": 1069,
+      "height": 852
+     }
+    },
+    {
+     "image": "81a034f47fd4092a5d7fbacf3d333af22ccc2686f30c1d38984b923f8835cc00",
+     "rect": [
+      0.057452,
+      0.55698,
+      0.431193,
+      0.254822
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d8aa915fca01299714cc630e02f3007f661300596230152bef825c313928acc5",
+      "width": 1069,
+      "height": 894
+     }
+    },
+    {
+     "image": "0c6f1463d7d29b0081d79e8210f5643a441fa07082208048a4a55a1ed2b5add7",
+     "rect": [
+      0.511499,
+      0.530187,
+      0.431193,
+      0.281615
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3115860ecb6b3c7d2b0410060c644f0a4e7ad84376c49de0bad4fdcaf171d38f",
+      "width": 1069,
+      "height": 988
+     }
+    }
+   ],
+   "page": 5,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "a8b8eaf399839c410b903b04e79cda3fd59588f274aa9c4989d62591ef4c41e8",
+     "rect": [
+      0.057518,
+      0.27083,
+      0.431193,
+      0.420428
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b5d52eef445134883f969322e1dd3774d3fa0cf52b9db0b439f5f907ed5def24",
+      "width": 1069,
+      "height": 1475
+     }
+    },
+    {
+     "image": "b44a361ff5a7409204db96753aa1fd5cc9220d0b47bac4d40dc7167bcd91c645",
+     "rect": [
+      0.51158,
+      0.277386,
+      0.431193,
+      0.413872
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ee25fd1763d49d1e61ffdc320211b3aadea338d5c6bd48f1f3786d469f6e649c",
+      "width": 1069,
+      "height": 1452
+     }
+    }
+   ],
+   "page": 6,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "25281024e415037b7178a5fe382140fd1507fd1cb91c02d42f3bc837e670f2bd",
+     "rect": [
+      0.057545,
+      0.266568,
+      0.431193,
+      0.445226
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "f2479a1f484216f825ab3ee303bcd2a1f682e336463385e7c4e69d9c33063d98",
+      "width": 1069,
+      "height": 1562
+     }
+    },
+    {
+     "image": "3b57b38b6984051641730f4b8374cb1f09f8949824cc4b6186bf7d4d723e0639",
+     "rect": [
+      0.511595,
+      0.250321,
+      0.470723,
+      0.461473
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cf2bc8d5fb327ce0150ece42a09c0a0cfac612cb99a31f998522da4050fbe8e7",
+      "width": 1167,
+      "height": 1619
+     }
+    }
+   ],
+   "page": 7,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "0a3289b4092dd429af2204fd6d01d574001a47f27b9a17bb7a71626c80f460b7",
+     "rect": [
+      0.051721,
+      0.07642,
+      0.437244,
+      0.538717
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "041ff55ec76621061e9aa9f9aab5867d1a4333d51812a5fd3467308a982ed597",
+      "width": 1084,
+      "height": 1890
+     }
+    },
+    {
+     "image": "7af164003919a047067e31c68c4364eba0ab81ff33762b5a48be317cba7a79b5",
+     "rect": [
+      0.51147,
+      0.414757,
+      0.431193,
+      0.20038
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3a5e18aaf7751d32a8f39ba70c52ef73d5b9c81ad8010fe4515bc465206e5c94",
+      "width": 1069,
+      "height": 703
+     }
+    },
+    {
+     "image": "78825b461b6dec97ee094b78b7c48a6f1d06439d8d6a67ded238faddcf3faf87",
+     "rect": [
+      0.057428,
+      0.683701,
+      0.431193,
+      0.201805
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e11ec3546fbf1259dba888ded341d0d748bae9a265515ff121dd51e1cd9d5478",
+      "width": 1069,
+      "height": 708
+     }
+    },
+    {
+     "image": "ea75329860e7b225f40135ee418fd5694f7aed0c47bbb70c90ddf9b26901d903",
+     "rect": [
+      0.511478,
+      0.67857,
+      0.431193,
+      0.206936
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "54f77a048f6b31d43a116a581939fd2c4763f0cb428222c13a5103f75fbe68e3",
+      "width": 1069,
+      "height": 726
+     }
+    }
+   ],
+   "page": 8,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "c3f47bddf0983e41717149b56480373e0918a9393dd60cbfca06b19f04ede318",
+     "rect": [
+      0.057449,
+      0.164393,
+      0.431193,
+      0.269074
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "89d3c959fb0d3ae9f45252645bb21086fa003c3428f164275872d4e0f6e044be",
+      "width": 1069,
+      "height": 944
+     }
+    },
+    {
+     "image": "068256662278a7127f619ed0cab76680bc5ca5d0b97f630193787afb328f578d",
+     "rect": [
+      0.511477,
+      0.226816,
+      0.431193,
+      0.206651
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "5594fea0751fb527c514a3e4fd71a9b054fb560d0842d3e94c2052cf0f5f1744",
+      "width": 1069,
+      "height": 725
+     }
+    },
+    {
+     "image": "f893f099b207e5f85d80034285c2663ef0b790a732afbec3054ea8815aa8b790",
+     "rect": [
+      0.057427,
+      0.596744,
+      0.431193,
+      0.20095
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "070d6792fb08e3a2a9e1a61c27bc7c76511456b6d08b4228f7fae0cb8bd20111",
+      "width": 1069,
+      "height": 705
+     }
+    },
+    {
+     "image": "0ef79a2993eaeeb87951cb810f6ef929ecfafd631c7d0a74c2f3935c39235a58",
+     "rect": [
+      0.511478,
+      0.584772,
+      0.431193,
+      0.212922
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1ebbb8405246b4ebfef56f9e5821329bd55c31b28ced7e0f73278296dfd9dbb5",
+      "width": 1069,
+      "height": 747
+     }
+    }
+   ],
+   "page": 9,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "88c83aa8f8433a4eca26767bec25ea1e9f9c96e33e3a5a5bd92d4acb7d405b90",
+     "rect": [
+      0.057434,
+      0.176816,
+      0.431193,
+      0.230309
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "537b861342a6f6ca09851a84fb283a15b9404ce0fdbbf40f2806aaf0ae12c2f4",
+      "width": 1069,
+      "height": 808
+     }
+    },
+    {
+     "image": "f35fa9bd53f7c99d46772019fc4062f89a3832939ddc025e657462143af3b75d",
+     "rect": [
+      0.511481,
+      0.188788,
+      0.431193,
+      0.218337
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e80a513d0636ee1938826a98075ed5ccec69ca42991d497e4643d62c68354e49",
+      "width": 1069,
+      "height": 766
+     }
+    },
+    {
+     "image": "6fb9e0fe184c75d0b438eb39674f4f44a634e3a451909c831d38098086a18a09",
+     "rect": [
+      0.057435,
+      0.577399,
+      0.431193,
+      0.207791
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "10d1fe4b9c3f2d7277254873e49f0fc427865b92dcf92759794ef2968931647c",
+      "width": 1069,
+      "height": 729
+     }
+    },
+    {
+     "image": "962a91f48abfd819a70c296c24931f2466b9b13c18e7f6e23e8b28ebdd31806b",
+     "rect": [
+      0.511477,
+      0.570843,
+      0.431193,
+      0.214347
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "32ec481210b869c142845aebb3731ab8bf93d5ff4da72126d7c034adb55f081d",
+      "width": 1069,
+      "height": 752
+     }
+    }
+   ],
+   "page": 10,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "b3f5a8e99170e98eabd5f4ebbe1fbf75728cb1549fe23008296857ee17f7ca25",
+     "rect": [
+      0.057431,
+      0.233776,
+      0.431193,
+      0.204371
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3b2e3746cc59150fd7176fe206d0c99092de84e03e9e8a1c5eec782e6e9884ff",
+      "width": 1069,
+      "height": 717
+     }
+    },
+    {
+     "image": "c598c8ae9993ce28585f737dd4260a23d26adc9c4f9c0ed83cab13d7de1ba0ac",
+     "rect": [
+      0.511508,
+      0.153681,
+      0.431193,
+      0.284466
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8c5956b0feff0f3f84b5f1da883fdeb9aebd5c9b5fa7869be1a6fb2acf79468d",
+      "width": 1069,
+      "height": 998
+     }
+    },
+    {
+     "image": "ad4d68316c024f5976947528957737f6ead33932a4da9163562c19abf9b1ca10",
+     "rect": [
+      0.057434,
+      0.599014,
+      0.431193,
+      0.209501
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d8aef7057777189c9e3f8e830bcf3ba3f90b0f5530eb9354e533f30983076466",
+      "width": 1069,
+      "height": 735
+     }
+    },
+    {
+     "image": "22b3ac8f84d839f16c3f22e90b0a2d599b470052611a44cd9c0b6de420c92e3f",
+     "rect": [
+      0.511488,
+      0.578492,
+      0.431193,
+      0.230024
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d370578b7f803c5d749e814b189e5e9f09294aeeb1a1111d7647ab60b9e0b689",
+      "width": 1069,
+      "height": 807
+     }
+    }
+   ],
+   "page": 11,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "9572fbe209d8efe409b8bbe43c99ef7d5b3303c2042bd546547dde88b4f9bb52",
+     "rect": [
+      0.05743,
+      0.186895,
+      0.431193,
+      0.203515
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a74cf05150bafa561510c0df6037d6d5b0b941f66ce51d858edd84df048f2206",
+      "width": 1069,
+      "height": 714
+     }
+    },
+    {
+     "image": "c43c18666fd4b3fce28e2ab3ff254730e7affb7ef7f0aadeb06bea71108ea30a",
+     "rect": [
+      0.511474,
+      0.186325,
+      0.431193,
+      0.204086
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1ccadff8e9e9ec37e5ad41a265813a969febcb09d16a28ca0751606a46462bc4",
+      "width": 1069,
+      "height": 716
+     }
+    },
+    {
+     "image": "90c04dd569f58a930ad91237f16db0adb7b34d5b314ced9ae23c5bcb6da2e3db",
+     "rect": [
+      0.057444,
+      0.563607,
+      0.431193,
+      0.212067
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0af1085fae70574b19d0a5a59f4d9ec6b30efa7cf77279a5d4e7265827b24b5e",
+      "width": 1069,
+      "height": 744
+     }
+    },
+    {
+     "image": "ddbfec6e0be89a20bfc2c1c2859443a4954f5a91e5d41822861dab94e93bcb17",
+     "rect": [
+      0.511488,
+      0.563607,
+      0.431193,
+      0.212067
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6c73f08ff837882cb7899f59ff5947b7acda6936e0dff2a7003e4a66b3f9b9c3",
+      "width": 1069,
+      "height": 744
+     }
+    }
+   ],
+   "page": 12,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "16dc8df03ba838c3a4a7824e47d370e5c0cea9fc7f929cbff1e02b731ffb0e5a",
+     "rect": [
+      0.057444,
+      0.141833,
+      0.431193,
+      0.268789
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "db3a3c91e0d41617304b1dbd7ef58ccb15d665583c30a2c8c0c8e65dea25a68d",
+      "width": 1069,
+      "height": 943
+     }
+    },
+    {
+     "image": "f44c593d63104eee2aad4b5912c41160bdf2c03ffbfdcfea92d27bf34af12a34",
+     "rect": [
+      0.511488,
+      0.141833,
+      0.431193,
+      0.268789
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "23326755fb8e86a4086c8a2c5bc2f4925af82b1bbfd5c4a1c4e17bd169db0363",
+      "width": 1069,
+      "height": 943
+     }
+    },
+    {
+     "image": "e0c3775f9d522c0846bb5ee616d1e3d8b5f0019390840290664041169e6879ad",
+     "rect": [
+      0.057454,
+      0.553601,
+      0.431193,
+      0.266508
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "f566a8d70a3d7e5c37be8f386206b2a2432dbd5604a7f9e678ffdce4ec634570",
+      "width": 1069,
+      "height": 935
+     }
+    },
+    {
+     "image": "ab974c3782b01575557f54fe18583e3c495fcc273743541e2bd8f15b1f07b921",
+     "rect": [
+      0.511507,
+      0.539349,
+      0.431193,
+      0.28076
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a607881e759fe1868f5d0b8e8cc47f6407addcb0e6531498bb30c437f053aec4",
+      "width": 1069,
+      "height": 985
+     }
+    }
+   ],
+   "page": 13,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "226947e146962cde8833612cc376af8f4499a53ede25b95812277e9a97e38f66",
+     "rect": [
+      0.057463,
+      0.127655,
+      0.431193,
+      0.310689
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a756846a018aec49700cafa4b3bac88f780b44512429ab98bb173c7de33aa206",
+      "width": 1069,
+      "height": 1090
+     }
+    },
+    {
+     "image": "0c8a8f74b8cbaeb75424470c37b430bef422415ba23185073a55f18d70b758df",
+     "rect": [
+      0.511497,
+      0.168415,
+      0.431193,
+      0.269929
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "60e396c6f2bc7ab72cd4dca3d7a2bb4068de2e1370d196554541522dd724ce12",
+      "width": 1069,
+      "height": 947
+     }
+    },
+    {
+     "image": "a8e45c97280481b5b22b4cc328d18730c2c40a4825aab7da19d88d69241c481c",
+     "rect": [
+      0.057453,
+      0.563919,
+      0.431193,
+      0.270499
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0da5947b0b269e0b000cbde52dc96e48574d881b7dd916c1a4bff06741809de0",
+      "width": 1069,
+      "height": 949
+     }
+    },
+    {
+     "image": "3db8c7138d594136d3783ce376b47119c6b8c7c248ec2e5c7673ee94a5d3ac4c",
+     "rect": [
+      0.511498,
+      0.552803,
+      0.431193,
+      0.281615
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "7175742ef84f7f1f23749748aaa76feade6946cfe4f36adc5b5604455179558a",
+      "width": 1069,
+      "height": 988
+     }
+    }
+   ],
+   "page": 14,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "3e9fcc9b4900d0604102aec88ccd35aaf52909bada3c1b4c474c4704a53058b5",
+     "rect": [
+      0.057455,
+      0.141733,
+      0.431193,
+      0.277055
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "94c4a3044e44fd41f8938b997a87bb7cad730a62134cffdfedb635cd82dc4900",
+      "width": 1069,
+      "height": 972
+     }
+    },
+    {
+     "image": "a5ced1cec0793d4cb4eb0c2a4640bfffbff1e5741d3a75e5e4888e611fb800cd",
+     "rect": [
+      0.511498,
+      0.127481,
+      0.431193,
+      0.291306
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "685fc74e289925651a8fc5cdf62ac1ababc1f41d0593bef6c7fab38a4ce6f497",
+      "width": 1069,
+      "height": 1022
+     }
+    },
+    {
+     "image": "2b3f65cecbb5d0677279a865a1e62009dab96d3c8456b5254ea52f0902143b99",
+     "rect": [
+      0.057459,
+      0.536684,
+      0.431193,
+      0.297862
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "25422ea98cd39391fd8366274baf3e89f1404bf6bb80aee2f35b94f790adfbfe",
+      "width": 1069,
+      "height": 1045
+     }
+    },
+    {
+     "image": "e4d0c9a97537558895a132f271f018a24b3d3131931a0364fa47be01c256c3c1",
+     "rect": [
+      0.511502,
+      0.533263,
+      0.431193,
+      0.301283
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8f1077ce3c5d87a06e3419c61cd8b944d895987941489b374b8edbc6c7e6e5f1",
+      "width": 1069,
+      "height": 1057
+     }
+    }
+   ],
+   "page": 15,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "97c563df1ea0b91a38b4e7bb2ce9e11d4b93fce5f36830f61c642724f97f8e65",
+     "rect": [
+      0.057455,
+      0.128631,
+      0.431193,
+      0.288171
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8592a77a0e2413f3a12464e98f46871549a1f95b6effff59be8f1cea4f017d06",
+      "width": 1069,
+      "height": 1011
+     }
+    },
+    {
+     "image": "5a911487c86c9983b82679a23b2e8fab503d18960b6f521a6c3eaed27bf5b996",
+     "rect": [
+      0.511506,
+      0.141172,
+      0.431193,
+      0.275629
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e0df51f8a01c8f3686b1d1f8f7f99e1b09b5b6a657b95823dcb4c3155bf12399",
+      "width": 1069,
+      "height": 967
+     }
+    },
+    {
+     "image": "38dba4a79a21c925233b6ad19616b7b74ee33aee10271016da616543549292ba",
+     "rect": [
+      0.057447,
+      0.563196,
+      0.431193,
+      0.270214
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "101d7aa4ae321a75d3709646e33afcc501822bbfd8ed99b5f3e9c5788c5202d7",
+      "width": 1069,
+      "height": 948
+     }
+    },
+    {
+     "image": "19e689f69169977915ff1ff395813d32815a3c4a1a13bb2a857aa4fa959ddffc",
+     "rect": [
+      0.511504,
+      0.532412,
+      0.431193,
+      0.300998
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "aaba44d3ae134543ccb2cd3f83c3a21948c0dcd4b649977bab82f63b2be2613e",
+      "width": 1069,
+      "height": 1056
+     }
+    }
+   ],
+   "page": 16,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "edb5ee59112436574ac02180991d731d98772874a811196ba1eb0820c4f738f7",
+     "rect": [
+      0.037137,
+      0.123306,
+      0.451765,
+      0.273634
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a614e56d5b65d8362bafde9c8c43d819adf5c67b561c285d179407dd526d2766",
+      "width": 1120,
+      "height": 960
+     }
+    },
+    {
+     "image": "506c4a040e9d8e562aff8b860f3cbeb405a138cd856af98cd7257e05943b21ed",
+     "rect": [
+      0.511507,
+      0.148674,
+      0.431193,
+      0.248266
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a813d2d3941cb7123da66ea4cc2d5c0f920208b8655559e20a6884b04b26f0c3",
+      "width": 1069,
+      "height": 871
+     }
+    },
+    {
+     "image": "ef9f7013d7043ce5a73856c4212d30a1c4dd27045de1b4b0e3170ef73b4a4312",
+     "rect": [
+      0.057461,
+      0.537818,
+      0.431193,
+      0.300998
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a90644165f46276f0f4f6623cbf4b155b50d297eac88f2490ac9e1f63cd2e258",
+      "width": 1069,
+      "height": 1056
+     }
+    },
+    {
+     "image": "43579d8cab8d0e683cc594958d2505c449df1bdc1b18345e27e342f39e91efb6",
+     "rect": [
+      0.511505,
+      0.507034,
+      0.452168,
+      0.331781
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d3b62c7da000462f2d7452f73eb88a382ca50c04f01dc70823d3e6b3fd3cc905",
+      "width": 1121,
+      "height": 1164
+     }
+    }
+   ],
+   "page": 17,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "5376b7598c0fbf02609a47d29d915b7bf94b6d2f9c044ba5a0fe54fdcc1cc1ee",
+     "rect": [
+      0.057464,
+      0.16089,
+      0.431193,
+      0.290736
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "38ec445ae50cabbd4222d52005c6bf130573b5e09eb92285f2826e40bbb10a69",
+      "width": 1069,
+      "height": 1020
+     }
+    },
+    {
+     "image": "42c85f04411d92aaf150ed84d1ea16e4281a574c4e11aec94c00247a062e77ab",
+     "rect": [
+      0.511471,
+      0.249821,
+      0.431193,
+      0.201805
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6fa3632a63ff6d5945ed9c1be80c15b918b6d99dea38f05eaddfe6e8352bd75e",
+      "width": 1069,
+      "height": 708
+     }
+    },
+    {
+     "image": "0be22cb82957f6b41a0501732d36236af914a984477936986eaea6247d52dd0c",
+     "rect": [
+      0.057428,
+      0.599193,
+      0.431193,
+      0.20209
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "75db2d26b57e0c16aa6527417564b844f02217edb314a1fb6599d8a0185734eb",
+      "width": 1069,
+      "height": 709
+     }
+    },
+    {
+     "image": "ee728bea4338e28840f96186c4fa20b4d02a9974b5190de1898ab4683e8ce963",
+     "rect": [
+      0.511471,
+      0.599478,
+      0.431193,
+      0.201805
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "44b5e97ea543379870daadc53b8a1dfd19ae50ded49c98482599a7a98b178d3b",
+      "width": 1069,
+      "height": 708
+     }
+    }
+   ],
+   "page": 18,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "ea9fb3a71e1045ac4c924feff9c86972b96767926a646ecec061b5b49f6c01a2",
+     "rect": [
+      0.057428,
+      0.184109,
+      0.431193,
+      0.202375
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e311fac61cbfe0d65fcf440d5520c1b8ccdd70dc1fd25114f9b0941a402925f0",
+      "width": 1069,
+      "height": 710
+     }
+    },
+    {
+     "image": "5def705e4f231db8b20bf47f00da2bcbc34c2ed583eed730bc21144ce0f15011",
+     "rect": [
+      0.511472,
+      0.183538,
+      0.431193,
+      0.202945
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "68a650b0ae8fe06b200963e080011f4335bf50540188caac01b0591a4d9e6086",
+      "width": 1069,
+      "height": 712
+     }
+    },
+    {
+     "image": "1e076af61b9cfde60ea16a9bd940543a6a52daeb64e97b59414b7dce981e3164",
+     "rect": [
+      0.057441,
+      0.557024,
+      0.431193,
+      0.221473
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8499722c89655673efb7bc94ce8248efda76f5cba265849e5eb5e45284f04704",
+      "width": 1069,
+      "height": 777
+     }
+    },
+    {
+     "image": "fc34c8adbc6d94a326457a2e6a85c1fd3696a60f5e4667ed7222fc551a4df525",
+     "rect": [
+      0.511476,
+      0.572131,
+      0.431193,
+      0.206366
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "dfc5e3fc5d9bd5f2286472573a6380ec478693e4a5f567b1ac17847a7d0c864a",
+      "width": 1069,
+      "height": 724
+     }
+    }
+   ],
+   "page": 19,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "1ba215cc4bcaabb7d1051fd4a27089e7246ca3721bb1c0199876437b6b09f15a",
+     "rect": [
+      0.057493,
+      0.098906,
+      0.431193,
+      0.342613
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "5bab7e647740d701421784c4a96ba0d2982cd6c314f7b2590434bd6b6c131417",
+      "width": 1069,
+      "height": 1202
+     }
+    },
+    {
+     "image": "3cf706589f46c65e004599c75962020955b970884247e196c3e507d621af2e10",
+     "rect": [
+      0.511499,
+      0.199524,
+      0.431193,
+      0.241995
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3adc2010cca0b19617830a419b437ed43f5c2a5973912e551a829b87c5baffae",
+      "width": 1069,
+      "height": 849
+     }
+    },
+    {
+     "image": "6d9f2e2f2fd9ca8620d3610f9a26bfb205e5afdaca6da1393a17716fb98e3068",
+     "rect": [
+      0.057495,
+      0.527298,
+      0.431193,
+      0.335772
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "dbb8c3476f4fe788fd69093e142d627f55a3c431578adae92b8b62fe9fa42005",
+      "width": 1069,
+      "height": 1178
+     }
+    },
+    {
+     "image": "ae40e29d5c20b8d4e1a4d7a2f6ecd97be9471f270bde0d3f947850998ef127f1",
+     "rect": [
+      0.511522,
+      0.554661,
+      0.431193,
+      0.308409
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b7a2a1093d4c7cf30f3e9ab342f5a12b341a7407da953cb5804e0fcb9bb4640d",
+      "width": 1069,
+      "height": 1082
+     }
+    }
+   ],
+   "page": 20,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "306f4a0fab80d3a89f51897df5570d6ec40194aba061fc5f676434bb08b24264",
+     "rect": [
+      0.057467,
+      0.129749,
+      0.431193,
+      0.284751
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "bf23e9eeb1974cda559d613cc5494d486ea1234e4fba6dc5c50b0246cdf32297",
+      "width": 1069,
+      "height": 999
+     }
+    },
+    {
+     "image": "fdb5bcc1d91ee8e8b3f3e9d4fcf166e2e718f3ae8d460b38a2afb7d74a4a01ce",
+     "rect": [
+      0.511515,
+      0.136875,
+      0.431193,
+      0.277625
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8cfeec4bcd127b17599eae5134e7f962566742147359b53c440a3e0c0fcc0fd0",
+      "width": 1069,
+      "height": 974
+     }
+    },
+    {
+     "image": "e14ff00085c6f35d876b94a1c7938fb04e582f412b8378554a60bbad5acbef95",
+     "rect": [
+      0.057464,
+      0.577093,
+      0.431193,
+      0.255107
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c31000bfac26000a372f1b1120bf43dac28c5ac6eb196e9dfbb5cdf9a8c74cf1",
+      "width": 1069,
+      "height": 895
+     }
+    },
+    {
+     "image": "715d5af4bf875c59b1218bad4f294db1607340acbbfb1457729b217b5283b59d",
+     "rect": [
+      0.511524,
+      0.531202,
+      0.431193,
+      0.300998
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cc5928e9a4fbf5605315cb967304d148ab68688d54a7f0618c5235fec6d0d4cd",
+      "width": 1069,
+      "height": 1056
+     }
+    }
+   ],
+   "page": 21,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "8e03abf0b9dfe373e68f9b556b3f05a32adecc2710eb9cbfe375c38cac1c2a73",
+     "rect": [
+      0.05745,
+      0.15881,
+      0.431193,
+      0.232019
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b6e42bec02c13984cda0200d6d39306c479721a23b7a4cc3c8530f3f2d3ed125",
+      "width": 1069,
+      "height": 814
+     }
+    },
+    {
+     "image": "c482f8739ac8000674bd6cd79e0696af8bdbadbbb8615d34c415fe8d46eb9eba",
+     "rect": [
+      0.511495,
+      0.143703,
+      0.431193,
+      0.247126
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "180ac8b29285dc2ce24ef21636004e8b831ebcd2200db7aa1fa7b5919cd22c9c",
+      "width": 1069,
+      "height": 867
+     }
+    },
+    {
+     "image": "f32764e18b206fba814f7963c270de4d99b981f17de9bb5da3286f6ab0eebbd4",
+     "rect": [
+      0.057454,
+      0.55996,
+      0.431193,
+      0.258527
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6ccc781f96d4bd2d9a4dec152682b1d50bafe422d9e6d53458fa4c2338294678",
+      "width": 1069,
+      "height": 907
+     }
+    },
+    {
+     "image": "d06bd3626da8aa8c68821d704cf5207e64e39b536dd9b5bfc0643cfeda2d8629",
+     "rect": [
+      0.511516,
+      0.521195,
+      0.431193,
+      0.297292
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "2c081d670230f3940afd3395aeb29553a80fd40ce18ae7b982a1a46b687a3bf1",
+      "width": 1069,
+      "height": 1043
+     }
+    }
+   ],
+   "page": 22,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "cc420798910892c2b745e69ce7859f95cfef9831e98ad0a9c30f900352e87aca",
+     "rect": [
+      0.057479,
+      0.164859,
+      0.431193,
+      0.326651
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "82eb1782f306ee5e632a8c69a863f1a197b2a730d85f1db17fa9d0e226312e71",
+      "width": 1069,
+      "height": 1146
+     }
+    },
+    {
+     "image": "8b71f12bb31b7335d63ddd862a542a02b6dad82f67ebc7c2870a7d16f37efb4d",
+     "rect": [
+      0.511528,
+      0.141771,
+      0.431193,
+      0.349739
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "407c815db05b020afb74f0cd349276869f6ac7f8a0bffeb79a6d6f615da3e3f3",
+      "width": 1069,
+      "height": 1227
+     }
+    },
+    {
+     "image": "41679ff35ea375e42a665bf31130cabc1fe85c671e8bdafd7b9651b6da5a6722",
+     "rect": [
+      0.057425,
+      0.624448,
+      0.431193,
+      0.195819
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ed0f197d003406d5f0ebc4a9f539f12ec31cfc9ae6ae896e60b5664a22cc8740",
+      "width": 1069,
+      "height": 687
+     }
+    },
+    {
+     "image": "35076202678624ab679819b6a49f3ddb0a80eb3afdae446aea15ff6093f06402",
+     "rect": [
+      0.511469,
+      0.620173,
+      0.431193,
+      0.200095
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "7dbfff2110037497cefbc6010ec8face2194bebb6d995fbef4fd1b40238ac40c",
+      "width": 1069,
+      "height": 702
+     }
+    }
+   ],
+   "page": 23,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "828b84b4b905b79a83f528fb895f38603f1126f6fad4e81b3cd22bc6cac5d9b6",
+     "rect": [
+      0.057425,
+      0.193265,
+      0.431193,
+      0.19981
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8aba2587fc923dbf8ba04e9e49be495280717721ee11917d51b54a81215ddd5c",
+      "width": 1069,
+      "height": 701
+     }
+    },
+    {
+     "image": "785228010fa1d506dc68364d84c4ace53e07d7e923f04b7c3aec025a28c5d9c1",
+     "rect": [
+      0.51147,
+      0.196685,
+      0.431193,
+      0.19639
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c3309240d85867d09f9631cf5f005853a912c4d674017806b78dd1bab5cf6ab6",
+      "width": 1069,
+      "height": 689
+     }
+    },
+    {
+     "image": "89a7163cfc0fe1f9b95783d169b148162a78d4dccb17d96a2338cb96ef4a878a",
+     "rect": [
+      0.057425,
+      0.573233,
+      0.431193,
+      0.195534
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b1cfa6435cb9451c3236f054ca6a909bed242a7d1f7dafb9cd4aa8d842a60b93",
+      "width": 1069,
+      "height": 686
+     }
+    },
+    {
+     "image": "2d9793b8e388fc49a3c3d940eddf4eb8ca6cd538d28a60db3725664727dabbb2",
+     "rect": [
+      0.511469,
+      0.573803,
+      0.431193,
+      0.194964
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "2119ee6495d491dfe536732e0186ef4a6569641ad352d87fb6a821a4ed49b65f",
+      "width": 1069,
+      "height": 684
+     }
+    }
+   ],
+   "page": 24,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "58ccd469e973b2a3b508c979fc3d9f10d36478c690ba5d2dde09872fec57f954",
+     "rect": [
+      0.057425,
+      0.196127,
+      0.431193,
+      0.194964
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0cf26103046a558aa2d7823200c88db3a89408ae7a7d55b52c86da92f156d248",
+      "width": 1069,
+      "height": 684
+     }
+    },
+    {
+     "image": "d828e96ded90ab5be90403507926eb7ec1e83fd8cb8cffaf77d15b2ea8d44258",
+     "rect": [
+      0.511469,
+      0.191851,
+      0.431193,
+      0.19924
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a59a287f1ed262651aaeda3af4280026d339b15bb776824762e0242a9ec110e0",
+      "width": 1069,
+      "height": 699
+     }
+    },
+    {
+     "image": "708667d9bea994f254e3be27c112575db6d406ae32f13ad9f10314d84855ae45",
+     "rect": [
+      0.057427,
+      0.573094,
+      0.431193,
+      0.197245
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "88b36586c1b841244da5bc9960a3b4bc1fb659a169c86ab709c4bac7e51e2a14",
+      "width": 1069,
+      "height": 692
+     }
+    },
+    {
+     "image": "e00fee7acc2b3bb2630ae1d0ee350c532e9f2f93ae7400cf0308397595d48a2b",
+     "rect": [
+      0.51147,
+      0.569673,
+      0.431193,
+      0.200665
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "da09079a8d10e58fd5a0ae3a690dd3ef20f6328fcc338abe8d1b8ff5192fee10",
+      "width": 1069,
+      "height": 704
+     }
+    }
+   ],
+   "page": 25,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "be77491499a6c84a074a109c3a9d14df498110f00803a7e60886038f0c67e48e",
+     "rect": [
+      0.057425,
+      0.19154,
+      0.431193,
+      0.199525
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0de8021d7f6b30187fc253ad808fe7cd9e2ec99505c51c7756bfb5159652b959",
+      "width": 1069,
+      "height": 700
+     }
+    },
+    {
+     "image": "041a7ceec98176f69c0e16323ae821b2fdac3e98f52108859417cb8588991430",
+     "rect": [
+      0.511469,
+      0.19154,
+      0.431193,
+      0.199525
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "bb8f94b516e907cb47650230bfbb94915b01ab0fe03415f199c27600400947a9",
+      "width": 1069,
+      "height": 700
+     }
+    },
+    {
+     "image": "6fd87d28242d4f2ae3358acc7baed89da0180f3931d9ed216e470a8fd8645352",
+     "rect": [
+      0.057427,
+      0.56948,
+      0.431193,
+      0.20095
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "9babb80f3f887bbdebeb9e5dff51d7fd2693c45a63c0ab3ad1f01d93ea2631ab",
+      "width": 1069,
+      "height": 705
+     }
+    },
+    {
+     "image": "1272ac5b09aa46fddaca8d92cfa81462e79600dba711d4103b779e5155026e49",
+     "rect": [
+      0.511469,
+      0.570335,
+      0.431193,
+      0.200095
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "91476bbb2ef11f39db702fac4898ff880f58c495899acf5997c579929a55fbfc",
+      "width": 1069,
+      "height": 702
+     }
+    }
+   ],
+   "page": 26,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "2112ccdeb431a3f99f254215f240fd44047dd684fa3ca6e9d7615d1c9d8f7ee9",
+     "rect": [
+      0.057425,
+      0.187875,
+      0.431193,
+      0.19981
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a90d04601ba74a7095750718ebb62228c9c34e734d9dad530e4ca731e0c799ed",
+      "width": 1069,
+      "height": 701
+     }
+    },
+    {
+     "image": "2f9af7ca0936a4f50c2eae8db9c2ede963da2c7df5a0b9a749cbc2fb7e7f9ecc",
+     "rect": [
+      0.511469,
+      0.18816,
+      0.431193,
+      0.199525
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ff36754c7886de0d0488b93df8c6e69384ef2d9064359c011f53e476d266fb8c",
+      "width": 1069,
+      "height": 700
+     }
+    },
+    {
+     "image": "2018347f84432ce26c270a36c4ca0489237bd2fda6fac1e482dbf41fb89055f3",
+     "rect": [
+      0.057425,
+      0.574632,
+      0.431193,
+      0.199525
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "41c33d5ba84f5d9c8421cfbe4b364d1001dd1023f64215dc5f1df7de45bea68d",
+      "width": 1069,
+      "height": 700
+     }
+    },
+    {
+     "image": "bb2ba83187e3cff4085ee22ce73502dfd403584d5e7ad9e116f6609b8392a0e0",
+     "rect": [
+      0.511474,
+      0.562375,
+      0.431193,
+      0.211781
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "aa5f29b1d7662cea2b9609753b9653d3a0414c550b7fabf3ad6a49e78fcfb55b",
+      "width": 1069,
+      "height": 743
+     }
+    }
+   ],
+   "page": 27,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "fcfdf8cbf2889b542972f6229fb4f718bf00c97bc392cd2f8fc73ddec68252ba",
+     "rect": [
+      0.05743,
+      0.184849,
+      0.431193,
+      0.211496
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ea401c1badf51e087676e7be0713fe7e185e0ddd04976b93b0dadc28d0c7b68c",
+      "width": 1069,
+      "height": 742
+     }
+    },
+    {
+     "image": "6a8b14f7bf895a687a4343cde14691bc7587b0a455d93f9bccd284f7ef27d6a6",
+     "rect": [
+      0.511474,
+      0.181714,
+      0.431193,
+      0.214632
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3a97ace084815d9970b33d8adf124af0700846a873951040a53699b1acb68a9c",
+      "width": 1069,
+      "height": 753
+     }
+    },
+    {
+     "image": "8bdb8d7129c7932e9a65148f1adaae8b9cb76c7fac0d50e163830d7481492455",
+     "rect": [
+      0.05743,
+      0.567825,
+      0.431193,
+      0.212637
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b37947e1ae4e8c22261013917d1e4f931a01fa505384c9ac1fc82e56ae164292",
+      "width": 1069,
+      "height": 746
+     }
+    },
+    {
+     "image": "bd412fb6cf45d30a0ce024a497fc7dbc914e6f2e4c8148be6e51fca80fbc6ec3",
+     "rect": [
+      0.511475,
+      0.56469,
+      0.431193,
+      0.215772
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "81c0a1992db7a2872c75e3ad1d7e947d013e301390eee37beb31f5434e3cfc43",
+      "width": 1069,
+      "height": 757
+     }
+    }
+   ],
+   "page": 28,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "30c36f24eed2593c6923779cf6d8bf1123570052e3cf9e4874060771d4ced020",
+     "rect": [
+      0.057431,
+      0.375984,
+      0.431193,
+      0.213207
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6c7c6124dd589dcda7ecd174c373041f1956139fd74d08c871e97635c1188286",
+      "width": 1069,
+      "height": 748
+     }
+    },
+    {
+     "image": "c74efdc1c8f70a6ff5138fd0f97e745424bd36807b35921febb19738d4ccd69c",
+     "rect": [
+      0.511476,
+      0.372849,
+      0.431193,
+      0.216342
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "738358409b2da343ff7d3ba7d0afd717051aa1af71096a16a59ba80790f482f8",
+      "width": 1069,
+      "height": 759
+     }
+    }
+   ],
+   "page": 29,
+   "width": 2380
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 30
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "1e65e12ebedfa6960eadf18d51d698a4f25c227e13c5c47c36d8577b348bd306",
+     "rect": [
+      0.052094,
+      0.165662,
+      0.43684,
+      0.24228
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "491f28f065b6108ce8cee6ea33a07d443f580da9a470ed57d3985c482a35edba",
+      "width": 1083,
+      "height": 850
+     }
+    },
+    {
+     "image": "e9c8efa9420363743119d20d94d0f184e459fbf3e4c58e2c06e7776836b90ffc",
+     "rect": [
+      0.505779,
+      0.164807,
+      0.43684,
+      0.243135
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "fd949702272e7e385c1d1202f0385834a0990365e38c5fb72bbc5b1c9d0b8ac2",
+      "width": 1083,
+      "height": 853
+     }
+    },
+    {
+     "image": "105e5f8d60c779dfff2892adda60cf438450e16c5ee2704fbd865d6eb7f300fe",
+     "rect": [
+      0.053091,
+      0.559491,
+      0.436437,
+      0.23772
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "7c10e20749db2479d8dfcd720a2d54c52164e61bb9de3e2bf49e622ef81de3e7",
+      "width": 1082,
+      "height": 834
+     }
+    },
+    {
+     "image": "af41b5227281dbba85af32dfba1f822fecd00a1a524af5a6442dace9982056e4",
+     "rect": [
+      0.506824,
+      0.559491,
+      0.436437,
+      0.23772
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "894af34445b78ee772ae12b7177ed14ee9aae031767c1f3c6a4642a4452ea537",
+      "width": 1082,
+      "height": 834
+     }
+    }
+   ],
+   "page": 31,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "93c80a499d98d3f4a835bf479cf9453b3bc52a43279f88c27f0811c3cd224164",
+     "rect": [
+      0.052768,
+      0.165785,
+      0.43684,
+      0.238005
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "bf1093cdf9d01f187ba75360f047fac056207a6215647df8d060d8d7fbe4c68f",
+      "width": 1083,
+      "height": 835
+     }
+    },
+    {
+     "image": "7ecbfcd666547d305113c7227a42f5d6c089c1a71ddde0eccfd4c51029c6c325",
+     "rect": [
+      0.511473,
+      0.16379,
+      0.432807,
+      0.24
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "46d60b92a6fb1eb1fd0f6e2a00d3342781bf845ee23b9c694e14aeaf54c23715",
+      "width": 1073,
+      "height": 842
+     }
+    },
+    {
+     "image": "a470d53fa336c152622de558a8bbecc398452c3bbb7675d4640c9d9c0e1f2a43",
+     "rect": [
+      0.052856,
+      0.554344,
+      0.43684,
+      0.24399
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "df0683daeb1fd448cf3244cfd0d15cab829d021eea94507830e17082f3882a9f",
+      "width": 1083,
+      "height": 856
+     }
+    },
+    {
+     "image": "0959baabab8f92cb9eb2fb0dd7a54acd82506f675eb8fe716a93afcf3b9d4601",
+     "rect": [
+      0.511473,
+      0.55862,
+      0.432403,
+      0.239715
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "62cb3038dcc8384a58b45618a83c1a02c8742590edbc1011ea21c127ea00dc43",
+      "width": 1072,
+      "height": 841
+     }
+    }
+   ],
+   "page": 32,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "c180c6186b27718ee6a391263d1c97e906894cc33981cc21536cabccf4eb7819",
+     "rect": [
+      0.05176,
+      0.16521,
+      0.43684,
+      0.24285
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "2d9a2c53c6d749808e649fb9089bcf8f298fde33198b7315e7f362c9c65f76f2",
+      "width": 1083,
+      "height": 852
+     }
+    },
+    {
+     "image": "b90d9d70b858a0aa2fdf9d178740bdfb9a6897f0b5ed030168a89351d0f6ba41",
+     "rect": [
+      0.506856,
+      0.171196,
+      0.436437,
+      0.236865
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "95065cbc62ecc658bd25104db309521246c42939831f7db97a169f83a3b9950e",
+      "width": 1082,
+      "height": 831
+     }
+    },
+    {
+     "image": "4ff61199f7db4cd77cdac2e4750105bb58648f82e76ea9f59f921daef75e4092",
+     "rect": [
+      0.053138,
+      0.560623,
+      0.436437,
+      0.236295
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8c5ff242a7581957ef4b4eac32fe892ec15faaabc10d0d2b09111c5ea2dd9751",
+      "width": 1082,
+      "height": 829
+     }
+    },
+    {
+     "image": "db735d1910a29c5c4c3bb2809084a411d4c28275ce6b4763c98578f34b797030",
+     "rect": [
+      0.507158,
+      0.560053,
+      0.436437,
+      0.236865
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "208a24edb90d1b61d305301ad10ec99dbac8c1c81d9c3485340a68556420f9e1",
+      "width": 1082,
+      "height": 831
+     }
+    }
+   ],
+   "page": 33,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "fb04bf960d8678b1dc9980e4d3f68a3de20c5f9ea91aaa7325a94b9719d562a0",
+     "rect": [
+      0.051744,
+      0.163875,
+      0.43684,
+      0.24342
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "76d65653ea776931e4901b6305b8f1e7cb7a2e147d34e35259e1d448c3b7c791",
+      "width": 1083,
+      "height": 854
+     }
+    },
+    {
+     "image": "0c9d79f93bcf8a87ff194ec90da25b501af4f8f4052511fee9c9903093b9a179",
+     "rect": [
+      0.511473,
+      0.167865,
+      0.432403,
+      0.23943
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3c8c72dc5c7e53f35157e43d8cc37187efecd9726974ceedec148c4317bce5c9",
+      "width": 1072,
+      "height": 840
+     }
+    },
+    {
+     "image": "94424f34d7372579a2dcebe5fc7a6737c0ff24d0d05212b7eef4caba10380066",
+     "rect": [
+      0.057429,
+      0.557886,
+      0.432807,
+      0.240285
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "83b1cabf852250c7bb5de66b4ff3d62898f3bc91fec523c86ea0770ed45d9d00",
+      "width": 1073,
+      "height": 843
+     }
+    },
+    {
+     "image": "2f293d51a77d523e06cc397324901d169697067056409c32f4f1bf7370fe1b79",
+     "rect": [
+      0.511473,
+      0.558741,
+      0.432403,
+      0.23943
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1143fd82abc4a6d5dec3ad13c26bbee22f6afe73b86d1c812c737bd065124a1a",
+      "width": 1072,
+      "height": 840
+     }
+    }
+   ],
+   "page": 34,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "f31893aa8c8298a0340afb831bf8df63ec936fe313f93f6b4b093cfa53a19391",
+     "rect": [
+      0.057429,
+      0.167553,
+      0.432403,
+      0.239145
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0e10df7e6d58125430c5ddf0dabdba882b298fe7ff63c9457e2158d8742f3bd4",
+      "width": 1072,
+      "height": 839
+     }
+    },
+    {
+     "image": "c5bf8bb4e262b0b40d2a1e53d6ccf4fe2e58f672a328445c17edbfe0dcb22eac",
+     "rect": [
+      0.50613,
+      0.164417,
+      0.43684,
+      0.24228
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c92bb67808741c22ecdadec91c7971f82e6b838b3b6a0823c5233b2c656d3148",
+      "width": 1083,
+      "height": 850
+     }
+    },
+    {
+     "image": "defb94f89f1b40e5a92689d9b7700506e5be0eeb513cb6fb8577ba9025b76a7b",
+     "rect": [
+      0.057429,
+      0.558097,
+      0.432807,
+      0.23943
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d043bb85722b2b442f965e70e623aa180083cede334aa0f635f7253f3867d9d7",
+      "width": 1073,
+      "height": 840
+     }
+    },
+    {
+     "image": "6a750f85f302c92cddf7b77be63ada8b6f021f742ada9ddf9c4c52e38b1ed31e",
+     "rect": [
+      0.511473,
+      0.558097,
+      0.432403,
+      0.23943
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d072b734fd6489ba230f24069dbc838b5ff6e09686783ed543d4c7a4b26840a2",
+      "width": 1072,
+      "height": 840
+     }
+    }
+   ],
+   "page": 35,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "d289b5f5815abbd3eb62e624864d4646c44985ebd116633a891f5252464398b8",
+     "rect": [
+      0.052832,
+      0.16646,
+      0.43684,
+      0.236295
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "f4b9e18ba39ce6dd2e41d5baec477580797eed36638f51efb2a52a7e6428823a",
+      "width": 1083,
+      "height": 829
+     }
+    },
+    {
+     "image": "7de31e7ffe718d7d52e48e67bc3ff5b116e3494080c67ccfb8c35d6303eccd01",
+     "rect": [
+      0.511473,
+      0.163324,
+      0.432403,
+      0.23943
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c0c810a3fedc46beae54f6d9e1031cb659e8096449dc1b03a8c4f45cd7da1a9e",
+      "width": 1072,
+      "height": 840
+     }
+    },
+    {
+     "image": "889b65f2fbf630ff8ff172c4fcfd8b4dab45d52dd40e02a265700bf483340dbc",
+     "rect": [
+      0.051715,
+      0.553185,
+      0.437244,
+      0.245416
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d802883e0f7a589298f8f2f48941b091fc873c15fde2fc39c9b8e00af6391906",
+      "width": 1084,
+      "height": 861
+     }
+    },
+    {
+     "image": "56706016920827e3ec064ce48441f6c19d3506b5971a9e766a39bfd000c5507a",
+     "rect": [
+      0.508386,
+      0.561166,
+      0.43442,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "dcc3e906f3794c34a78d38eb8f3142bf9eba6380845679a1013ccff840a1277b",
+      "width": 1077,
+      "height": 833
+     }
+    }
+   ],
+   "page": 36,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "5e8f63a2909fe67493a9e78cec75ba973a05e4e0f8879b87d06481ee0d282595",
+     "rect": [
+      0.053114,
+      0.195718,
+      0.43563,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0fa16649bf153eb7dba0df63313f6c46992a7125ae0eb3a58df47c202a418655",
+      "width": 1080,
+      "height": 833
+     }
+    },
+    {
+     "image": "6dd762ce5dc34d71a91eca6f59d7052afeb3a16229dae507264d7b8497e3e6b8",
+     "rect": [
+      0.491514,
+      0.146692,
+      0.451361,
+      0.286461
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0a6be4b6b55f9ba5e53d381201ce0220bd7739cf5716f229ba2cd1be5403b401",
+      "width": 1119,
+      "height": 1005
+     }
+    },
+    {
+     "image": "1f737426d93eef4badbb0d7152a2589ddad74248f0dd1242e9704dbadad4ea73",
+     "rect": [
+      0.050101,
+      0.568821,
+      0.438857,
+      0.246556
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "78709aa726e8caa77076c11e621c6b277081ce3a5fd773b4c74a4fc021e9f777",
+      "width": 1088,
+      "height": 865
+     }
+    },
+    {
+     "image": "6cbaa90762fbe9bd767ac567ddbcdcb163a826475e844ab447a153dd2cce192f",
+     "rect": [
+      0.511478,
+      0.566541,
+      0.431193,
+      0.248836
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "93a1b32281fd2715ece905f9cca849ea454cbf9f3bc0ced160d8d343d70e0fd8",
+      "width": 1069,
+      "height": 873
+     }
+    }
+   ],
+   "page": 37,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "cffdac5c438882d5971cb2c4e49f600bc3ee272fc17b6d9d5946ae20c9b906cb",
+     "rect": [
+      0.052044,
+      0.164559,
+      0.43684,
+      0.244276
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "09d81550ff1f817a2bf5c83fabc8a1d1d773f1bc2599c81f0ad220a853ebef79",
+      "width": 1083,
+      "height": 857
+     }
+    },
+    {
+     "image": "2e2fc956941feb9b424c547a0ca49676cf503176074e0856154d129dbb2ff61f",
+     "rect": [
+      0.507161,
+      0.1714,
+      0.436034,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "73a9d168f96c06b101182d48abf7a68584776e15b86ed37f34cef7c0d7199514",
+      "width": 1081,
+      "height": 833
+     }
+    },
+    {
+     "image": "4950e3dc5473956631cff4eb459b105ff5a2600af0f9d5123486ac70fa60e74d",
+     "rect": [
+      0.05312,
+      0.560136,
+      0.436034,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "414e7f6f9af07f023c7b784e47440587ac9b5a7c6437283c12b8e328d971426d",
+      "width": 1081,
+      "height": 833
+     }
+    },
+    {
+     "image": "f043f039674e4fd86dfbac0cb0b960cdf70eedd37b3c9fce79b8690eb5203fc1",
+     "rect": [
+      0.506545,
+      0.560421,
+      0.436437,
+      0.23715
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0a2cd6fc11b8f425d09835df64e7bce07d0df3830d926bd7b63b2ff55f994ab8",
+      "width": 1082,
+      "height": 832
+     }
+    }
+   ],
+   "page": 38,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "72d2b64188c7761ef4f42287235107052877c86e01c54d8266f26bcbed090fe1",
+     "rect": [
+      0.052803,
+      0.361989,
+      0.43684,
+      0.238005
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "51381a30c62f1c9a751cf742a8d22e7e46852431f92665c6422f881b0cc3851f",
+      "width": 1083,
+      "height": 835
+     }
+    }
+   ],
+   "page": 39,
+   "width": 2380
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 40
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "a31bbfa8e53934916c80b13b71d16e1b58608f5675cebbc318c4e88d58dd89e5",
+     "rect": [
+      0.051324,
+      0.142915,
+      0.427966,
+      0.276485
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b659428f6b8663e3841f8ae4dfaaa71b6e8b52ebc44d45960669e6dbdfde62d1",
+      "width": 1061,
+      "height": 970
+     }
+    },
+    {
+     "image": "77e5b5f01c51375dc570d603776e34f9c42884657bbe09b9786476415aa2970b",
+     "rect": [
+      0.507598,
+      0.13978,
+      0.425546,
+      0.27962
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "08dbbe624841374e403c96471c7b83fced6201473a0a60db84e7a9c3db980018",
+      "width": 1055,
+      "height": 981
+     }
+    },
+    {
+     "image": "30740f547c946d7a604c843f82078d372b39bf6454bf94d93f07390240405abf",
+     "rect": [
+      0.051525,
+      0.545909,
+      0.427563,
+      0.276485
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8527343147e231f5611e2cb50d24c89a2578c7cb0a2efc19674c3fbd138d6781",
+      "width": 1060,
+      "height": 970
+     }
+    },
+    {
+     "image": "534f9f7911855610fb6ecfbe8370b2586bf7fe55d122ad1f3eb5cd6a4cd4349d",
+     "rect": [
+      0.506713,
+      0.55161,
+      0.437647,
+      0.270784
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "7f74bf154ae39497734820c0bc9884cf725bb8f7c577f4d3c6c6527b9ef07868",
+      "width": 1085,
+      "height": 950
+     }
+    }
+   ],
+   "page": 41,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "63c59dea87105ff291bd32fb02ba568140da9646a1b2cf99f86db1c7a1d3b5ff",
+     "rect": [
+      0.052389,
+      0.140748,
+      0.438454,
+      0.269644
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "94787295c2c23eb9d6f21f817b76643a045ce17a5abbaf53714d7e79bcc470ca",
+      "width": 1087,
+      "height": 946
+     }
+    },
+    {
+     "image": "6f0f672b1633785631c3ccf55bdbdfb5395c2774a41c1c05aeafb6e122769d64",
+     "rect": [
+      0.506433,
+      0.140748,
+      0.438454,
+      0.269644
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a71e830d4e4ed6948f3372dc5b88be3c1da6a0cc554d8a3b69df87f10f024349",
+      "width": 1087,
+      "height": 946
+     }
+    },
+    {
+     "image": "a83bac26df06f7dc9d4950c24a38858ebd4511bda67aab195e5bb3ed0ee54b07",
+     "rect": [
+      0.054062,
+      0.537848,
+      0.435227,
+      0.28361
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "d646ad00763365db68c212acd7611a80ad382f58ddb99aadef16221014d5d671",
+      "width": 1079,
+      "height": 995
+     }
+    },
+    {
+     "image": "f16345ef9bd8bf48d2bb43781db569c714a99ed1e19cef0f54af928fcf4aa6b1",
+     "rect": [
+      0.521036,
+      0.547254,
+      0.424739,
+      0.274204
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "14b481448aacfcc0a0b27afcc1f71162b009439d2296b30c925811eec68b596e",
+      "width": 1053,
+      "height": 962
+     }
+    }
+   ],
+   "page": 42,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "aaf8ee636bc58867068633aaa9efb17f528849a00ab4192f1432223bef7fb0d3",
+     "rect": [
+      0.052998,
+      0.147693,
+      0.437647,
+      0.270499
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "4fd92be98b328ef294294c0db5c3b5645228d0f4d5242a2c8f348d1fff7445e3",
+      "width": 1085,
+      "height": 949
+     }
+    },
+    {
+     "image": "384d60306be2190265eee916bf93edaa0da83f4dfffedab84513b30f05ecb559",
+     "rect": [
+      0.505463,
+      0.141708,
+      0.427966,
+      0.276485
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b457786a88449debef910d23da6223e74dadaeda6fdf5fa362393c93b4db44d0",
+      "width": 1061,
+      "height": 970
+     }
+    },
+    {
+     "image": "b9d4aa7390dc82c3d57c9a17e4ad7ef757a01a57efcf0db9d8b60a7bf1b442bc",
+     "rect": [
+      0.066993,
+      0.546713,
+      0.424336,
+      0.273634
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "72e5cf938164eba21f640b4a886c4c6a52d985c304bb2bd2d06ab395d31c3e11",
+      "width": 1052,
+      "height": 960
+     }
+    },
+    {
+     "image": "ab794e8fb205b04f8ef8a0660b264a884ee979964929202b17cb4afb23c29353",
+     "rect": [
+      0.506669,
+      0.550134,
+      0.43805,
+      0.270214
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c592719a6e0b4a0e28e43ba9b3cd4159783efcb7ae7159bd02cfc74209569f19",
+      "width": 1086,
+      "height": 948
+     }
+    }
+   ],
+   "page": 43,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "43612cd36e4ff7961df23e53634c6645e2ac9b9b8468775bc6e40e456eb7d110",
+     "rect": [
+      0.052689,
+      0.143256,
+      0.438454,
+      0.269929
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "10a5994434f66c65a109040d0860f23e745f63f5902a689b92cee3f8787551d7",
+      "width": 1087,
+      "height": 947
+     }
+    },
+    {
+     "image": "5700df0e808d67832cc781b4446020be4049a77b9652f6773c8d001a368d0dd4",
+     "rect": [
+      0.507286,
+      0.142401,
+      0.437244,
+      0.270784
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "667d235ebae5f4bbef74291415eb01b3514554faae62e5041ad55fda9eda6353",
+      "width": 1084,
+      "height": 950
+     }
+    },
+    {
+     "image": "bcdfb107f1803e7213cf8b6ea2d24ee370dc16aee81d74ac18569b81ccb8c34c",
+     "rect": [
+      0.051102,
+      0.542559,
+      0.427966,
+      0.277055
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1f63f2ae0de39224b01507e218a4377db286974e246df5dd5d05d51af5ce7252",
+      "width": 1061,
+      "height": 972
+     }
+    },
+    {
+     "image": "34056af6e952b159dc6e0bbb54c13bed9b3d645c4ecc57b60fd6e7e70e2ce4b3",
+     "rect": [
+      0.521034,
+      0.546549,
+      0.424336,
+      0.273064
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cadde65447d0eed94aa803445dc6ac4f5e7acd9ca898e5992eb0c774424efbff",
+      "width": 1052,
+      "height": 958
+     }
+    }
+   ],
+   "page": 44,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "59c1e8873c995741e7bb092076bf8e24013ce172e74f70140fd8982e4d20bee8",
+     "rect": [
+      0.066992,
+      0.141731,
+      0.424739,
+      0.274204
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "9f84fe772a3d97bd17b44440ae8670c0b3ea899bb218bc237cabec8f9ff427c8",
+      "width": 1053,
+      "height": 962
+     }
+    },
+    {
+     "image": "094f759a484d2eb44ac38114f8bcfe962c6ade9fe1d0288269c3562ea07de983",
+     "rect": [
+      0.521035,
+      0.142586,
+      0.424336,
+      0.273349
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3504dfcfb23b8a4f3c993affb3c794a58244493a58eb47c4885c72227bf204cf",
+      "width": 1052,
+      "height": 959
+     }
+    },
+    {
+     "image": "607fc5f87c877c2c1c0be4febce48dc010fc47251a012f3b0d5e1aee304a301b",
+     "rect": [
+      0.051467,
+      0.544251,
+      0.427563,
+      0.2762
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b8728cb8f5826727cf29eb019070a38f6f026333b21d254345d2cc95270eb366",
+      "width": 1060,
+      "height": 969
+     }
+    },
+    {
+     "image": "2c32c17fc4724aab8849ed5301a406f4205a89c5956d51154b3b5df03499909f",
+     "rect": [
+      0.521035,
+      0.547386,
+      0.424336,
+      0.273064
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8f194e3f17f6848c3c11bda10617593db178eaf5e47a3eb175e1c4abfafc4453",
+      "width": 1052,
+      "height": 958
+     }
+    }
+   ],
+   "page": 45,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "0d1a0a2be40b19021046711d25d453220ac98d3ff3ba819296a90fbcdbd509f2",
+     "rect": [
+      0.066992,
+      0.143054,
+      0.424336,
+      0.273064
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "54418b621ffe3ebb82605ede1540305d54f15f237a854a7ef58b4cefe9e1f39b",
+      "width": 1052,
+      "height": 958
+     }
+    },
+    {
+     "image": "eb2533790cc92c4eab417b02ab0416786d6e66cedd9eaa7f2d3896c4ad7338d3",
+     "rect": [
+      0.521034,
+      0.143339,
+      0.423933,
+      0.272779
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a86d811c63cfba7bd3c76ed992e68fb7a7f6787c3cdefefa29fd04ecccdd6072",
+      "width": 1051,
+      "height": 957
+     }
+    },
+    {
+     "image": "c9d000acf8f521cb381b9da09aac2560c62993038102587635300699b69f7b7a",
+     "rect": [
+      0.052689,
+      0.548755,
+      0.438454,
+      0.270214
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "bf563223a5585b078499df5fcf39d5bc9c735a7222430209f7ca701e2ab1e752",
+      "width": 1087,
+      "height": 948
+     }
+    },
+    {
+     "image": "75ba1407fd0bf94595af27d83a121727849953ca9066d2b3a2cddf8766a52fe0",
+     "rect": [
+      0.521034,
+      0.545905,
+      0.424336,
+      0.273064
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "73a0b1ebdd270f97fdd8456c3231362fedb83c044577ff7a038ebae23d3d4eef",
+      "width": 1052,
+      "height": 958
+     }
+    }
+   ],
+   "page": 46,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "7c4ccadb54ff98bd38fba9ce47b0a6faf0e750a00aaf1544f7b319847a011e9d",
+     "rect": [
+      0.05319,
+      0.14154,
+      0.42595,
+      0.27962
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "df061a23109bb3014199b62302e8195311ac9221657a5783a74b0d055e3bd92c",
+      "width": 1056,
+      "height": 981
+     }
+    },
+    {
+     "image": "871f2ff1a5b67f41d0994cc50fbfb10ca145080c65da3a5ef2398b4a9a783e6b",
+     "rect": [
+      0.50696,
+      0.149236,
+      0.437647,
+      0.271924
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "7e84cc88eb1e11651d1fdfc958a5b195c396f1a3fb2e15e9d5e05ba20f95c24d",
+      "width": 1085,
+      "height": 954
+     }
+    },
+    {
+     "image": "40122a1cc0965b8b992eb5d4e9b78d3055533156c4e6a9a1f54c0a666fc74b17",
+     "rect": [
+      0.053239,
+      0.549622,
+      0.437647,
+      0.270784
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "01280a13496dd00b8701c1868b06fffee11e4a7b151619b43758b869ea3e8513",
+      "width": 1085,
+      "height": 950
+     }
+    },
+    {
+     "image": "8b77d341cc0ece758a6c4f5bc5732f231945a507806c466f4e4913c8805ad46e",
+     "rect": [
+      0.507283,
+      0.549622,
+      0.437647,
+      0.270784
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "2aff95a2e08b0485d559a7e82939c3402f0f405e8220b55ef30921c4e68d26e3",
+      "width": 1085,
+      "height": 950
+     }
+    }
+   ],
+   "page": 47,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "406fb15b70805ec380433facf5dfd4eb45687a59bc038f1d71b29ec0453e1801",
+     "rect": [
+      0.038104,
+      0.12408,
+      0.441277,
+      0.320665
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "408e14e3726a1329cb7c11ecb4d8ebf45447b87afdf2057294dfd5f2a3eeb265",
+      "width": 1094,
+      "height": 1125
+     }
+    },
+    {
+     "image": "ad90bba3063bc2feac9640065a6109a157cee798cc57a6c4d79a018d7d3f6e32",
+     "rect": [
+      0.503944,
+      0.163415,
+      0.429176,
+      0.28133
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ecdb044e11334baefccbcfe969747be099873e5c0a4ddf0c0875e3d00bc07c0b",
+      "width": 1064,
+      "height": 987
+     }
+    },
+    {
+     "image": "f0da8f96ee67e726d6aaa3f78f886994fa1ad03704f28a2cd97422984470bbec",
+     "rect": [
+      0.066997,
+      0.555688,
+      0.412235,
+      0.282185
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "5e6f92cf7c1aec0fb7b3452cef03f94ff2a96ed5c2e2b838791b08ae7d678ac4",
+      "width": 1022,
+      "height": 990
+     }
+    }
+   ],
+   "page": 48,
+   "width": 2380
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 49
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "62affbdb6177212f4566d6fdd0f7bba93a771789abfa2814b960f3ddc9604836",
+     "rect": [
+      0.053911,
+      0.120067,
+      0.416269,
+      0.307553
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6ec8ff604653512a96ea6251b2868e40d6604bb06754d69213cfd0c3293c9b0d",
+      "width": 1032,
+      "height": 1079
+     }
+    },
+    {
+     "image": "4697b197119915b42798057ad15d0bfa8617527a735cc42bdc604a1813b9501f",
+     "rect": [
+      0.507877,
+      0.120067,
+      0.416269,
+      0.307553
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "898f2e58c693ceef25a6f99b33272eb60b5d374d062fa16bc646255d417520f5",
+      "width": 1032,
+      "height": 1079
+     }
+    },
+    {
+     "image": "f5d6939f940e7c3cf214ac9f4128593bc54e386740978c080ba9d01baf8c6460",
+     "rect": [
+      0.054261,
+      0.534489,
+      0.415866,
+      0.307553
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6f2de2b6eab1a31eecd0278ddac12c439739f47e2d06d4d1e611fb36f8d3da7d",
+      "width": 1031,
+      "height": 1079
+     }
+    },
+    {
+     "image": "40fd1a3dd19a268cedc6bac88b86b8a3b6eca10c126fc11e0b30c4fc7724bbe9",
+     "rect": [
+      0.508947,
+      0.54076,
+      0.434017,
+      0.301283
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "4d7827637835f0a37c70d944177d2bd596ebc6e081658b457c5b1ee86e920f61",
+      "width": 1076,
+      "height": 1057
+     }
+    }
+   ],
+   "page": 50,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "c3fea05921dc039a0c5210655e16251986fbd12a582a891ea2bcfaa5e3ec75ca",
+     "rect": [
+      0.056903,
+      0.123434,
+      0.43079,
+      0.302993
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "67cdfaf69c57a8c5d620f6e6b83c09aeeb70c7245372406c9b6a38ee6b292f47",
+      "width": 1068,
+      "height": 1063
+     }
+    },
+    {
+     "image": "153e918b4d9ea4591301cc6f7e70a942f57f6dbeb7b90b518fb2f9b47145e489",
+     "rect": [
+      0.509199,
+      0.125144,
+      0.434017,
+      0.301283
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ffce78208a4b5d5653555edd9270a5f3b84271cc67d3a1eb6b131b29cd939349",
+      "width": 1076,
+      "height": 1057
+     }
+    },
+    {
+     "image": "1a6c70ea05c1ad17183cf18ad406479861dbe54ef21b3260099ab0dfb82bf784",
+     "rect": [
+      0.054455,
+      0.537905,
+      0.434824,
+      0.300713
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6f777c06d31bb0a09b881be0515a900f17af7d4095b9004cc79c9883ca446048",
+      "width": 1078,
+      "height": 1055
+     }
+    },
+    {
+     "image": "82e4f293ee82a7f36b5b00eea26c36ece0681a6cb6985e779242743998065d9a",
+     "rect": [
+      0.509861,
+      0.536764,
+      0.432403,
+      0.301853
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b78f0948b6ca56645a75d8c105424602135ab79471899c4ce92fc0ec4edd561b",
+      "width": 1072,
+      "height": 1059
+     }
+    }
+   ],
+   "page": 51,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "89b9e1e3ed143496de62723c4c8783a1e509803fe9cb668501416e87adb0e060",
+     "rect": [
+      0.053688,
+      0.12155,
+      0.416269,
+      0.306698
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b1ebf0c5e88b3647ac833601ecaed3d8e2b43d1f86048ed2c93d999010408f18",
+      "width": 1032,
+      "height": 1076
+     }
+    },
+    {
+     "image": "e93d1112aa933b0351021bd1459257e41fdeef342a032742b96dc7a8f2dfb99c",
+     "rect": [
+      0.530183,
+      0.12326,
+      0.414252,
+      0.304988
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e24e10fc833c7883fec3af196176365f596ab4cb0e836333bca72d5ca28ef88e",
+      "width": 1027,
+      "height": 1070
+     }
+    },
+    {
+     "image": "cbaed9420c797643538840d1a8b29c09d429373cefa728d554e6b7b170b1ba7c",
+     "rect": [
+      0.055012,
+      0.539287,
+      0.434017,
+      0.301283
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "16c274070a121040ac945e5393050eccdc151046dd9d3656982fd7a2813e004a",
+      "width": 1076,
+      "height": 1057
+     }
+    },
+    {
+     "image": "6b7a0f709d266d1b02c5f09a81bbcb6b1b5fa5f54930647982afbbae2fc3377d",
+     "rect": [
+      0.530184,
+      0.536436,
+      0.413445,
+      0.304133
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "71723cb88734b1137084379809aa5e660e5d0215510e3edf237ca962e2b7f9ed",
+      "width": 1025,
+      "height": 1067
+     }
+    }
+   ],
+   "page": 52,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "08c0ed44744bcae0a1324c6182922ca416a0afd06391c5393e72a462526f364a",
+     "rect": [
+      0.07614,
+      0.125457,
+      0.413849,
+      0.304133
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1a3ff2e9f009d1b4e099b34f8744756f3094660961709ddcc20abb8d59db6e8b",
+      "width": 1026,
+      "height": 1067
+     }
+    },
+    {
+     "image": "5996b12a7c3c352430b4c2edc208a63547e60b6202c03acb42e8b756fc34ebff",
+     "rect": [
+      0.507596,
+      0.122322,
+      0.416672,
+      0.307268
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6234dc64b9c04d86268163b473a41292ebb1c861963672a0151a7cf576d55027",
+      "width": 1033,
+      "height": 1078
+     }
+    },
+    {
+     "image": "c95bc24bb5549bdb9130b448b379f6e0f0055ddc1285907a93fea6209ae620c2",
+     "rect": [
+      0.055335,
+      0.5386,
+      0.434017,
+      0.301283
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "011b36bbe3c54032fea4d9e219d50e8564533d1c7e57530c8b31cb911bea17e1",
+      "width": 1076,
+      "height": 1057
+     }
+    },
+    {
+     "image": "1eacc327bd1d3efa4cc0bd6b72376aa523835afbc9b8d0026c598e327f81e14b",
+     "rect": [
+      0.508499,
+      0.539456,
+      0.434824,
+      0.300428
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ea1bb3718fbcc818d6b97c0f9dc7b068fc0b03a8e6880c74f1750590c42a899e",
+      "width": 1078,
+      "height": 1054
+     }
+    }
+   ],
+   "page": 53,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "964045410436dec7c77b582d63103b89029b55ae9835b0b494e508b8a98551b8",
+     "rect": [
+      0.055191,
+      0.127551,
+      0.433613,
+      0.301568
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8917db986caeebb2523ea98e6d8dfc8063e8c200db4318a762163119f1e1df09",
+      "width": 1075,
+      "height": 1058
+     }
+    },
+    {
+     "image": "d6c90215283d6c691a9512623105f5019c866fd5f103fb531e2836dcf6b77da0",
+     "rect": [
+      0.507031,
+      0.120996,
+      0.417076,
+      0.308124
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "8a3281d27d3a82373cb35065ade976845a0aaf91ad9e157b357b4233d2a82a38",
+      "width": 1034,
+      "height": 1081
+     }
+    },
+    {
+     "image": "d3ff00f749857aa61f9311889aa71edc35cc2e5530ebd0ebc932386788c8e415",
+     "rect": [
+      0.076139,
+      0.537603,
+      0.413849,
+      0.303563
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "ec3fe93df0eb45c4b4b66abcae409d2ef0e191060d76006df2b93d7bda207077",
+      "width": 1026,
+      "height": 1065
+     }
+    },
+    {
+     "image": "12f0fd330a2a956982c77cfdc4956b07c3125d261459fb38473407b198e2d770",
+     "rect": [
+      0.530183,
+      0.536748,
+      0.413849,
+      0.304418
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "45967e0cb3d5475c16474e45d44c0199909b020fd8752ad1548987b2a97e560d",
+      "width": 1026,
+      "height": 1068
+     }
+    }
+   ],
+   "page": 54,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "738079db4791ed4efde25c681081301a14d689ad960e2f1ae4d10d46479e34d5",
+     "rect": [
+      0.076139,
+      0.121465,
+      0.414252,
+      0.303848
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "4b4a9291bf6cc5f51bc036a6c24eebbc568ec22eb62021c61ac968d1809c6567",
+      "width": 1027,
+      "height": 1066
+     }
+    },
+    {
+     "image": "1234f5b283e7b67649b1160aadc7825c669390a973c3fab89c6b4cf922fbbe42",
+     "rect": [
+      0.530182,
+      0.121465,
+      0.414252,
+      0.303848
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6b1b66dea7bee5dbe3e2621be8e825fc883aaabf5fb87d2c25caeab69a2d0bd5",
+      "width": 1027,
+      "height": 1066
+     }
+    },
+    {
+     "image": "99ae0f2b3e55ce7de480d26a0182e0a60aa13bd40f685724aed74e53cd49f5b9",
+     "rect": [
+      0.053759,
+      0.533548,
+      0.416269,
+      0.306983
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "28ef9f05d574b43f55f5662e49ab4a7e793366727252047e38fd06caf8e292a1",
+      "width": 1032,
+      "height": 1077
+     }
+    },
+    {
+     "image": "f5b3b1311384c82472ce56175395dca99d8ec6c0fb5760fb69d9829b84e6d916",
+     "rect": [
+      0.530182,
+      0.536683,
+      0.413849,
+      0.303848
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "eb59924a11f05038b6399cf388a552d1eeb2a313e4e25f577cfe0aace096bd11",
+      "width": 1026,
+      "height": 1066
+     }
+    }
+   ],
+   "page": 55,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "a904ccaabdf8c31bc0792b1325e85bf6e5bd1f3f3a627d4f92813ca531045819",
+     "rect": [
+      0.076139,
+      0.093259,
+      0.414252,
+      0.304133
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1bd8ab9b86d50f5aa1d2c2e0c0e3680089d155665c5e3912103c310b5a31eb3f",
+      "width": 1027,
+      "height": 1067
+     }
+    },
+    {
+     "image": "3d175dd1776cf326318c2292818779bf2ea50a57cdb5a5bc4e74b163b75c7ae8",
+     "rect": [
+      0.50897,
+      0.09668,
+      0.43442,
+      0.300713
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "9c340a2e198c39f086122a63df28c0d63394bb9c7a9219e7bddd3761273900ad",
+      "width": 1077,
+      "height": 1055
+     }
+    },
+    {
+     "image": "5fbb74d639158cf700cc1de733cd5f34f9f4cddff00dcb2d1c8c722db5dc4654",
+     "rect": [
+      0.076139,
+      0.564841,
+      0.413849,
+      0.303848
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "6df84aa23185470df3a6eb28ddac63a30d4b939610b90e4742500a8f5d078512",
+      "width": 1026,
+      "height": 1066
+     }
+    },
+    {
+     "image": "3f43cb823e470e06d0e94b819aeed76b6e3b269c94aa9dfd1f518ea76c5b3545",
+     "rect": [
+      0.530223,
+      0.47762,
+      0.425143,
+      0.391069
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "adce756605584a4760424772e7796f2ac149c9792da0d589622f6467b5049a56",
+      "width": 1054,
+      "height": 1372
+     }
+    }
+   ],
+   "page": 56,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "8d9a61ffd0ab9786bde2cbe5c021533b42791988e5a3e8a1204435d7f9f21dbc",
+     "rect": [
+      0.049499,
+      0.088885,
+      0.448538,
+      0.381378
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3f44464254441304360ed1fc60eaa7e603ab14cd31c0a5aa41aa0187c3156fb0",
+      "width": 1112,
+      "height": 1338
+     }
+    },
+    {
+     "image": "960808875aa42e64ee7f780a337d2958f34572eb55e059432db0e9defd098a5c",
+     "rect": [
+      0.507439,
+      0.159859,
+      0.416672,
+      0.310404
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cf26b2a2a49dd9f8fc6535260b8b640b61ef38c801be6cf575a1c34353a58ab7",
+      "width": 1033,
+      "height": 1089
+     }
+    },
+    {
+     "image": "63578f91ce51f2a35be22114952e7a19c831272d29e6fc5683be41df6d565657",
+     "rect": [
+      0.053395,
+      0.562888,
+      0.416672,
+      0.310404
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "013e3ef2d996369f93fa1b3a15f595c6eac8f9359b83bc385da911e434767c94",
+      "width": 1033,
+      "height": 1089
+     }
+    },
+    {
+     "image": "9b1ac2fbfc5452ce64bb0b57cd97f59e906a28b9ef2faf6915005a178bba7515",
+     "rect": [
+      0.51136,
+      0.545786,
+      0.412639,
+      0.327506
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3777e0518b935df1ecce4dea1c365224739ba8ae7ea9e7ecb10707a4ec3f914f",
+      "width": 1023,
+      "height": 1149
+     }
+    }
+   ],
+   "page": 57,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "4ead64d407e82f19ba954a9c507cbb856a03b56ad285d3f7fd32981d72626342",
+     "rect": [
+      0.057278,
+      0.106023,
+      0.413042,
+      0.353729
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "cffce221f537a1f4dd028bcf04408b1b34ee891c63d9435a632405d93e8da23a",
+      "width": 1024,
+      "height": 1241
+     }
+    },
+    {
+     "image": "295a1a4a09a9fce73c0de337142cb708131ff29d3a1446dd50f34024592dda67",
+     "rect": [
+      0.530193,
+      0.160465,
+      0.402151,
+      0.299287
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "bcbb27d81a17d6dbb9f434640587443668d2c0f4d3438d1ff975c62584de2b9c",
+      "width": 997,
+      "height": 1050
+     }
+    },
+    {
+     "image": "3c956b64430d53891a661e76a3898b3d1df33bc18acb5ca45907bd21a40ee92c",
+     "rect": [
+      0.05498,
+      0.552697,
+      0.434017,
+      0.303278
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0605ad798a518aade03076faa9fdd23fb10d4d15004eff13580e45af4ac54f0b",
+      "width": 1076,
+      "height": 1064
+     }
+    },
+    {
+     "image": "b369c336eb4277217484c4b9439f942d0f0068a66fe80b65dd8467e99d7c290b",
+     "rect": [
+      0.509024,
+      0.552697,
+      0.434017,
+      0.303278
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "defdf063d92c760990fb304fd609604e684db42a37d1723b449bf6bbf2080108",
+      "width": 1076,
+      "height": 1064
+     }
+    }
+   ],
+   "page": 58,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "3f63af700bf4a5e151f5a97459c30ee82cd79dac77429b86706ede53dee168d4",
+     "rect": [
+      0.055143,
+      0.132185,
+      0.434824,
+      0.289026
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "3f6c80243201f688234310a6d49afa16fb00a345728e2aa6e8ca3ab5f793de96",
+      "width": 1078,
+      "height": 1014
+     }
+    },
+    {
+     "image": "af26c0eee542393c87fa468c9036d730f10a9ce97d446f96549f8793f31069d9",
+     "rect": [
+      0.509187,
+      0.132185,
+      0.434824,
+      0.289026
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "4d73fe71bccad8360a0e6b7b9d82aaa5e6388f75e8c9462d69810b362226170b",
+      "width": 1078,
+      "height": 1014
+     }
+    },
+    {
+     "image": "cfb031c5bbccd6cc8835026a3e9312bba03ccf2c4aa8fd9a3812cb636dc8ffda",
+     "rect": [
+      0.055143,
+      0.540937,
+      0.434824,
+      0.289026
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1846360bc22e2797da7ece501823d652a510f129e8b8c2aff9bfa9122960d44b",
+      "width": 1078,
+      "height": 1014
+     }
+    },
+    {
+     "image": "9c9e0167570ba7f68657a42478f488e6a2134333d92b37db8b9aebf5d382c1d5",
+     "rect": [
+      0.508488,
+      0.540082,
+      0.436034,
+      0.289881
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "b1ff4579064ac4ce0f7cf4bcf9f37e4949073619a4c51ad1da4d7b90c707704c",
+      "width": 1081,
+      "height": 1017
+     }
+    }
+   ],
+   "page": 59,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "2ecd452a62d223dfc17a66aa9b985e4a8aea0312016301d632d09189dd6c8ed9",
+     "rect": [
+      0.055143,
+      0.11554,
+      0.434824,
+      0.289026
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "e99e0a9d7ccb83a09fd2ef4e928658fe7078eea1cc8dcb5a42e6631244cdcb2d",
+      "width": 1078,
+      "height": 1014
+     }
+    },
+    {
+     "image": "04eba03d3134b325a4ef966a8d11fef6ba045f5b807c7c2d67e9039b74835488",
+     "rect": [
+      0.50951,
+      0.11554,
+      0.434824,
+      0.289026
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "31257ada831b074a713d7b10276d46925188259cd590ec75c1e2dc763f74579e",
+      "width": 1078,
+      "height": 1014
+     }
+    },
+    {
+     "image": "4696c742f77729d3c6b75f2d48fa7a3d2b850d0ae72d40f692babbdf47b847a2",
+     "rect": [
+      0.055143,
+      0.557298,
+      0.434824,
+      0.289311
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "f9d05f019f17ed38192b196c2394d57c2cba1173a720b468b18b14e4d3152fef",
+      "width": 1078,
+      "height": 1015
+     }
+    },
+    {
+     "image": "dda5804797384de1cb0d13f602c73a2461589f5f17f38202329835bb8a33b034",
+     "rect": [
+      0.499781,
+      0.506847,
+      0.424336,
+      0.339762
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "c5df30f3bbc794827eba739a65c2c3db7f8f4d2d4dab63ccc3ebd62f8248fab9",
+      "width": 1052,
+      "height": 1192
+     }
+    }
+   ],
+   "page": 60,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "7537e0b347b6148d68b8ac1ca14c0b0601c2c19732bf621724d17e20a129c29d",
+     "rect": [
+      0.049259,
+      0.325406,
+      0.420706,
+      0.311259
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "caba5bdd94d129bc662f83e7d81b7d03e25bb2c0495cadf1176f159adee22f2a",
+      "width": 1043,
+      "height": 1092
+     }
+    },
+    {
+     "image": "85134f807f1e826b648f415acb65e56a0b0343a1909c8a593b2942257b616824",
+     "rect": [
+      0.530185,
+      0.328256,
+      0.394084,
+      0.308409
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a117c444f94249fb691e87bb25db8e9079213cceee83d5ead4d0741762fba376",
+      "width": 977,
+      "height": 1082
+     }
+    }
+   ],
+   "page": 61,
+   "width": 2380
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 62
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "4a1247a6188302ce67bf6c43b321f53ee901c19ce020a1bf2f1bbb9b65c46ecf",
+     "rect": [
+      0.057441,
+      0.179237,
+      0.434824,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "a1f2df2df3f9d89282bc21cc04079dd27936fa346b184b31a8b8c4e7b3074672",
+      "width": 1078,
+      "height": 833
+     }
+    },
+    {
+     "image": "27b14968f432cf57cc1f0553a229132371a07e3b770bbaa62ab3eda1e570e7c7",
+     "rect": [
+      0.511485,
+      0.179237,
+      0.434824,
+      0.237435
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "56fbc5af45e9867bb4642173d5c9f8401d905c3ccc91c47d2ac28b307626febc",
+      "width": 1078,
+      "height": 833
+     }
+    },
+    {
+     "image": "d3f209e52100c7771be999c4871a5fa60eeea6c0bcb66d565482579c7bcf7bbb",
+     "rect": [
+      0.057444,
+      0.582561,
+      0.43321,
+      0.20038
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "601d9337f228757f05036a8c5dbc1572ef9b08afd56325f07fae2a9d6c65e80c",
+      "width": 1074,
+      "height": 703
+     }
+    },
+    {
+     "image": "8518521e69957e47b904324938d2b69064171ced68d43815f659149b4528e73d",
+     "rect": [
+      0.511488,
+      0.582561,
+      0.43321,
+      0.20038
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "f4dacb33bfc40e4e08e5749bc02a89086688ed51eb427d099e534126b7473417",
+      "width": 1074,
+      "height": 703
+     }
+    }
+   ],
+   "page": 63,
+   "width": 2380
+  },
+  {
+   "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+   "page": 64
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "daaf722ca0b7c72f6db47c9069ab4dec7c46c818f259dc5adc230e9eefa475fb",
+     "rect": [
+      0.057121,
+      0.174689,
+      0.431597,
+      0.224038
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "83f3e2eb8fd8971ebffdeb6dab71958c22c74edf4c454464f2c066dbfd2e0f04",
+      "width": 1070,
+      "height": 786
+     }
+    },
+    {
+     "image": "bb351cef425f02b1ee95b6299eb64d97521098799850066e19b751191284f1dd",
+     "rect": [
+      0.500645,
+      0.130509,
+      0.450555,
+      0.268219
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "38b59d99790728b7fa995d3363f4a4f60bb32bfd9645b6bbfb086ad2e8050cad",
+      "width": 1117,
+      "height": 941
+     }
+    },
+    {
+     "image": "f81130886a3f2cc767670a913326f62c18753691570f7d3838c38e013a11a672",
+     "rect": [
+      0.03733,
+      0.516204,
+      0.469916,
+      0.315249
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "1ffef3ae84c93ab2ee774438bc7679fa5edb9b4d02ef84c042a272d30b5dcd38",
+      "width": 1165,
+      "height": 1106
+     }
+    },
+    {
+     "image": "ef5ef345eaea52bf12050ef8adaae184437518dac3d59513ca600eaa363657d9",
+     "rect": [
+      0.507731,
+      0.602284,
+      0.435227,
+      0.229169
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "4635f0d564dcae69dcc1d3beab6fec67764653fa316e013e22521ff7b7afd910",
+      "width": 1079,
+      "height": 804
+     }
+    }
+   ],
+   "page": 65,
+   "width": 2380
+  },
+  {
+   "height": 3368,
+   "layers": [
+    {
+     "image": "4dd0dafd659eccf048208c9fdf79fc16549931ef4c475490f1f470119ebcaebd",
+     "rect": [
+      0.016941,
+      0.011971,
+      0.96605,
+      0.975962
+     ],
+     "flipX": false,
+     "flipY": false
+    },
+    {
+     "image": "5ea75ec3489af3fba6125c7629b9f5e0f295095bb373ae168b2886393f5643fd",
+     "rect": [
+      0.040569,
+      0.264221,
+      0.465479,
+      0.27848
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "0f2bc2e9b667755bbcd62b195a2ea9165422cca44dd2be664983440f0acc8244",
+      "width": 1154,
+      "height": 977
+     }
+    },
+    {
+     "image": "d29d657e4c2810405101a8b2edaf87cc6d7c94034b80dcab69c632c569fbb62d",
+     "rect": [
+      0.483672,
+      0.369969,
+      0.484034,
+      0.327791
+     ],
+     "flipX": false,
+     "flipY": false,
+     "mask": {
+      "image": "65756a47673dee29ef2ce08f16ab4402a278caa064ba56123976a46187ebf0b1",
+      "width": 1200,
+      "height": 1150
+     }
+    }
+   ],
+   "page": 66,
+   "width": 2380
+  },
+  {
+   "image": "a57f34c081d31f645b9bcacf2e7280ea4401ea21c79b48411fe42ac1f75ce4e2",
+   "page": 67
+  },
+  {
+   "image": "79ab39449526f0e75e5ca7738aee58f3e399bca6e7c2d7213a200f7e833ee8cf",
+   "page": 68
+  }
+ ],
+ "pictures": [
+  {
+   "caption": "Dirt Grass 1",
+   "crop": [
+    0.052101,
+    0.187648,
+    0.442017,
+    0.206651
+   ],
+   "file": "001.jpg",
+   "hide": [],
+   "number": "001",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass 2",
+   "crop": [
+    0.505882,
+    0.187648,
+    0.442017,
+    0.206651
+   ],
+   "file": "002.jpg",
+   "hide": [],
+   "number": "002",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass 3",
+   "crop": [
+    0.052101,
+    0.567696,
+    0.440336,
+    0.206651
+   ],
+   "file": "003.jpg",
+   "hide": [],
+   "number": "003",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass Plants 1",
+   "crop": [
+    0.505882,
+    0.565321,
+    0.440336,
+    0.207838
+   ],
+   "file": "004.jpg",
+   "hide": [],
+   "number": "004",
+   "page": 3,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dirt Grass Plants 2",
+   "crop": [
+    0.052101,
+    0.17696,
+    0.440336,
+    0.209026
+   ],
+   "file": "005.jpg",
+   "hide": [],
+   "number": "005",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Carn",
+   "crop": [
+    0.505882,
+    0.171021,
+    0.442017,
+    0.214964
+   ],
+   "file": "006.jpg",
+   "hide": [],
+   "number": "006",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Carnivorous Plant Opened",
+   "crop": [
+    0.052101,
+    0.568884,
+    0.440336,
+    0.22209
+   ],
+   "file": "007.jpg",
+   "hide": [],
+   "number": "007",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Carmivorous Plants Hand",
+   "crop": [
+    0.505882,
+    0.54038,
+    0.442017,
+    0.250594
+   ],
+   "file": "008.jpg",
+   "hide": [],
+   "number": "008",
+   "page": 4,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Carmivorous Plamts Rock",
+   "crop": [
+    0.052101,
+    0.166271,
+    0.442017,
+    0.230404
+   ],
+   "file": "009.jpg",
+   "hide": [],
+   "number": "009",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Jungle Bush 1",
+   "crop": [
+    0.505882,
+    0.147268,
+    0.442017,
+    0.249406
+   ],
+   "file": "010.jpg",
+   "hide": [],
+   "number": "010",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Jungle Bush 2",
+   "crop": [
+    0.052101,
+    0.553444,
+    0.440336,
+    0.261283
+   ],
+   "file": "011.jpg",
+   "hide": [],
+   "number": "011",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Jungle Plants",
+   "crop": [
+    0.505882,
+    0.526128,
+    0.442017,
+    0.288599
+   ],
+   "file": "012.jpg",
+   "hide": [],
+   "number": "012",
+   "page": 5,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Small",
+   "crop": [
+    0.052101,
+    0.267221,
+    0.442017,
+    0.427553
+   ],
+   "file": "013.jpg",
+   "hide": [],
+   "number": "013",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Small Jungle Tree 2",
+   "crop": [
+    0.505882,
+    0.274347,
+    0.442017,
+    0.420428
+   ],
+   "file": "014.jpg",
+   "hide": [],
+   "number": "014",
+   "page": 6,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Medium Jungle Tree 1",
+   "crop": [
+    0.052101,
+    0.26247,
+    0.442017,
+    0.452494
+   ],
+   "file": "015.jpg",
+   "hide": [],
+   "number": "015",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Medium Jungle Tree 2",
+   "crop": [
+    0.507563,
+    0.247031,
+    0.478992,
+    0.467933
+   ],
+   "file": "016.jpg",
+   "hide": [],
+   "number": "016",
+   "page": 7,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Tall Jungle Tree",
+   "crop": [
+    0.047059,
+    0.072447,
+    0.447059,
+    0.546318
+   ],
+   "file": "017.jpg",
+   "hide": [],
+   "number": "017",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Quicksand",
+   "crop": [
+    0.505882,
+    0.410926,
+    0.442017,
+    0.207838
+   ],
+   "file": "018.jpg",
+   "hide": [],
+   "number": "018",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Corpses 1",
+   "crop": [
+    0.052101,
+    0.679335,
+    0.442017,
+    0.210214
+   ],
+   "file": "019.jpg",
+   "hide": [],
+   "number": "019",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Corpses 2",
+   "crop": [
+    0.505882,
+    0.674584,
+    0.442017,
+    0.214964
+   ],
+   "file": "020.jpg",
+   "hide": [],
+   "number": "020",
+   "page": 8,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Tent",
+   "crop": [
+    0.052101,
+    0.160333,
+    0.440336,
+    0.276722
+   ],
+   "file": "021.jpg",
+   "hide": [],
+   "number": "021",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Camp Lit",
+   "crop": [
+    0.505882,
+    0.223278,
+    0.442017,
+    0.213777
+   ],
+   "file": "022.jpg",
+   "hide": [],
+   "number": "022",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Camp Unlit",
+   "crop": [
+    0.052101,
+    0.592637,
+    0.442017,
+    0.207838
+   ],
+   "file": "023.jpg",
+   "hide": [],
+   "number": "023",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Barrels Crates 1",
+   "crop": [
+    0.505882,
+    0.58076,
+    0.442017,
+    0.220903
+   ],
+   "file": "024.jpg",
+   "hide": [],
+   "number": "024",
+   "page": 9,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Barrels Crates 2",
+   "crop": [
+    0.052101,
+    0.173397,
+    0.440336,
+    0.23753
+   ],
+   "file": "025.jpg",
+   "hide": [],
+   "number": "025",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Straw Hut 1",
+   "crop": [
+    0.505882,
+    0.185273,
+    0.442017,
+    0.225653
+   ],
+   "file": "026.jpg",
+   "hide": [],
+   "number": "026",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Straw Hut 2",
+   "crop": [
+    0.052101,
+    0.573634,
+    0.442017,
+    0.214964
+   ],
+   "file": "027.jpg",
+   "hide": [],
+   "number": "027",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Straw Hut 3",
+   "crop": [
+    0.505882,
+    0.567696,
+    0.442017,
+    0.220903
+   ],
+   "file": "028.jpg",
+   "hide": [],
+   "number": "028",
+   "page": 10,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Bamboo Stumps",
+   "crop": [
+    0.052101,
+    0.230404,
+    0.440336,
+    0.211401
+   ],
+   "file": "029.jpg",
+   "hide": [],
+   "number": "029",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Ruined Statue",
+   "crop": [
+    0.505882,
+    0.149644,
+    0.442017,
+    0.292162
+   ],
+   "file": "030.jpg",
+   "hide": [],
+   "number": "030",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "T-Rex Bones",
+   "crop": [
+    0.052101,
+    0.595012,
+    0.440336,
+    0.21734
+   ],
+   "file": "031.jpg",
+   "hide": [],
+   "number": "031",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Triceratops Skull",
+   "crop": [
+    0.505882,
+    0.574822,
+    0.442017,
+    0.236342
+   ],
+   "file": "032.jpg",
+   "hide": [],
+   "number": "032",
+   "page": 11,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Dimosaur Eggs Nest",
+   "crop": [
+    0.052101,
+    0.182898,
+    0.440336,
+    0.210214
+   ],
+   "file": "033.jpg",
+   "hide": [],
+   "number": "033",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Sacrificial Altar",
+   "crop": [
+    0.505882,
+    0.182898,
+    0.442017,
+    0.211401
+   ],
+   "file": "034.jpg",
+   "hide": [],
+   "number": "034",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Torch Lit",
+   "crop": [
+    0.052101,
+    0.56057,
+    0.440336,
+    0.218527
+   ],
+   "file": "035.jpg",
+   "hide": [],
+   "number": "035",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "2 Torches Lit",
+   "crop": [
+    0.505882,
+    0.56057,
+    0.442017,
+    0.218527
+   ],
+   "file": "036.jpg",
+   "hide": [],
+   "number": "036",
+   "page": 12,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "3 Torches Lit",
+   "crop": [
+    0.052101,
+    0.137767,
+    0.440336,
+    0.275534
+   ],
+   "file": "037.jpg",
+   "hide": [],
+   "number": "037",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "4 Torches Lit",
+   "crop": [
+    0.505882,
+    0.137767,
+    0.442017,
+    0.275534
+   ],
+   "file": "038.jpg",
+   "hide": [],
+   "number": "038",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade",
+   "crop": [
+    0.052101,
+    0.549881,
+    0.440336,
+    0.273159
+   ],
+   "file": "039.jpg",
+   "hide": [],
+   "number": "039",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Closed",
+   "crop": [
+    0.505882,
+    0.535629,
+    0.442017,
+    0.287411
+   ],
+   "file": "040.jpg",
+   "hide": [],
+   "number": "040",
+   "page": 13,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Opened",
+   "crop": [
+    0.052101,
+    0.124703,
+    0.440336,
+    0.317102
+   ],
+   "file": "041.jpg",
+   "hide": [],
+   "number": "041",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Entrance",
+   "crop": [
+    0.505882,
+    0.165083,
+    0.442017,
+    0.276722
+   ],
+   "file": "042.jpg",
+   "hide": [],
+   "number": "042",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Open Broken",
+   "crop": [
+    0.052101,
+    0.56057,
+    0.440336,
+    0.276722
+   ],
+   "file": "043.jpg",
+   "hide": [],
+   "number": "043",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Angle 1",
+   "crop": [
+    0.505882,
+    0.549881,
+    0.442017,
+    0.287411
+   ],
+   "file": "044.jpg",
+   "hide": [],
+   "number": "044",
+   "page": 14,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Palisade Angle 2",
+   "crop": [
+    0.052101,
+    0.137767,
+    0.440336,
+    0.283848
+   ],
+   "file": "045.jpg",
+   "hide": [],
+   "number": "045",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Bamboo Cage Closed",
+   "crop": [
+    0.505882,
+    0.123515,
+    0.442017,
+    0.2981
+   ],
+   "file": "046.jpg",
+   "hide": [],
+   "number": "046",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Bamboo Cage Opened",
+   "crop": [
+    0.052101,
+    0.533254,
+    0.440336,
+    0.304038
+   ],
+   "file": "047.jpg",
+   "hide": [],
+   "number": "047",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Bamboo Cage Broken",
+   "crop": [
+    0.505882,
+    0.529691,
+    0.442017,
+    0.307601
+   ],
+   "file": "048.jpg",
+   "hide": [],
+   "number": "048",
+   "page": 15,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Small Ruins",
+   "crop": [
+    0.052101,
+    0.124703,
+    0.440336,
+    0.294537
+   ],
+   "file": "049.jpg",
+   "hide": [],
+   "number": "049",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Tall Ruins",
+   "crop": [
+    0.505882,
+    0.137767,
+    0.442017,
+    0.28266
+   ],
+   "file": "050.jpg",
+   "hide": [],
+   "number": "050",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Angle Ruins 1",
+   "crop": [
+    0.052101,
+    0.559382,
+    0.442017,
+    0.276722
+   ],
+   "file": "051.jpg",
+   "hide": [],
+   "number": "051",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Angle Ruins 2",
+   "crop": [
+    0.505882,
+    0.528504,
+    0.442017,
+    0.307601
+   ],
+   "file": "052.jpg",
+   "hide": [],
+   "number": "052",
+   "page": 16,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Large Angle Ruins 1",
+   "crop": [
+    0.031933,
+    0.119952,
+    0.462185,
+    0.280285
+   ],
+   "file": "053.jpg",
+   "hide": [],
+   "number": "053",
+   "page": 17,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Large Angle Ruins 2",
+   "crop": [
+    0.505882,
+    0.144893,
+    0.442017,
+    0.255344
+   ],
+   "file": "054.jpg",
+   "hide": [],
+   "number": "054",
+   "page": 17,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "T-Shaped Ruins 1",
+   "crop": [
+    0.052101,
+    0.534442,
+    0.442017,
+    0.307601
+   ],
+   "file": "055.jpg",
+   "hide": [],
+   "number": "055",
+   "page": 17,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "T-Shaped Ruins 2",
+   "crop": [
+    0.505882,
+    0.503563,
+    0.462185,
+    0.33848
+   ],
+   "file": "056.jpg",
+   "hide": [],
+   "number": "056",
+   "page": 17,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "X-Shaped Ruins",
+   "crop": [
+    0.052101,
+    0.15677,
+    0.442017,
+    0.2981
+   ],
+   "file": "057.jpg",
+   "hide": [],
+   "number": "057",
+   "page": 18,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Stone Floor 2",
+   "crop": [
+    0.052101,
+    0.595012,
+    0.442017,
+    0.209026
+   ],
+   "file": "059.jpg",
+   "hide": [],
+   "number": "059",
+   "page": 18,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Stone Floor 1",
+   "crop": [
+    0.505882,
+    0.245843,
+    0.442017,
+    0.209026
+   ],
+   "file": "058.jpg",
+   "hide": [],
+   "number": "058",
+   "page": 18,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Stone Floor 3",
+   "crop": [
+    0.505882,
+    0.5962,
+    0.442017,
+    0.209026
+   ],
+   "file": "060.jpg",
+   "hide": [],
+   "number": "060",
+   "page": 18,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Stone Floor Hole",
+   "crop": [
+    0.052101,
+    0.180523,
+    0.440336,
+    0.209026
+   ],
+   "file": "061.jpg",
+   "hide": [],
+   "number": "061",
+   "page": 19,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Aztec Skull Slab",
+   "crop": [
+    0.505882,
+    0.179335,
+    0.442017,
+    0.210214
+   ],
+   "file": "062.jpg",
+   "hide": [],
+   "number": "062",
+   "page": 19,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Brazier Lit",
+   "crop": [
+    0.052101,
+    0.553444,
+    0.440336,
+    0.228029
+   ],
+   "file": "063.jpg",
+   "hide": [],
+   "number": "063",
+   "page": 19,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Brazier Unlit",
+   "crop": [
+    0.505882,
+    0.568884,
+    0.442017,
+    0.212589
+   ],
+   "file": "064.jpg",
+   "hide": [],
+   "number": "064",
+   "page": 19,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Snake Statue",
+   "crop": [
+    0.052101,
+    0.095012,
+    0.442017,
+    0.350356
+   ],
+   "file": "065.jpg",
+   "hide": [],
+   "number": "065",
+   "page": 20,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Frog God",
+   "crop": [
+    0.505882,
+    0.195962,
+    0.442017,
+    0.249406
+   ],
+   "file": "066.jpg",
+   "hide": [],
+   "number": "066",
+   "page": 20,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Heron God",
+   "crop": [
+    0.052101,
+    0.523753,
+    0.442017,
+    0.342043
+   ],
+   "file": "067.jpg",
+   "hide": [
+    {
+     "box": [
+      0.253052,
+      0.721485,
+      0.105419,
+      0.048891
+     ],
+     "sample": [
+      0.252941,
+      0.7212
+     ]
+    }
+   ],
+   "number": "067",
+   "page": 20,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Monkey God",
+   "crop": [
+    0.505882,
+    0.551069,
+    0.442017,
+    0.314727
+   ],
+   "file": "068.jpg",
+   "hide": [],
+   "number": "068",
+   "page": 20,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Koala God",
+   "crop": [
+    0.052101,
+    0.125891,
+    0.440336,
+    0.292162
+   ],
+   "file": "069.jpg",
+   "hide": [],
+   "number": "069",
+   "page": 21,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Rabbit God",
+   "crop": [
+    0.505882,
+    0.133017,
+    0.442017,
+    0.285036
+   ],
+   "file": "070.jpg",
+   "hide": [],
+   "number": "070",
+   "page": 21,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Snail God",
+   "crop": [
+    0.052101,
+    0.573634,
+    0.440336,
+    0.26247
+   ],
+   "file": "071.jpg",
+   "hide": [],
+   "number": "071",
+   "page": 21,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Snake God",
+   "crop": [
+    0.505882,
+    0.527316,
+    0.442017,
+    0.308789
+   ],
+   "file": "072.jpg",
+   "hide": [],
+   "number": "072",
+   "page": 21,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Toad God",
+   "crop": [
+    0.052101,
+    0.155582,
+    0.440336,
+    0.238717
+   ],
+   "file": "073.jpg",
+   "hide": [],
+   "number": "073",
+   "page": 22,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Jaguar God",
+   "crop": [
+    0.505882,
+    0.140143,
+    0.442017,
+    0.254157
+   ],
+   "file": "074.jpg",
+   "hide": [],
+   "number": "074",
+   "page": 22,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Small Tree Trunk",
+   "crop": [
+    0.052101,
+    0.557007,
+    0.440336,
+    0.264846
+   ],
+   "file": "075.jpg",
+   "hide": [],
+   "number": "075",
+   "page": 22,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Medil",
+   "crop": [
+    0.505882,
+    0.517815,
+    0.442017,
+    0.304038
+   ],
+   "file": "076.jpg",
+   "hide": [],
+   "number": "076",
+   "page": 22,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Tall Tree Trunk",
+   "crop": [
+    0.052101,
+    0.16152,
+    0.442017,
+    0.333729
+   ],
+   "file": "077.jpg",
+   "hide": [],
+   "number": "077",
+   "page": 23,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Twisted Column 1",
+   "crop": [
+    0.505882,
+    0.138955,
+    0.442017,
+    0.356295
+   ],
+   "file": "078.jpg",
+   "hide": [],
+   "number": "078",
+   "page": 23,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water",
+   "crop": [
+    0.052101,
+    0.62114,
+    0.442017,
+    0.2019
+   ],
+   "file": "079.jpg",
+   "hide": [],
+   "number": "079",
+   "page": 23,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Straight",
+   "crop": [
+    0.505882,
+    0.61639,
+    0.442017,
+    0.206651
+   ],
+   "file": "080.jpg",
+   "hide": [],
+   "number": "080",
+   "page": 23,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Angle",
+   "crop": [
+    0.052101,
+    0.188836,
+    0.440336,
+    0.207838
+   ],
+   "file": "081.jpg",
+   "hide": [],
+   "number": "081",
+   "page": 24,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water 1 Corner",
+   "crop": [
+    0.505882,
+    0.192399,
+    0.442017,
+    0.204276
+   ],
+   "file": "082.jpg",
+   "hide": [],
+   "number": "082",
+   "page": 24,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water 2 Corners 1",
+   "crop": [
+    0.052101,
+    0.570071,
+    0.442017,
+    0.2019
+   ],
+   "file": "083.jpg",
+   "hide": [],
+   "number": "083",
+   "page": 24,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water 2 Corners 2",
+   "crop": [
+    0.505882,
+    0.570071,
+    0.442017,
+    0.2019
+   ],
+   "file": "084.jpg",
+   "hide": [],
+   "number": "084",
+   "page": 24,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water 3 Corners",
+   "crop": [
+    0.052101,
+    0.192399,
+    0.442017,
+    0.2019
+   ],
+   "file": "085.jpg",
+   "hide": [],
+   "number": "085",
+   "page": 25,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water 4 Corners",
+   "crop": [
+    0.505882,
+    0.187648,
+    0.442017,
+    0.206651
+   ],
+   "file": "086.jpg",
+   "hide": [],
+   "number": "086",
+   "page": 25,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Water Lily Pads",
+   "crop": [
+    0.052101,
+    0.568884,
+    0.442017,
+    0.204276
+   ],
+   "file": "087.jpg",
+   "hide": [],
+   "number": "087",
+   "page": 25,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River Straight 1",
+   "crop": [
+    0.505882,
+    0.566508,
+    0.442017,
+    0.207838
+   ],
+   "file": "088.jpg",
+   "hide": [],
+   "number": "088",
+   "page": 25,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River Straight 2",
+   "crop": [
+    0.052101,
+    0.187648,
+    0.440336,
+    0.206651
+   ],
+   "file": "089.jpg",
+   "hide": [],
+   "number": "089",
+   "page": 26,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River Angle 1",
+   "crop": [
+    0.505882,
+    0.187648,
+    0.442017,
+    0.206651
+   ],
+   "file": "090.jpg",
+   "hide": [],
+   "number": "090",
+   "page": 26,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River Angle 2",
+   "crop": [
+    0.052101,
+    0.565321,
+    0.442017,
+    0.207838
+   ],
+   "file": "091.jpg",
+   "hide": [],
+   "number": "091",
+   "page": 26,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River 1 Corner Left",
+   "crop": [
+    0.505882,
+    0.566508,
+    0.442017,
+    0.206651
+   ],
+   "file": "092.jpg",
+   "hide": [],
+   "number": "092",
+   "page": 26,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River 1 Corner Right",
+   "crop": [
+    0.052101,
+    0.184086,
+    0.442017,
+    0.206651
+   ],
+   "file": "093.jpg",
+   "hide": [],
+   "number": "093",
+   "page": 27,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River 2 Corners",
+   "crop": [
+    0.505882,
+    0.184086,
+    0.442017,
+    0.206651
+   ],
+   "file": "094.jpg",
+   "hide": [],
+   "number": "094",
+   "page": 27,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "River End",
+   "crop": [
+    0.052101,
+    0.571259,
+    0.442017,
+    0.206651
+   ],
+   "file": "095.jpg",
+   "hide": [],
+   "number": "095",
+   "page": 27,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge River 1",
+   "crop": [
+    0.505882,
+    0.558195,
+    0.442017,
+    0.219715
+   ],
+   "file": "096.jpg",
+   "hide": [],
+   "number": "096",
+   "page": 27,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge River 2",
+   "crop": [
+    0.052101,
+    0.180523,
+    0.440336,
+    0.218527
+   ],
+   "file": "097.jpg",
+   "hide": [],
+   "number": "097",
+   "page": 28,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge River Broken",
+   "crop": [
+    0.505882,
+    0.178147,
+    0.442017,
+    0.220903
+   ],
+   "file": "098.jpg",
+   "hide": [],
+   "number": "098",
+   "page": 28,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge Shore",
+   "crop": [
+    0.052101,
+    0.564133,
+    0.442017,
+    0.219715
+   ],
+   "file": "099.jpg",
+   "hide": [],
+   "number": "099",
+   "page": 28,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge Shore Broken",
+   "crop": [
+    0.505882,
+    0.561758,
+    0.442017,
+    0.22209
+   ],
+   "file": "100.jpg",
+   "hide": [],
+   "number": "100",
+   "page": 28,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge Water",
+   "crop": [
+    0.052101,
+    0.371734,
+    0.442017,
+    0.220903
+   ],
+   "file": "101.jpg",
+   "hide": [],
+   "number": "101",
+   "page": 29,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Wooden Bridge Water Broken",
+   "crop": [
+    0.505882,
+    0.369359,
+    0.442017,
+    0.223278
+   ],
+   "file": "102.jpg",
+   "hide": [],
+   "number": "102",
+   "page": 29,
+   "section": "GROUNDS"
+  },
+  {
+   "caption": "Low Wall",
+   "crop": [
+    0.047059,
+    0.162708,
+    0.447059,
+    0.248219
+   ],
+   "file": "103.jpg",
+   "hide": [],
+   "number": "103",
+   "page": 31,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Wall Rock Stairs",
+   "crop": [
+    0.50084,
+    0.16152,
+    0.445378,
+    0.249406
+   ],
+   "file": "104.jpg",
+   "hide": [],
+   "number": "104",
+   "page": 31,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Angle",
+   "crop": [
+    0.047059,
+    0.555819,
+    0.447059,
+    0.244656
+   ],
+   "file": "105.jpg",
+   "hide": [],
+   "number": "105",
+   "page": 31,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Corridor",
+   "crop": [
+    0.502521,
+    0.555819,
+    0.445378,
+    0.244656
+   ],
+   "file": "106.jpg",
+   "hide": [],
+   "number": "106",
+   "page": 31,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low End",
+   "crop": [
+    0.047059,
+    0.16152,
+    0.447059,
+    0.245843
+   ],
+   "file": "107.jpg",
+   "hide": [],
+   "number": "107",
+   "page": 32,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Water Straight",
+   "crop": [
+    0.505882,
+    0.160333,
+    0.443697,
+    0.247031
+   ],
+   "file": "108.jpg",
+   "hide": [],
+   "number": "108",
+   "page": 32,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Water Angle",
+   "crop": [
+    0.047059,
+    0.551069,
+    0.447059,
+    0.250594
+   ],
+   "file": "109.jpg",
+   "hide": [],
+   "number": "109",
+   "page": 32,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low River Straight",
+   "crop": [
+    0.505882,
+    0.554632,
+    0.443697,
+    0.247031
+   ],
+   "file": "110.jpg",
+   "hide": [],
+   "number": "110",
+   "page": 32,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low River 2 Corners",
+   "crop": [
+    0.047059,
+    0.16152,
+    0.445378,
+    0.249406
+   ],
+   "file": "111.jpg",
+   "hide": [],
+   "number": "111",
+   "page": 33,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low River Angle",
+   "crop": [
+    0.502521,
+    0.167458,
+    0.445378,
+    0.243468
+   ],
+   "file": "112.jpg",
+   "hide": [],
+   "number": "112",
+   "page": 33,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low River Corridor",
+   "crop": [
+    0.047059,
+    0.557007,
+    0.447059,
+    0.243468
+   ],
+   "file": "113.jpg",
+   "hide": [],
+   "number": "113",
+   "page": 33,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low River End",
+   "crop": [
+    0.502521,
+    0.557007,
+    0.445378,
+    0.243468
+   ],
+   "file": "114.jpg",
+   "hide": [],
+   "number": "114",
+   "page": 33,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall",
+   "crop": [
+    0.047059,
+    0.160333,
+    0.447059,
+    0.250594
+   ],
+   "file": "115.jpg",
+   "hide": [],
+   "number": "115",
+   "page": 34,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Left Corner",
+   "crop": [
+    0.505882,
+    0.163895,
+    0.442017,
+    0.247031
+   ],
+   "file": "116.jpg",
+   "hide": [],
+   "number": "116",
+   "page": 34,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Right Corner",
+   "crop": [
+    0.052101,
+    0.554632,
+    0.442017,
+    0.247031
+   ],
+   "file": "117.jpg",
+   "hide": [],
+   "number": "117",
+   "page": 34,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall 2 Corners",
+   "crop": [
+    0.505882,
+    0.555819,
+    0.443697,
+    0.245843
+   ],
+   "file": "118.jpg",
+   "hide": [],
+   "number": "118",
+   "page": 34,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Straight",
+   "crop": [
+    0.052101,
+    0.163895,
+    0.442017,
+    0.245843
+   ],
+   "file": "119.jpg",
+   "hide": [],
+   "number": "119",
+   "page": 35,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Straight Side",
+   "crop": [
+    0.50084,
+    0.160333,
+    0.447059,
+    0.249406
+   ],
+   "file": "120.jpg",
+   "hide": [],
+   "number": "120",
+   "page": 35,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Left Angle",
+   "crop": [
+    0.052101,
+    0.554632,
+    0.442017,
+    0.245843
+   ],
+   "file": "121.jpg",
+   "hide": [],
+   "number": "121",
+   "page": 35,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Right Angle",
+   "crop": [
+    0.505882,
+    0.554632,
+    0.443697,
+    0.245843
+   ],
+   "file": "122.jpg",
+   "hide": [],
+   "number": "122",
+   "page": 35,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Corridor",
+   "crop": [
+    0.047059,
+    0.162708,
+    0.447059,
+    0.243468
+   ],
+   "file": "123.jpg",
+   "hide": [],
+   "number": "123",
+   "page": 36,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Waterfall Pond",
+   "crop": [
+    0.505882,
+    0.160333,
+    0.442017,
+    0.245843
+   ],
+   "file": "124.jpg",
+   "hide": [],
+   "number": "124",
+   "page": 36,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Wall Temple",
+   "crop": [
+    0.047059,
+    0.549881,
+    0.447059,
+    0.251781
+   ],
+   "file": "125.jpg",
+   "hide": [],
+   "number": "125",
+   "page": 36,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Angle Temple",
+   "crop": [
+    0.502521,
+    0.558195,
+    0.445378,
+    0.243468
+   ],
+   "file": "126.jpg",
+   "hide": [],
+   "number": "126",
+   "page": 36,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Corridor Temple",
+   "crop": [
+    0.047059,
+    0.192399,
+    0.447059,
+    0.243468
+   ],
+   "file": "127.jpg",
+   "hide": [],
+   "number": "127",
+   "page": 37,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Stairs Border",
+   "crop": [
+    0.487395,
+    0.142518,
+    0.460504,
+    0.293349
+   ],
+   "file": "128.jpg",
+   "hide": [],
+   "number": "128",
+   "page": 37,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Stairs",
+   "crop": [
+    0.045378,
+    0.565321,
+    0.448739,
+    0.252969
+   ],
+   "file": "129.jpg",
+   "hide": [],
+   "number": "129",
+   "page": 37,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Stairs Angle",
+   "crop": [
+    0.505882,
+    0.562945,
+    0.442017,
+    0.256532
+   ],
+   "file": "130.jpg",
+   "hide": [],
+   "number": "130",
+   "page": 37,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Roof Wall",
+   "crop": [
+    0.047059,
+    0.160333,
+    0.447059,
+    0.251781
+   ],
+   "file": "131.jpg",
+   "hide": [],
+   "number": "131",
+   "page": 38,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Roof Angle",
+   "crop": [
+    0.502521,
+    0.167458,
+    0.445378,
+    0.244656
+   ],
+   "file": "132.jpg",
+   "hide": [],
+   "number": "132",
+   "page": 38,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Roof Corridor",
+   "crop": [
+    0.047059,
+    0.555819,
+    0.447059,
+    0.244656
+   ],
+   "file": "133.jpg",
+   "hide": [],
+   "number": "133",
+   "page": 38,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Roof End",
+   "crop": [
+    0.50084,
+    0.557007,
+    0.447059,
+    0.243468
+   ],
+   "file": "134.jpg",
+   "hide": [],
+   "number": "134",
+   "page": 38,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Low Roof Enclosure",
+   "crop": [
+    0.047059,
+    0.35867,
+    0.447059,
+    0.244656
+   ],
+   "file": "135.jpg",
+   "hide": [],
+   "number": "135",
+   "page": 39,
+   "section": "LOW WALLS"
+  },
+  {
+   "caption": "Medium Wall",
+   "crop": [
+    0.047059,
+    0.138955,
+    0.436975,
+    0.283848
+   ],
+   "file": "136.jpg",
+   "hide": [],
+   "number": "136",
+   "page": 41,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Wall Plants",
+   "crop": [
+    0.502521,
+    0.13658,
+    0.435294,
+    0.286223
+   ],
+   "file": "137.jpg",
+   "hide": [],
+   "number": "137",
+   "page": 41,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Wall Rock Stairs",
+   "crop": [
+    0.047059,
+    0.541568,
+    0.436975,
+    0.283848
+   ],
+   "file": "138.jpg",
+   "hide": [],
+   "number": "138",
+   "page": 41,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Angle",
+   "crop": [
+    0.50084,
+    0.548694,
+    0.448739,
+    0.276722
+   ],
+   "file": "139.jpg",
+   "hide": [],
+   "number": "139",
+   "page": 41,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor",
+   "crop": [
+    0.047059,
+    0.137767,
+    0.448739,
+    0.276722
+   ],
+   "file": "140.jpg",
+   "hide": [],
+   "number": "140",
+   "page": 42,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor Spikes",
+   "crop": [
+    0.50084,
+    0.137767,
+    0.448739,
+    0.276722
+   ],
+   "file": "141.jpg",
+   "hide": [],
+   "number": "141",
+   "page": 42,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium End",
+   "crop": [
+    0.048739,
+    0.534442,
+    0.445378,
+    0.289786
+   ],
+   "file": "142.jpg",
+   "hide": [],
+   "number": "142",
+   "page": 42,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Water Straight",
+   "crop": [
+    0.515966,
+    0.543943,
+    0.433613,
+    0.280285
+   ],
+   "file": "143.jpg",
+   "hide": [],
+   "number": "143",
+   "page": 42,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Water Angle",
+   "crop": [
+    0.047059,
+    0.143705,
+    0.448739,
+    0.27791
+   ],
+   "file": "144.jpg",
+   "hide": [],
+   "number": "144",
+   "page": 43,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium River 2 Corners",
+   "crop": [
+    0.50084,
+    0.137767,
+    0.436975,
+    0.283848
+   ],
+   "file": "145.jpg",
+   "hide": [],
+   "number": "145",
+   "page": 43,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium River Straight",
+   "crop": [
+    0.062185,
+    0.542755,
+    0.433613,
+    0.280285
+   ],
+   "file": "146.jpg",
+   "hide": [],
+   "number": "146",
+   "page": 43,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium River Angle",
+   "crop": [
+    0.502521,
+    0.546318,
+    0.447059,
+    0.276722
+   ],
+   "file": "147.jpg",
+   "hide": [],
+   "number": "147",
+   "page": 43,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium River Corridor",
+   "crop": [
+    0.047059,
+    0.140143,
+    0.448739,
+    0.276722
+   ],
+   "file": "148.jpg",
+   "hide": [],
+   "number": "148",
+   "page": 44,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium River End",
+   "crop": [
+    0.502521,
+    0.138955,
+    0.447059,
+    0.27791
+   ],
+   "file": "149.jpg",
+   "hide": [],
+   "number": "149",
+   "page": 44,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall",
+   "crop": [
+    0.047059,
+    0.539192,
+    0.436975,
+    0.283848
+   ],
+   "file": "150.jpg",
+   "hide": [],
+   "number": "150",
+   "page": 44,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Left Corner",
+   "crop": [
+    0.515966,
+    0.542755,
+    0.433613,
+    0.280285
+   ],
+   "file": "151.jpg",
+   "hide": [],
+   "number": "151",
+   "page": 44,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Right Corner",
+   "crop": [
+    0.062185,
+    0.137767,
+    0.433613,
+    0.281473
+   ],
+   "file": "152.jpg",
+   "hide": [],
+   "number": "152",
+   "page": 45,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall 2 Corners",
+   "crop": [
+    0.515966,
+    0.138955,
+    0.433613,
+    0.280285
+   ],
+   "file": "153.jpg",
+   "hide": [],
+   "number": "153",
+   "page": 45,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Straight Side",
+   "crop": [
+    0.045378,
+    0.54038,
+    0.438655,
+    0.283848
+   ],
+   "file": "154.jpg",
+   "hide": [],
+   "number": "154",
+   "page": 45,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Straight",
+   "crop": [
+    0.515966,
+    0.543943,
+    0.433613,
+    0.279097
+   ],
+   "file": "155.jpg",
+   "hide": [],
+   "number": "155",
+   "page": 45,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Left Angle",
+   "crop": [
+    0.062185,
+    0.138955,
+    0.433613,
+    0.280285
+   ],
+   "file": "156.jpg",
+   "hide": [],
+   "number": "156",
+   "page": 46,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Right Angle",
+   "crop": [
+    0.515966,
+    0.138955,
+    0.433613,
+    0.280285
+   ],
+   "file": "157.jpg",
+   "hide": [],
+   "number": "157",
+   "page": 46,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medi",
+   "crop": [
+    0.047059,
+    0.545131,
+    0.448739,
+    0.276722
+   ],
+   "file": "158.jpg",
+   "hide": [],
+   "number": "158",
+   "page": 46,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Waterfall Pond",
+   "crop": [
+    0.515966,
+    0.542755,
+    0.433613,
+    0.279097
+   ],
+   "file": "159.jpg",
+   "hide": [],
+   "number": "159",
+   "page": 46,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Wall Temple",
+   "crop": [
+    0.047059,
+    0.137767,
+    0.436975,
+    0.287411
+   ],
+   "file": "160.jpg",
+   "hide": [
+    {
+     "box": [
+      0.09208,
+      0.202957,
+      0.206188,
+      0.091733
+     ],
+     "sample": [
+      0.092017,
+      0.202791
+     ]
+    }
+   ],
+   "number": "160",
+   "page": 47,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Angle Temple",
+   "crop": [
+    0.502521,
+    0.146081,
+    0.447059,
+    0.27791
+   ],
+   "file": "161.jpg",
+   "hide": [],
+   "number": "161",
+   "page": 47,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor Temple",
+   "crop": [
+    0.048739,
+    0.546318,
+    0.447059,
+    0.276722
+   ],
+   "file": "162.jpg",
+   "hide": [
+    {
+     "box": [
+      0.089372,
+      0.602219,
+      0.211224,
+      0.096455
+     ],
+     "sample": [
+      0.089076,
+      0.602138
+     ]
+    }
+   ],
+   "number": "162",
+   "page": 47,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Corridor Temple Spikes",
+   "crop": [
+    0.502521,
+    0.546318,
+    0.447059,
+    0.276722
+   ],
+   "file": "163.jpg",
+   "hide": [],
+   "number": "163",
+   "page": 47,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Stairs Border",
+   "crop": [
+    0.033613,
+    0.119952,
+    0.45042,
+    0.327791
+   ],
+   "file": "164.jpg",
+   "hide": [],
+   "number": "164",
+   "page": 48,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Stairs",
+   "crop": [
+    0.49916,
+    0.159145,
+    0.438655,
+    0.288599
+   ],
+   "file": "165.jpg",
+   "hide": [],
+   "number": "165",
+   "page": 48,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Medium Stairs Angle",
+   "crop": [
+    0.062185,
+    0.552257,
+    0.421849,
+    0.288599
+   ],
+   "file": "166.jpg",
+   "hide": [],
+   "number": "166",
+   "page": 48,
+   "section": "MEDIUM WALLS"
+  },
+  {
+   "caption": "Tall Wall",
+   "crop": [
+    0.048739,
+    0.11639,
+    0.426891,
+    0.314727
+   ],
+   "file": "167.jpg",
+   "hide": [],
+   "number": "167",
+   "page": 50,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Rock Stairs",
+   "crop": [
+    0.502521,
+    0.11639,
+    0.426891,
+    0.314727
+   ],
+   "file": "168.jpg",
+   "hide": [],
+   "number": "168",
+   "page": 50,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Cave Entrance",
+   "crop": [
+    0.048739,
+    0.530879,
+    0.42521,
+    0.314727
+   ],
+   "file": "169.jpg",
+   "hide": [],
+   "number": "169",
+   "page": 50,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Angle",
+   "crop": [
+    0.504202,
+    0.536817,
+    0.443697,
+    0.308789
+   ],
+   "file": "170.jpg",
+   "hide": [],
+   "number": "170",
+   "page": 50,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Angle Plants",
+   "crop": [
+    0.052101,
+    0.119952,
+    0.440336,
+    0.308789
+   ],
+   "file": "171.jpg",
+   "hide": [],
+   "number": "171",
+   "page": 51,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Corridor",
+   "crop": [
+    0.504202,
+    0.12114,
+    0.443697,
+    0.308789
+   ],
+   "file": "172.jpg",
+   "hide": [],
+   "number": "172",
+   "page": 51,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Corridor Spikes",
+   "crop": [
+    0.048739,
+    0.534442,
+    0.445378,
+    0.307601
+   ],
+   "file": "173.jpg",
+   "hide": [],
+   "number": "173",
+   "page": 51,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall End",
+   "crop": [
+    0.504202,
+    0.533254,
+    0.443697,
+    0.308789
+   ],
+   "file": "174.jpg",
+   "hide": [],
+   "number": "174",
+   "page": 51,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Symbol",
+   "crop": [
+    0.048739,
+    0.117577,
+    0.42521,
+    0.313539
+   ],
+   "file": "175.jpg",
+   "hide": [],
+   "number": "175",
+   "page": 52,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Water Straight",
+   "crop": [
+    0.52437,
+    0.119952,
+    0.42521,
+    0.311164
+   ],
+   "file": "176.jpg",
+   "hide": [],
+   "number": "176",
+   "page": 52,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Water Angle",
+   "crop": [
+    0.048739,
+    0.535629,
+    0.445378,
+    0.308789
+   ],
+   "file": "177.jpg",
+   "hide": [],
+   "number": "177",
+   "page": 52,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River Straight 1",
+   "crop": [
+    0.52437,
+    0.533254,
+    0.423529,
+    0.311164
+   ],
+   "file": "178.jpg",
+   "hide": [],
+   "number": "178",
+   "page": 52,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River Straight 2",
+   "crop": [
+    0.070588,
+    0.122328,
+    0.423529,
+    0.309976
+   ],
+   "file": "179.jpg",
+   "hide": [],
+   "number": "179",
+   "page": 53,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River 2 Corners",
+   "crop": [
+    0.502521,
+    0.118765,
+    0.426891,
+    0.314727
+   ],
+   "file": "180.jpg",
+   "hide": [],
+   "number": "180",
+   "page": 53,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River Angle",
+   "crop": [
+    0.05042,
+    0.535629,
+    0.443697,
+    0.307601
+   ],
+   "file": "181.jpg",
+   "hide": [],
+   "number": "181",
+   "page": 53,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River Corridor",
+   "crop": [
+    0.504202,
+    0.535629,
+    0.443697,
+    0.307601
+   ],
+   "file": "182.jpg",
+   "hide": [],
+   "number": "182",
+   "page": 53,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall River End",
+   "crop": [
+    0.05042,
+    0.123515,
+    0.443697,
+    0.308789
+   ],
+   "file": "183.jpg",
+   "hide": [],
+   "number": "183",
+   "page": 54,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall",
+   "crop": [
+    0.502521,
+    0.117577,
+    0.426891,
+    0.314727
+   ],
+   "file": "184.jpg",
+   "hide": [],
+   "number": "184",
+   "page": 54,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Left Corner",
+   "crop": [
+    0.070588,
+    0.534442,
+    0.42521,
+    0.309976
+   ],
+   "file": "185.jpg",
+   "hide": [],
+   "number": "185",
+   "page": 54,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Right Corner",
+   "crop": [
+    0.52605,
+    0.533254,
+    0.423529,
+    0.311164
+   ],
+   "file": "186.jpg",
+   "hide": [],
+   "number": "186",
+   "page": 54,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall 2 Corners",
+   "crop": [
+    0.070588,
+    0.117577,
+    0.423529,
+    0.311164
+   ],
+   "file": "187.jpg",
+   "hide": [],
+   "number": "187",
+   "page": 55,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Straight",
+   "crop": [
+    0.52605,
+    0.117577,
+    0.423529,
+    0.311164
+   ],
+   "file": "188.jpg",
+   "hide": [],
+   "number": "188",
+   "page": 55,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Straight Side",
+   "crop": [
+    0.048739,
+    0.529691,
+    0.426891,
+    0.314727
+   ],
+   "file": "189.jpg",
+   "hide": [],
+   "number": "189",
+   "page": 55,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Left Angle",
+   "crop": [
+    0.52605,
+    0.533254,
+    0.423529,
+    0.309976
+   ],
+   "file": "190.jpg",
+   "hide": [],
+   "number": "190",
+   "page": 55,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Right Angle",
+   "crop": [
+    0.070588,
+    0.090261,
+    0.42521,
+    0.309976
+   ],
+   "file": "191.jpg",
+   "hide": [],
+   "number": "191",
+   "page": 56,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Corridor",
+   "crop": [
+    0.504202,
+    0.092637,
+    0.443697,
+    0.308789
+   ],
+   "file": "192.jpg",
+   "hide": [],
+   "number": "192",
+   "page": 56,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Waterfall Pond",
+   "crop": [
+    0.070588,
+    0.561758,
+    0.42521,
+    0.309976
+   ],
+   "file": "193.jpg",
+   "hide": [],
+   "number": "193",
+   "page": 56,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Skull Entrance",
+   "crop": [
+    0.52437,
+    0.473872,
+    0.435294,
+    0.397862
+   ],
+   "file": "194.jpg",
+   "hide": [],
+   "number": "194",
+   "page": 56,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Top Temple Entrance",
+   "crop": [
+    0.043697,
+    0.085511,
+    0.458824,
+    0.387173
+   ],
+   "file": "195.jpg",
+   "hide": [],
+   "number": "195",
+   "page": 57,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Temple",
+   "crop": [
+    0.502521,
+    0.15677,
+    0.426891,
+    0.317102
+   ],
+   "file": "196.jpg",
+   "hide": [
+    {
+     "box": [
+      0.551513,
+      0.255928,
+      0.204869,
+      0.093175
+     ],
+     "sample": [
+      0.551261,
+      0.255641
+     ]
+    }
+   ],
+   "number": "196",
+   "page": 57,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Temple Banner",
+   "crop": [
+    0.048739,
+    0.559382,
+    0.426891,
+    0.317102
+   ],
+   "file": "197.jpg",
+   "hide": [],
+   "number": "197",
+   "page": 57,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Temple Statue Left",
+   "crop": [
+    0.505882,
+    0.542755,
+    0.421849,
+    0.333729
+   ],
+   "file": "198.jpg",
+   "hide": [],
+   "number": "198",
+   "page": 57,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Temple Statue Right",
+   "crop": [
+    0.052101,
+    0.102138,
+    0.423529,
+    0.361045
+   ],
+   "file": "199.jpg",
+   "hide": [],
+   "number": "199",
+   "page": 58,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Wall Frieze",
+   "crop": [
+    0.52605,
+    0.15677,
+    0.411765,
+    0.306413
+   ],
+   "file": "200.jpg",
+   "hide": [],
+   "number": "200",
+   "page": 58,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Corridor Temple",
+   "crop": [
+    0.05042,
+    0.548694,
+    0.443697,
+    0.309976
+   ],
+   "file": "201.jpg",
+   "hide": [],
+   "number": "201",
+   "page": 58,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Corridor Temple Spikes",
+   "crop": [
+    0.504202,
+    0.548694,
+    0.443697,
+    0.309976
+   ],
+   "file": "202.jpg",
+   "hide": [],
+   "number": "202",
+   "page": 58,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room",
+   "crop": [
+    0.05042,
+    0.128266,
+    0.443697,
+    0.295724
+   ],
+   "file": "203.jpg",
+   "hide": [],
+   "number": "203",
+   "page": 59,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room Tomb",
+   "crop": [
+    0.504202,
+    0.128266,
+    0.443697,
+    0.295724
+   ],
+   "file": "204.jpg",
+   "hide": [],
+   "number": "204",
+   "page": 59,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room Wall",
+   "crop": [
+    0.05042,
+    0.536817,
+    0.443697,
+    0.296912
+   ],
+   "file": "205.jpg",
+   "hide": [],
+   "number": "205",
+   "page": 59,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room Angle",
+   "crop": [
+    0.504202,
+    0.536817,
+    0.445378,
+    0.295724
+   ],
+   "file": "206.jpg",
+   "hide": [],
+   "number": "206",
+   "page": 59,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room Corridor",
+   "crop": [
+    0.05042,
+    0.111639,
+    0.443697,
+    0.295724
+   ],
+   "file": "207.jpg",
+   "hide": [],
+   "number": "207",
+   "page": 60,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room U-Shaped",
+   "crop": [
+    0.504202,
+    0.111639,
+    0.443697,
+    0.295724
+   ],
+   "file": "208.jpg",
+   "hide": [],
+   "number": "208",
+   "page": 60,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Level Room Enclosure",
+   "crop": [
+    0.05042,
+    0.553444,
+    0.443697,
+    0.296912
+   ],
+   "file": "209.jpg",
+   "hide": [],
+   "number": "209",
+   "page": 60,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Stairs Border",
+   "crop": [
+    0.494118,
+    0.503563,
+    0.435294,
+    0.346793
+   ],
+   "file": "210.jpg",
+   "hide": [],
+   "number": "210",
+   "page": 60,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Stairs",
+   "crop": [
+    0.043697,
+    0.321853,
+    0.431933,
+    0.31829
+   ],
+   "file": "211.jpg",
+   "hide": [],
+   "number": "211",
+   "page": 61,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Tall Stairs Angle",
+   "crop": [
+    0.52437,
+    0.324228,
+    0.405042,
+    0.315914
+   ],
+   "file": "212.jpg",
+   "hide": [],
+   "number": "212",
+   "page": 61,
+   "section": "TALL WALLS"
+  },
+  {
+   "caption": "Short Wooden Bridge",
+   "crop": [
+    0.052101,
+    0.175772,
+    0.445378,
+    0.244656
+   ],
+   "file": "213.jpg",
+   "hide": [],
+   "number": "213",
+   "page": 63,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Short Wooden Bridge Broken",
+   "crop": [
+    0.505882,
+    0.175772,
+    0.445378,
+    0.244656
+   ],
+   "file": "214.jpg",
+   "hide": [],
+   "number": "214",
+   "page": 63,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Long Wooden Bridge",
+   "crop": [
+    0.052101,
+    0.578385,
+    0.443697,
+    0.207838
+   ],
+   "file": "215.jpg",
+   "hide": [],
+   "number": "215",
+   "page": 63,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Long Wooden Bridge Broken",
+   "crop": [
+    0.505882,
+    0.578385,
+    0.443697,
+    0.207838
+   ],
+   "file": "216.jpg",
+   "hide": [],
+   "number": "216",
+   "page": 63,
+   "section": "SPECIAL BLOCKS"
+  },
+  {
+   "caption": "Low Stone Level",
+   "crop": [
+    0.052101,
+    0.171021,
+    0.442017,
+    0.230404
+   ],
+   "file": "217.jpg",
+   "hide": [],
+   "number": "217",
+   "page": 65,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Stone Level",
+   "crop": [
+    0.495798,
+    0.127078,
+    0.460504,
+    0.274347
+   ],
+   "file": "218.jpg",
+   "hide": [],
+   "number": "218",
+   "page": 65,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Tall Stone Level",
+   "crop": [
+    0.031933,
+    0.513064,
+    0.480672,
+    0.321853
+   ],
+   "file": "219.jpg",
+   "hide": [],
+   "number": "219",
+   "page": 65,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Low Rock Level",
+   "crop": [
+    0.502521,
+    0.598575,
+    0.443697,
+    0.236342
+   ],
+   "file": "220.jpg",
+   "hide": [],
+   "number": "220",
+   "page": 65,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Medium Rock Level",
+   "crop": [
+    0.035294,
+    0.261283,
+    0.47563,
+    0.285036
+   ],
+   "file": "221.jpg",
+   "hide": [],
+   "number": "221",
+   "page": 66,
+   "section": "LEVELS"
+  },
+  {
+   "caption": "Tall Rock Level",
+   "crop": [
+    0.478992,
+    0.366983,
+    0.492437,
+    0.333729
+   ],
+   "file": "222.jpg",
+   "hide": [],
+   "number": "222",
+   "page": 66,
+   "section": "LEVELS"
+  }
+ ]
+}

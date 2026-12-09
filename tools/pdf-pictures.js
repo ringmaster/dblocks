@@ -6,22 +6,29 @@
 // they were made from. When a set PDF has the same SHA-256, this module crops the
 // same pictures without Vision and without rendering the PDF:
 //
-//   1. Every page of a set PDF is one JPEG image that fills the page, stored
-//      as is in the PDF (a DCTDecode image stream). findJpegImages finds those
+//   1. Most set PDFs store each page as one JPEG image that fills the page,
+//      as is in the PDF (a DCTDecode image stream). findImages finds those
 //      streams by scanning the file, and identifies each one by its SHA-256.
-//   2. The page's JPEG is decoded with jpeg-js.
+//   2. The page's JPEG is decoded with jpeg-js. A page that is drawn from
+//      several images instead (see pdf-reader.js) is drawn again from its
+//      stored layers by drawLayers.
 //   3. Each picture is cropped, the text boxes in it are covered with paper
 //      color, and it is shrunk and saved as JPEG, as the Swift tool does.
 //
 // The stored positions file is { set, pdf: { name, bytes, sha256 }, pages, pictures }.
 // `pages` and `pictures` are described in tools/extract-pdf-thumbs.swift.
+// A page without a single image can also have `layers`, the images it draws,
+// as pageLayers in pdf-reader.js lists them. `width` and `height` are then the
+// page size in pixels that the crops were measured on.
 // The positions hold no picture data; they are fractions of the page size.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 import jpeg from 'jpeg-js';
+import { imageStreams, readPdf } from './pdf-reader.js';
 
 export const POSITIONS_DIR = join(dirname(fileURLToPath(import.meta.url)), 'stored', 'pictures');
 
@@ -52,27 +59,11 @@ export function writeFileAtomic(path, data) {
   renameSync(temporary, path);
 }
 
-// Returns each JPEG image stream in a PDF as { sha256, bytes }, where `bytes`
-// is the JPEG file. Only streams with a direct /Length are read; set PDFs
-// store their page images that way. Streams are never compressed into object
-// streams, so their dictionaries can be read as plain text.
-export function findJpegImages(pdf) {
-  const text = pdf.toString('latin1');
-  const streamStart = /\bobj\s*<<((?:[^<>]|<<(?:[^<>]|<<[^<>]*>>)*>>)*)>>\s*stream\r?\n/g;
-  const images = [];
-  let match;
-  while ((match = streamStart.exec(text))) {
-    const dictionary = match[1];
-    const length = dictionary.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
-    if (!length) continue;
-    const start = match.index + match[0].length;
-    const end = start + Number(length[1]);
-    streamStart.lastIndex = end;
-    if (!/\/Subtype\s*\/Image\b/.test(dictionary) || !/\/Filter\s*\/DCTDecode\b/.test(dictionary) || end > pdf.length) continue;
-    const bytes = pdf.subarray(start, end);
-    images.push({ sha256: sha256(bytes), bytes });
-  }
-  return images;
+// Returns each image stream in a PDF as { sha256, bytes }, where `bytes` is
+// the stream as stored: a JPEG file for a page or layer image, or the
+// compressed bytes of a soft mask. See pdf-reader.js for how streams are found.
+export function findImages(pdf) {
+  return imageStreams(readPdf(pdf)).map(({ sha256, bytes }) => ({ sha256, bytes }));
 }
 
 // Fractions of the page [x, y, width, height] to whole pixels, rounded outward,
@@ -143,29 +134,78 @@ export function pictureRecords(positions) {
   return positions.pictures.map(({ caption, file, number, page, section }) => ({ caption, file, number, page, section }));
 }
 
+// The SHA-256 of each image a stored page needs, or null when it has none.
+export function imagesOfPage(entry) {
+  if (entry?.image) return [entry.image];
+  if (entry?.layers) return entry.layers.flatMap((layer) => (layer.mask ? [layer.image, layer.mask.image] : [layer.image]));
+  return null;
+}
+
+function decodeJpeg(bytes) {
+  const image = jpeg.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 1024 });
+  image.data = Buffer.from(image.data.buffer, image.data.byteOffset, image.data.byteLength);
+  return image;
+}
+
+// Draws a stored page from its layers on white, as the page is rendered for
+// text recognition. Each layer is scaled to its rect by taking the nearest
+// pixel, and blended with its soft mask. `images` maps SHA-256 to the bytes
+// that findImages returns. Text and vector drawings are not drawn.
+export function drawLayers(entry, images) {
+  const { width, height } = entry;
+  const page = { width, height, data: Buffer.alloc(width * height * 4, 255) };
+  for (const layer of entry.layers) {
+    const picture = decodeJpeg(images.get(layer.image));
+    const mask = layer.mask ? inflateSync(images.get(layer.mask.image)) : null;
+    if (mask && mask.length < layer.mask.width * layer.mask.height) throw new Error('A soft mask is shorter than its size.');
+    const [x, y, w, h] = [layer.rect[0] * width, layer.rect[1] * height, layer.rect[2] * width, layer.rect[3] * height];
+    for (let py = Math.max(0, Math.floor(y)); py < Math.min(height, Math.ceil(y + h)); py++) {
+      let v = (py + 0.5 - y) / h;
+      if (v < 0 || v >= 1) continue;
+      if (layer.flipY) v = 1 - v;
+      const sy = Math.min(picture.height - 1, Math.floor(v * picture.height));
+      const my = mask ? Math.min(layer.mask.height - 1, Math.floor(v * layer.mask.height)) : 0;
+      for (let px = Math.max(0, Math.floor(x)); px < Math.min(width, Math.ceil(x + w)); px++) {
+        let u = (px + 0.5 - x) / w;
+        if (u < 0 || u >= 1) continue;
+        if (layer.flipX) u = 1 - u;
+        const sx = Math.min(picture.width - 1, Math.floor(u * picture.width));
+        const alpha = mask ? mask[my * layer.mask.width + Math.min(layer.mask.width - 1, Math.floor(u * layer.mask.width))] / 255 : 1;
+        if (alpha === 0) continue;
+        const from = (sy * picture.width + sx) * 4;
+        const to = (py * width + px) * 4;
+        for (let c = 0; c < 3; c++) page.data[to + c] = Math.round(picture.data[from + c] * alpha + page.data[to + c] * (1 - alpha));
+      }
+    }
+  }
+  return page;
+}
+
 // Checks that `pdf` (the file's bytes) is the PDF the positions were made from,
 // and that it holds the image of every page with a picture.
 // Returns { ok: true, images } with the images by SHA-256, or { ok: false, reason }.
 export function checkPdf(positions, pdf) {
   if (!positions) return { ok: false, reason: 'no stored picture positions' };
   if (sha256(pdf) !== positions.pdf.sha256) return { ok: false, reason: 'the PDF is not the one the stored picture positions were made from' };
-  const images = new Map(findJpegImages(pdf).map((image) => [image.sha256, image.bytes]));
-  const imageFor = new Map(positions.pages.map(({ page, image }) => [page, image]));
+  const images = new Map(findImages(pdf).map((image) => [image.sha256, image.bytes]));
+  const entryFor = new Map(positions.pages.map((entry) => [entry.page, entry]));
   const pages = [...new Set(positions.pictures.map((picture) => picture.page))];
-  const missing = pages.filter((page) => !images.has(imageFor.get(page)));
+  const missing = pages.filter((page) => {
+    const hashes = imagesOfPage(entryFor.get(page));
+    return !hashes || hashes.some((hash) => !images.has(hash));
+  });
   if (missing.length > 0) return { ok: false, reason: `the PDF has no stored image for page ${missing.join(', ')}` };
   return { ok: true, images };
 }
 
 // Cuts every picture on one page into `outDir`. `images` maps SHA-256 to JPEG
-// bytes, as findJpegImages finds them. Returns the number of pictures written,
+// bytes, as findImages finds them. Returns the number of pictures written,
 // or throws when the page image is missing.
 export function cutPage(positions, images, pageNumber, outDir) {
-  const hash = positions.pages.find((page) => page.page === pageNumber)?.image;
-  const bytes = images.get(hash);
-  if (!bytes) throw new Error(`The PDF has no stored image for page ${pageNumber}.`);
-  const page = jpeg.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 1024 });
-  page.data = Buffer.from(page.data.buffer, page.data.byteOffset, page.data.byteLength);
+  const entry = positions.pages.find((page) => page.page === pageNumber);
+  const hashes = imagesOfPage(entry);
+  if (!hashes || hashes.some((hash) => !images.has(hash))) throw new Error(`The PDF has no stored image for page ${pageNumber}.`);
+  const page = entry.image ? decodeJpeg(images.get(entry.image)) : drawLayers(entry, images);
   mkdirSync(outDir, { recursive: true });
   const pictures = positions.pictures.filter((picture) => picture.page === pageNumber);
   for (const picture of pictures) {

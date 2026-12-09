@@ -27,6 +27,7 @@ import { findFiles, findSetPdfs, findSourceStls, STORED_MEASUREMENTS } from './b
 import { parseFileName, setForCode, stlStats } from './catalog-lib.js';
 import { checkStlFolder, loadConfig } from './config.js';
 import { picturesFromPositions, POSITIONS_DIR, sha256 } from './pdf-pictures.js';
+import { pageLayers, readPdf } from './pdf-reader.js';
 import { convertBlocks } from './regrid-pool.js';
 import { METHOD_VERSION } from './regrid.js';
 import { ALTERNATE_SETS, SETS } from './sets.js';
@@ -34,12 +35,24 @@ import { ALTERNATE_SETS, SETS } from './sets.js';
 const toolsDir = dirname(fileURLToPath(import.meta.url));
 
 // The stored positions file for one set, from the Swift tool's positions.json.
+// A page with pictures but without a single JPEG image gets the layers it draws,
+// when pdf-reader.js can list them, so its pictures can be cut without rendering.
+// The page size in pixels is kept only for those pages, because only they need it.
 export function positionsFile(set, pdfPath, swiftPositions) {
   const pdf = readFileSync(pdfPath);
+  const withPictures = new Set(swiftPositions.pictures.map((picture) => picture.page));
+  let reader = null;
+  const pages = swiftPositions.pages.map(({ page, image, width, height }) => {
+    // The keys are in alphabetical order, as the Swift tool writes them.
+    if (image || !withPictures.has(page) || !width || !height) return { image, page };
+    reader ??= readPdf(pdf);
+    const layers = pageLayers(reader, page);
+    return layers ? { height, image, layers, page, width } : { image, page };
+  });
   return {
     set: set.code,
     pdf: { name: basename(pdfPath), bytes: pdf.length, sha256: sha256(pdf) },
-    pages: swiftPositions.pages,
+    pages,
     pictures: swiftPositions.pictures
   };
 }

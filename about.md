@@ -30,17 +30,21 @@ The Swift tool needs macOS. The rest of the tooling needs Node 22.12 or later.
 
 ### Pictures from the PDFs
 
-Each page of a set PDF is one JPEG image of a grid of models, with a caption under each model.
+Each page of a set PDF shows a grid of models, with a caption under each model.
+In most set PDFs, each page is one JPEG image.
+In some, such as Maxi Jungle, a page is drawn from a background JPEG and one JPEG per model with a grayscale mask for its transparency, and the captions are text.
 
 - `tools/extract-pdf-thumbs.swift` reads the captions with macOS Vision text recognition and crops the picture next to each caption.
 - With `--positions`, it also saves where it found each picture, as fractions of the page size, and the SHA-256 of each page's JPEG image.
 - `npm run stored-data` runs it on every set PDF and saves the result in `tools/stored/pictures/<set>.json`, with the SHA-256 of the PDF.
-- The library build hashes each set PDF. When the hash matches the stored file, `tools/pdf-pictures.js` copies each page's JPEG out of the PDF, decodes it with jpeg-js, and crops the pictures. This works on any system and needs no text recognition.
+- For a page without one JPEG image, `npm run stored-data` also saves the page's layers: each image it draws, where, and its mask. `tools/pdf-reader.js` reads them from the page's drawing commands. It cannot read pages whose objects are in an object stream, or pages that draw rotated images or forms; those pages keep needing text recognition.
+- The library build hashes each set PDF. When the hash matches the stored file, `tools/pdf-pictures.js` copies each page's JPEG out of the PDF, decodes it with jpeg-js, and crops the pictures. For a page with layers, it draws the layers on white, without the text, and crops that. This works on any system and needs no text recognition.
 - When the hash does not match, the build runs the Swift tool on macOS, or draws footprint boxes elsewhere.
 
 The stored files hold only positions and captions, no picture data.
 `tools/stored/measurements.json` holds only sizes, hashes and conversion results, no model data and no folder names.
 The pictures cut in Node match the Swift ones, but can be a few pixels larger, because the page JPEG has more pixels than the page the Swift tool renders.
+Pictures cut from layers can differ from the Swift ones by one pixel in size and slightly in color, because Node scales each layer by taking the nearest pixel.
 
 Without `--copy`, the `npm start` and `npm run dev` servers look up each library path in `files.json` and serve the file from the STL folder (`tools/library-files.js`).
 They serve a source file only when the map lists it and it is inside the STL folder.

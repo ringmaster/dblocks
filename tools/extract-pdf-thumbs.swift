@@ -17,8 +17,9 @@
 // With --positions, the tool also writes <out>/<SET>/positions.json, which
 // tools/write-picture-positions.js turns into a stored picture positions file
 // (see tools/pdf-pictures.js). It holds:
-//   pages     for each page, { page, image }: the SHA-256 of the page's JPEG
-//             image as stored in the PDF, or null when the page has no single JPEG image
+//   pages     for each page, { page, image, width, height }: the SHA-256 of the page's JPEG
+//             image as stored in the PDF, or null when the page has no single JPEG image,
+//             and the size in pixels of the rendered page that the positions were measured on
 //   pictures  the thumbs.json records, each with
 //             crop  [x, y, width, height] of the picture on the page
 //             hide  the text boxes covered with paper color: { box: [x, y, width, height], sample: [x, y] },
@@ -72,6 +73,8 @@ struct PositionRecord: Codable {
 struct PageImage: Codable {
     let page: Int
     let image: String?
+    let width: Int
+    let height: Int
 }
 
 struct Positions: Codable {
@@ -414,7 +417,7 @@ func extract(set: String, pdfPath: String, outDir: URL, writePositions: Bool) th
 
     for pageIndex in 0..<document.pageCount {
         guard let page = document.page(at: pageIndex), let image = renderPage(page) else { continue }
-        if writePositions { pageImages.append(PageImage(page: pageIndex + 1, image: pageImageHash(page))) }
+        if writePositions { pageImages.append(PageImage(page: pageIndex + 1, image: pageImageHash(page), width: image.width, height: image.height)) }
         let text = try readText(in: image)
         // Page 1 is the cover. Its title is the set name, not a section.
         if pageIndex > 0, let title = sectionTitle(of: text) {
