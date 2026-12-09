@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { cameraAxes, fitCamera, iou, maskBox, meshCenter, projectVertices, rasterize, shrinkMask } from './colorize-camera.js';
 import { assignFilaments, choosePalette, colorOuterSides, evenHiddenPlanes, outerSides, fillHidden, hexToRgb, labDistance, labHistogram, rgbToLab, sampleColors, seenHistogram, smoothLabels, vertexColors } from './colorize-color.js';
 import { closestPointOnTriangle, readStl, surfaceMatches, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
-import { paintColor, paintedThreeMf, plyFile, renderColored, sheet, zipFile } from './colorize-output.js';
-import { clusterMaterials, colorWithoutScheme, colorWithScheme, findFilament, keptFilaments, labToRgb, loadScheme, materialFilaments, rgbToHex } from './colorize-scheme.js';
+import { crc32, paintColor, paintedThreeMf, plyFile, zipFile } from './colorize-files.js';
+import { renderColored, sheet } from './colorize-output.js';
+import { clusterMaterials, colorWithoutScheme, colorWithScheme, findFilament, keptFilaments, labToRgb, materialFilaments, rgbToHex } from './colorize-scheme.js';
+import { loadScheme } from './colorize-model.js';
 import { dropSmallParts, paperMask, pictureLayer, pictureOnWhite, shrinkEdges } from './colorize-picture.js';
 
 // A binary STL from triangles given as [[x, y, z], [x, y, z], [x, y, z]].
@@ -119,7 +121,12 @@ describe('colorize-camera', () => {
     const truth = { yaw: (320 * Math.PI) / 180, pitch: (35 * Math.PI) / 180, roll: 0, scale: 4, cx: 100, cy: 90, k: 0 };
     const { ids } = rasterize(mesh, truth, 200, 180, meshCenter(mesh));
     const mask = Uint8Array.from(ids, (id) => (id >= 0 ? 1 : 0));
-    const { score } = fitCamera(mesh, mask, 200, 180);
+    const fractions = [];
+    const { score } = fitCamera(mesh, mask, 200, 180, { onProgress: (fraction) => fractions.push(fraction) });
+    // Progress rises from above 0 to 1 and never goes back.
+    expect(fractions[0]).toBeGreaterThan(0);
+    expect(fractions.at(-1)).toBeCloseTo(1);
+    expect(fractions.every((fraction, i) => i === 0 || fraction >= fractions[i - 1])).toBe(true);
     expect(score).toBeGreaterThan(0.97);
   });
 });
@@ -207,9 +214,15 @@ describe('colorize-output', () => {
     expect(() => paintColor(18)).toThrow();
   });
 
-  it('writes a zip whose entries inflate back to their data', () => {
+  it('computes the CRC-32 that zip files store', () => {
+    expect(crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926);
+    expect(crc32(new Uint8Array(0))).toBe(0);
+  });
+
+  it('writes a zip whose entries inflate back to their data', async () => {
     const data = Buffer.from('hello hello hello');
-    const zip = zipFile([{ name: 'a/b.txt', data }]);
+    const zip = Buffer.from(await zipFile([{ name: 'a/b.txt', data }]));
+    expect(zip.readUInt32LE(14)).toBe(crc32(data));
     expect(zip.readUInt32LE(0)).toBe(0x04034b50);
     const nameLength = zip.readUInt16LE(26);
     const size = zip.readUInt32LE(18);
@@ -218,11 +231,11 @@ describe('colorize-output', () => {
     expect(zip.readUInt32LE(zip.length - 22)).toBe(0x06054b50);
   });
 
-  it('writes a 3MF with each triangle painted and the filaments in the description', () => {
+  it('writes a 3MF with each triangle painted and the filaments in the description', async () => {
     const mesh = boxMesh();
     const labels = new Uint8Array(12).fill(0);
     labels[3] = 3;
-    const zip = paintedThreeMf(mesh, labels, [{ name: 'A', hex: '#111111' }, { name: 'B', hex: '#222222' }, { name: 'C', hex: '#333333' }, { name: 'D & E', hex: '#444444' }], 'Box <1>');
+    const zip = Buffer.from(await paintedThreeMf(mesh, labels, [{ name: 'A', hex: '#111111' }, { name: 'B', hex: '#222222' }, { name: 'C', hex: '#333333' }, { name: 'D & E', hex: '#444444' }], 'Box <1>'));
     const offsets = [];
     for (let i = 0; i < zip.length - 4; i++) if (zip.readUInt32LE(i) === 0x04034b50) offsets.push(i);
     const last = offsets.at(-1);
@@ -236,11 +249,19 @@ describe('colorize-output', () => {
 
   it('writes binary PLY files with vertex or face colors', () => {
     const mesh = boxMesh();
-    const withVertices = plyFile(mesh, { vertexColors: new Uint8Array(24) });
+    const withVertices = Buffer.from(plyFile(mesh, { vertexColors: new Uint8Array(24) }));
+    expect(plyFile(mesh, { vertexColors: new Uint8Array(24) })).toBeInstanceOf(Uint8Array);
     expect(withVertices.toString('latin1')).toContain('element vertex 8\nproperty float x\nproperty float y\nproperty float z\nproperty uchar red');
     const header = withVertices.indexOf('end_header\n') + 11;
     expect(withVertices.length - header).toBe(8 * 15 + 12 * 13);
-    const withFaces = plyFile(mesh, { faceColors: new Uint8Array(36) });
+    const withFaces = Buffer.from(plyFile(mesh, { faceColors: new Uint8Array(36) }));
+    // The first vertex, after the header, is the box's corner at the origin.
+    expect(withFaces.readFloatLE(withFaces.indexOf('end_header\n') + 11)).toBe(0);
+    // Turned to Y-up, a vertex at (1, 2, 3) is written as (1, 3, -2).
+    const point = { vertices: Float32Array.from([1, 2, 3, 0, 0, 0, 0, 0, 0]), indices: Uint32Array.from([0, 1, 2]) };
+    const turned = Buffer.from(plyFile(point, { faceColors: new Uint8Array(3), yUp: true }));
+    const start = turned.indexOf('end_header\n') + 11;
+    expect([0, 4, 8].map((step) => turned.readFloatLE(start + step))).toEqual([1, 3, -2]);
     expect(withFaces.toString('latin1')).toContain('property list uchar int vertex_indices\nproperty uchar red');
     expect(withFaces.length - (withFaces.indexOf('end_header\n') + 11)).toBe(8 * 12 + 12 * 16);
   });

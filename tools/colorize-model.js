@@ -2,25 +2,39 @@
 // for the commands). This module reads the model, finds its colors, and writes
 // the output files. colorize-scheme.js chooses its filaments.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import jpeg from 'jpeg-js';
 import { findFiles, findSetPdfs, findSourceStls } from './build-library.js';
 import { parseFileName } from './catalog-lib.js';
-import { fitCamera, meshCenter, rasterize } from './colorize-camera.js';
-import { colorOuterSides, evenHiddenPlanes, fillHidden, hexToRgb, outerSides, sampleColors, seenHistogram, vertexColors } from './colorize-color.js';
-import { readStl, surfaceMatches, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
-import { paintedThreeMf, plyFile, renderColored, sheet } from './colorize-output.js';
-import { paperMask, pictureLayer, pictureOnWhite, shrinkEdges } from './colorize-picture.js';
+import { meshCenter } from './colorize-camera.js';
+import { analyzeMesh, classicColoring } from './colorize-core.js';
+import { hexToRgb, vertexColors } from './colorize-color.js';
+import { readStl, triangleNormals } from './colorize-mesh.js';
+import { paintedThreeMf, plyFile } from './colorize-files.js';
+import { renderColored, sheet } from './colorize-output.js';
+import { paperMask, pictureLayer, pictureOnWhite } from './colorize-picture.js';
 import { cropPicture, findImages, loadPositions, shrink } from './pdf-pictures.js';
 import { convertToClassicGrid } from './regrid.js';
+import { withLab } from './colorize-scheme.js';
 import { SETS } from './sets.js';
 
-// How much lightness counts when matching colors, against hue and saturation.
-// The pictures are lit and shaded, so one material shows in many lightnesses;
-// a low weight keeps them together.
-export const LIGHTNESS_WEIGHT = 0.3;
+const toolsDir = new URL('.', import.meta.url).pathname;
+export const SCHEMES_DIR = join(toolsDir, 'colorize-schemes');
+
+// The filaments of colorize-filaments.json, each with its CIELAB color.
+export function loadPalette() {
+  return withLab(JSON.parse(readFileSync(join(toolsDir, 'colorize-filaments.json'), 'utf8')).filaments);
+}
+
+// Reads a set's scheme file (see colorize-scheme.js), or returns null when there is none.
+export function loadScheme(set, dir = SCHEMES_DIR) {
+  const path = join(dir, `${set.slug}.json`);
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
+}
+
+export { LIGHTNESS_WEIGHT } from './colorize-core.js';
 
 function decodeJpeg(bytes) {
   const image = jpeg.decode(bytes, { useTArray: true, maxMemoryUsageInMB: 1024 });
@@ -81,34 +95,13 @@ export function loadInputs(setCode, number, source, images = null) {
   return { set, stl, picture, mask: paperMask(picture), caption: record.caption };
 }
 
-// Finds the camera and the colors of one model.
-// 1. Finds the camera by matching the model's outline to the mask (colorize-camera.js).
-// 2. Gives each triangle the camera sees the color under it in the picture.
-// 3. Gives hidden triangles on the outer sides and bottom the color of the seen
-//    outer sides, since a block's base and wall backs are one material, and other
-//    hidden triangles the color of the nearest seen one.
+// Finds the camera and the colors of one model (analyzeMesh in colorize-core.js).
 // Returns everything the output and the filament choice need.
-export function analyzeModel({ setCode, number, source, images = null, log = () => {} }) {
+export function analyzeModel({ setCode, number, source, images = null, log = () => {}, onProgress = () => {} }) {
   const { set, stl, picture, mask, caption } = loadInputs(setCode, number, source, images);
   const stlBuffer = readFileSync(stl);
   const mesh = readStl(stlBuffer);
-  const outline = Uint8Array.from(mask, (a) => (a > 128 ? 1 : 0));
-  const { camera, score, center } = fitCamera(mesh, outline, picture.width, picture.height, { log });
-  const { normals, areas } = triangleNormals(mesh);
-  const neighbors = triangleNeighbors(mesh);
-  const raster = rasterize(mesh, camera, picture.width, picture.height, center);
-  const { colors, seen } = sampleColors(mesh, camera, center, raster, picture, shrinkEdges(mask, picture.width, picture.height, 2), normals);
-  const inPicture = Uint8Array.from(seen);
-  const totalArea = areas.reduce((sum, area) => sum + area, 0);
-  const seenSurface = areas.reduce((sum, area, t) => sum + (seen[t] ? area : 0), 0) / totalArea;
-  const outerColor = colorOuterSides(colors, seen, outerSides(mesh, normals), areas) ?? [128, 128, 128];
-  fillHidden(colors, seen, neighbors);
-  evenHiddenPlanes(colors, seen, neighbors, normals, areas);
-  return {
-    set, code: `${setCode}-${number}`, caption, stl, stlBuffer, picture, mask, mesh, camera, center, score,
-    normals, areas, neighbors, colors, inPicture, seenSurface, outerColor,
-    bins: seenHistogram(colors, inPicture, areas)
-  };
+  return { set, code: `${setCode}-${number}`, caption, stl, stlBuffer, picture, mask, mesh, ...analyzeMesh(mesh, picture, mask, { log, onProgress }) };
 }
 
 // The classic grid version of an XL block with the block's colors: each triangle
@@ -121,29 +114,11 @@ export async function classicVersion(analysis, labels, cutLabel, log = () => {})
     log(`no classic grid version: ${converted.reason}`);
     return null;
   }
-  const { mesh, colors, outerColor } = analysis;
   const classic = readStl(converted.buffer);
-  // convertToClassicGrid moves the block's bottom to z = 0.
-  let bottom = Infinity;
-  for (let i = 2; i < mesh.vertices.length; i += 3) bottom = Math.min(bottom, mesh.vertices[i]);
-  const matches = surfaceMatches(mesh, classic, { offset: [0, 0, bottom] });
-  const count = classic.indices.length / 3;
-  const classicColors = new Float32Array(count * 3);
-  const classicLabels = new Uint8Array(count);
-  let cut = 0;
-  for (let t = 0; t < count; t++) {
-    const match = matches[t];
-    if (match >= 0) {
-      classicColors.set(colors.subarray(match * 3, match * 3 + 3), t * 3);
-      classicLabels[t] = labels[match];
-    } else {
-      classicColors.set(outerColor, t * 3);
-      classicLabels[t] = cutLabel;
-      cut++;
-    }
-  }
+  const { colors, labels: classicLabels, cut } = classicColoring(analysis.mesh, analysis.colors, labels, analysis.outerColor, cutLabel, classic);
+  const count = classicLabels.length;
   log(`classic grid version: ${count} triangles, ${cut} on the cut channels`);
-  return { mesh: classic, colors: classicColors, labels: classicLabels, ...triangleNormals(classic) };
+  return { mesh: classic, colors, labels: classicLabels, ...triangleNormals(classic) };
 }
 
 // The filament color of each triangle, from its label and the filaments [{ hex }].
@@ -183,7 +158,7 @@ export async function writeModel(analysis, coloring, out, log = () => {}) {
   for (const version of versions) {
     writeFileSync(join(out, `${version.prefix} full color.ply`), plyFile(version.mesh, { vertexColors: vertexColors(version.mesh, version.colors, version.areas) }));
     writeFileSync(join(out, `${version.prefix} filaments.ply`), plyFile(version.mesh, { faceColors: Uint8Array.from(filamentColors(version.labels, filaments)) }));
-    writeFileSync(join(out, `${version.prefix} filaments.3mf`), paintedThreeMf(version.mesh, version.labels, named, `${version.prefix} ${caption}`));
+    writeFileSync(join(out, `${version.prefix} filaments.3mf`), await paintedThreeMf(version.mesh, version.labels, named, `${version.prefix} ${caption}`));
   }
 
   // Previews at most 540 pixels on the longest side.

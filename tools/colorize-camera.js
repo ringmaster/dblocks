@@ -160,7 +160,7 @@ function scaled(camera, factor) {
 
 // Changes one camera value at a time while the outline matches the mask better,
 // halving the steps when no change helps. Returns { camera, score }.
-function refine(mesh, center, camera, target, steps, rounds) {
+function refine(mesh, center, camera, target, steps, rounds, onRound = () => {}) {
   const score = (candidate) => iou(rasterize(mesh, candidate, target.width, target.height, center).ids, target.mask);
   let best = { camera, score: score(camera) };
   let step = { ...steps };
@@ -178,6 +178,7 @@ function refine(mesh, center, camera, target, steps, rounds) {
       }
     }
     if (!improved) for (const key of Object.keys(step)) step[key] /= 2;
+    onRound((round + 1) / rounds);
   }
   return best;
 }
@@ -189,7 +190,9 @@ function refine(mesh, center, camera, target, steps, rounds) {
 // 2. Refines the best few with whole triangles on a medium copy.
 // 3. Refines the best one on the full mask.
 // Returns { camera, score } with score the intersection over union.
-export function fitCamera(mesh, mask, width, height, { log = () => {} } = {}) {
+// Calls onProgress(fraction) as it goes; the shares of the steps are measured.
+export function fitCamera(mesh, mask, width, height, { log = () => {}, onProgress = () => {} } = {}) {
+  const SHARES = { coarse: 0.3, medium: 0.56, full: 0.14 };
   const center = meshCenter(mesh);
   const degree = Math.PI / 180;
   const small = shrinkMask(mask, width, height, Math.max(1, Math.round(Math.max(width, height) / 160)));
@@ -200,6 +203,7 @@ export function fitCamera(mesh, mask, width, height, { log = () => {} } = {}) {
       const camera = cameraForBox(mesh, center, yaw * degree, pitch * degree, smallBox);
       coarse.push({ camera, score: iou(splat(mesh, camera, small.width, small.height, center), small.mask) });
     }
+    onProgress((SHARES.coarse * (yaw + 5)) / 360);
   }
   coarse.sort((a, b) => b.score - a.score);
   log(`coarse best: ${coarse.slice(0, 3).map(({ camera, score }) => `yaw ${Math.round(camera.yaw / degree)} pitch ${Math.round(camera.pitch / degree)} iou ${score.toFixed(3)}`).join('; ')}`);
@@ -209,13 +213,14 @@ export function fitCamera(mesh, mask, width, height, { log = () => {} } = {}) {
   const mediumFactor = medium.width / small.width;
   const steps = { yaw: 2 * degree, pitch: 2 * degree, roll: 1 * degree, scale: 0.02, cx: 2, cy: 2, k: 0.0005 };
   let best = null;
-  for (const candidate of coarse.slice(0, 4)) {
+  const candidates = coarse.slice(0, 4);
+  for (const [index, candidate] of candidates.entries()) {
     const start = scaled(candidate.camera, mediumFactor);
-    const result = refine(mesh, center, start, medium, { ...steps, scale: start.scale * 0.02 }, 12);
+    const result = refine(mesh, center, start, medium, { ...steps, scale: start.scale * 0.02 }, 12, (done) => onProgress(SHARES.coarse + (SHARES.medium * (index + done)) / candidates.length));
     log(`refined: yaw ${(result.camera.yaw / degree).toFixed(1)} pitch ${(result.camera.pitch / degree).toFixed(1)} iou ${result.score.toFixed(3)}`);
     if (!best || result.score > best.score) best = result;
   }
   const full = scaled(best.camera, width / medium.width);
-  const result = refine(mesh, center, full, { mask, width, height }, { ...steps, yaw: 0.5 * degree, pitch: 0.5 * degree, roll: 0.25 * degree, scale: full.scale * 0.005, cx: 1, cy: 1, k: 0.0002 }, 8);
+  const result = refine(mesh, center, full, { mask, width, height }, { ...steps, yaw: 0.5 * degree, pitch: 0.5 * degree, roll: 0.25 * degree, scale: full.scale * 0.005, cx: 1, cy: 1, k: 0.0002 }, 8, (done) => onProgress(SHARES.coarse + SHARES.medium + SHARES.full * done));
   return { ...result, center };
 }

@@ -16,7 +16,7 @@ export function pictureLayer(page, crop) {
 
 // The picture on white, using its mask.
 export function pictureOnWhite(picture, mask) {
-  const data = Buffer.alloc(picture.width * picture.height * 4, 255);
+  const data = new Uint8Array(picture.width * picture.height * 4).fill(255);
   for (let pixel = 0; pixel < mask.length; pixel++) {
     const a = mask[pixel] / 255;
     for (let c = 0; c < 3; c++) data[pixel * 4 + c] = Math.round(picture.data[pixel * 4 + c] * a + 255 * (1 - a));

@@ -5,20 +5,21 @@
 // STL files repeat each vertex in every triangle that uses it; readStl joins
 // vertices with the same position, so that neighboring triangles share them.
 
-// Reads a binary STL file into a mesh with shared vertices.
-export function readStl(buffer) {
-  if (buffer.length < 84) throw new Error('The STL file is too short.');
-  const count = buffer.readUInt32LE(80);
-  if (buffer.length < 84 + count * 50) throw new Error('The STL file is not a binary STL, or is cut short.');
+// Reads a binary STL file (a Uint8Array, such as a Node Buffer) into a mesh with shared vertices.
+export function readStl(bytes) {
+  if (bytes.length < 84) throw new Error('The STL file is too short.');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const count = view.getUint32(80, true);
+  if (bytes.length < 84 + count * 50) throw new Error('The STL file is not a binary STL, or is cut short.');
   const indexOf = new Map();
   const vertices = [];
   const indices = new Uint32Array(count * 3);
   for (let triangle = 0; triangle < count; triangle++) {
     for (let corner = 0; corner < 3; corner++) {
       const offset = 84 + triangle * 50 + 12 + corner * 12;
-      const x = buffer.readFloatLE(offset);
-      const y = buffer.readFloatLE(offset + 4);
-      const z = buffer.readFloatLE(offset + 8);
+      const x = view.getFloat32(offset, true);
+      const y = view.getFloat32(offset + 4, true);
+      const z = view.getFloat32(offset + 8, true);
       const key = `${x},${y},${z}`;
       let index = indexOf.get(key);
       if (index === undefined) {
@@ -110,7 +111,8 @@ export function closestPointOnTriangle(p, a, b, c) {
 // The classic grid version of an XL block keeps the block's surfaces and adds
 // the faces of the channels it cuts; those new faces get -1.
 // `offset` is added to the positions of `to` first, to line the two meshes up.
-export function surfaceMatches(from, to, { maxDistance = 0.05, cell = 2, offset = [0, 0, 0] } = {}) {
+// Calls onProgress(fraction) as it goes.
+export function surfaceMatches(from, to, { maxDistance = 0.05, cell = 2, offset = [0, 0, 0], onProgress = () => {} } = {}) {
   const v = from.vertices;
   const cells = new Map();
   const key = (x, y, z) => `${x},${y},${z}`;
@@ -129,8 +131,11 @@ export function surfaceMatches(from, to, { maxDistance = 0.05, cell = 2, offset 
       }
     }
   }
+  // Filing the triangles of `from` takes about a third of the time.
+  onProgress(0.3);
   const matches = new Int32Array(to.indices.length / 3).fill(-1);
   for (let t = 0; t < matches.length; t++) {
+    if (t % 8192 === 0) onProgress(0.3 + (0.7 * t) / matches.length);
     const corners = [0, 1, 2].map((corner) => point(to.vertices, to.indices[t * 3 + corner] * 3, offset));
     const middle = [0, 1, 2].map((axis) => (corners[0][axis] + corners[1][axis] + corners[2][axis]) / 3);
     const candidates = cells.get(key(...middle.map((value) => Math.floor(value / cell)))) ?? [];
@@ -145,5 +150,6 @@ export function surfaceMatches(from, to, { maxDistance = 0.05, cell = 2, offset 
       }
     }
   }
+  onProgress(1);
   return matches;
 }

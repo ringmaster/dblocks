@@ -31,8 +31,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism, homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Worker } from 'node:worker_threads';
-import { analyzeModel, LIGHTNESS_WEIGHT, modelNumbers, setFor, writeModel } from './colorize-model.js';
-import { clusterMaterials, colorWithoutScheme, colorWithScheme, loadPalette, loadScheme, materialFilaments, SCHEMES_DIR } from './colorize-scheme.js';
+import { analyzeModel, LIGHTNESS_WEIGHT, loadPalette, loadScheme, modelNumbers, SCHEMES_DIR, setFor, writeModel } from './colorize-model.js';
+import { clusterMaterials, colorWithoutScheme, colorWithScheme, materialFilaments } from './colorize-scheme.js';
 import { loadConfig } from './config.js';
 
 // Models whose outline matches their picture less than this are left out of a scheme.

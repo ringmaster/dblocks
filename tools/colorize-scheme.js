@@ -7,6 +7,8 @@
 // set's scheme file can name another one, for a material whose nearest filament
 // looks wrong, such as water that is nearest to a grass green.
 //
+// This module uses no Node modules, so the catalog page uses it too.
+//
 // The scheme file is tools/colorize-schemes/<set slug>.json:
 //   set        the set code
 //   rules      [{ near, filament, note }]: the material nearest the color `near`
@@ -18,16 +20,11 @@
 //              whether a rule chose its filament
 //   models     [{ code, fit }] the models used, and skipped [{ code, reason }]
 
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { assignFilaments, choosePalette, hexToRgb, labDistance, rgbToLab, smoothLabels } from './colorize-color.js';
 
-const toolsDir = new URL('.', import.meta.url).pathname;
-export const SCHEMES_DIR = join(toolsDir, 'colorize-schemes');
-
-// The filaments of colorize-filaments.json, each with its CIELAB color.
-export function loadPalette() {
-  return JSON.parse(readFileSync(join(toolsDir, 'colorize-filaments.json'), 'utf8')).filaments.map((filament) => ({ ...filament, lab: rgbToLab(hexToRgb(filament.hex)) }));
+// The filaments [{ hex, ... }] each with its CIELAB color as `lab`.
+export function withLab(filaments) {
+  return filaments.map((filament) => ({ ...filament, lab: rgbToLab(hexToRgb(filament.hex)) }));
 }
 
 // The filament with this name: "<line> <name>", such as "PLA Basic Turquoise", or the name alone.
@@ -116,12 +113,6 @@ export function materialFilaments(materials, rules, palette, lightness) {
     }
   }
   return result;
-}
-
-// Reads a set's scheme file, or returns null when there is none.
-export function loadScheme(set, dir = SCHEMES_DIR) {
-  const path = join(dir, `${set.slug}.json`);
-  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
 }
 
 // Chooses at most `count` of the `candidates` (filament names) for one model:

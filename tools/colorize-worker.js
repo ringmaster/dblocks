@@ -15,8 +15,8 @@ import { join } from 'node:path';
 import { parentPort, workerData } from 'node:worker_threads';
 import jpeg from 'jpeg-js';
 import { triangleNeighbors, readStl, triangleNormals } from './colorize-mesh.js';
-import { analyzeModel, LIGHTNESS_WEIGHT, stlPath, thumbnail } from './colorize-model.js';
-import { colorWithScheme, filamentName, loadPalette } from './colorize-scheme.js';
+import { analyzeModel, LIGHTNESS_WEIGHT, loadPalette, stlPath, thumbnail } from './colorize-model.js';
+import { colorWithScheme, filamentName } from './colorize-scheme.js';
 
 function analyze({ setCode, number, source, cacheDir }) {
   const analysis = analyzeModel({ setCode, number, source });
