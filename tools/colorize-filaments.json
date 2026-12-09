@@ -1,0 +1,391 @@
+{
+ "source": "https://github.com/bambulab/BambuStudio/blob/master/resources/profiles/BBL/filament/filaments_color_codes.json",
+ "note": "Single-color Bambu Lab PLA Basic and PLA Matte filaments, with the hex colors Bambu Studio shows for them.",
+ "filaments": [
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Orange",
+   "code": "10300",
+   "hex": "#FF6A13"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Pumpkin Orange",
+   "code": "10301",
+   "hex": "#FF9016"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Blue Gray",
+   "code": "10602",
+   "hex": "#5B6579"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Cobalt Blue",
+   "code": "10604",
+   "hex": "#0056B8"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Turquoise",
+   "code": "10605",
+   "hex": "#00B1B7"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Cyan",
+   "code": "10603",
+   "hex": "#0086D6"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Blue",
+   "code": "10601",
+   "hex": "#0A2989"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Gray",
+   "code": "10103",
+   "hex": "#8E9089"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Silver",
+   "code": "10102",
+   "hex": "#A6A9AA"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Light Gray",
+   "code": "10104",
+   "hex": "#D1D3D5"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Dark Gray",
+   "code": "10105",
+   "hex": "#545454"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Mistletoe Green",
+   "code": "10502",
+   "hex": "#3F8E43"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Bright Green",
+   "code": "10503",
+   "hex": "#BECF00"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Bambu Green",
+   "code": "10501",
+   "hex": "#00AE42"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Black",
+   "code": "10101",
+   "hex": "#000000"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Brown",
+   "code": "10800",
+   "hex": "#9D432C"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Cocoa Brown",
+   "code": "10802",
+   "hex": "#6F5034"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Beige",
+   "code": "10201",
+   "hex": "#F7E6DE"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Pink",
+   "code": "10203",
+   "hex": "#F55A74"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Indigo Purple",
+   "code": "10701",
+   "hex": "#482960"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Purple",
+   "code": "10700",
+   "hex": "#5E43B7"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Magenta",
+   "code": "10202",
+   "hex": "#EC008C"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Red",
+   "code": "10200",
+   "hex": "#C12E1F"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Maroon Red",
+   "code": "10205",
+   "hex": "#9D2235"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Hot Pink",
+   "code": "10204",
+   "hex": "#F5547C"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Jade White",
+   "code": "10100",
+   "hex": "#FFFFFF"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Yellow",
+   "code": "10400",
+   "hex": "#F4EE2A"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Sunflower Yellow",
+   "code": "10402",
+   "hex": "#FEC600"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Bronze",
+   "code": "10801",
+   "hex": "#847D48"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Basic",
+   "name": "Gold",
+   "code": "10401",
+   "hex": "#E4BD68"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Mandarin Orange",
+   "code": "11300",
+   "hex": "#F99963"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Sky Blue",
+   "code": "11603",
+   "hex": "#56B7E6"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Marine Blue",
+   "code": "11600",
+   "hex": "#0078BF"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Ice Blue",
+   "code": "11601",
+   "hex": "#A3D8E1"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Dark Blue",
+   "code": "11602",
+   "hex": "#042F56"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Nardo Gray",
+   "code": "11104",
+   "hex": "#757575"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Ash Gray",
+   "code": "11102",
+   "hex": "#9B9EA0"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Apple Green",
+   "code": "11502",
+   "hex": "#C2E189"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Grass Green",
+   "code": "11500",
+   "hex": "#61C680"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Dark Green",
+   "code": "11501",
+   "hex": "#68724D"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Charcoal",
+   "code": "11101",
+   "hex": "#000000"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Dark Chocolate",
+   "code": "11802",
+   "hex": "#4D3324"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Latte Brown",
+   "code": "11800",
+   "hex": "#D3B7A7"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Dark Brown",
+   "code": "11801",
+   "hex": "#7D6556"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Caramel",
+   "code": "11803",
+   "hex": "#AE835B"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Sakura Pink",
+   "code": "11201",
+   "hex": "#E8AFCF"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Lilac Purple",
+   "code": "11700",
+   "hex": "#AE96D4"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Scarlet Red",
+   "code": "11200",
+   "hex": "#DE4343"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Terracotta",
+   "code": "11203",
+   "hex": "#B15533"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Plum",
+   "code": "11204",
+   "hex": "#950051"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Dark Red",
+   "code": "11202",
+   "hex": "#BB3D43"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Ivory White",
+   "code": "11100",
+   "hex": "#FFFFFF"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Bone White",
+   "code": "11103",
+   "hex": "#CBC6B8"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Lemon Yellow",
+   "code": "11400",
+   "hex": "#F7D959"
+  },
+  {
+   "brand": "Bambu Lab",
+   "line": "PLA Matte",
+   "name": "Desert Tan",
+   "code": "11401",
+   "hex": "#E8DBB7"
+  }
+ ]
+}
