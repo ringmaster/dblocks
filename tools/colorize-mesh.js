@@ -78,3 +78,72 @@ export function triangleNeighbors(mesh) {
   }
   return neighbors;
 }
+
+// The point on triangle a, b, c nearest to p, from Ericson, "Real-Time
+// Collision Detection", section 5.1.5. Points are [x, y, z].
+export function closestPointOnTriangle(p, a, b, c) {
+  const sub = (u, w) => [u[0] - w[0], u[1] - w[1], u[2] - w[2]];
+  const dot = (u, w) => u[0] * w[0] + u[1] * w[1] + u[2] * w[2];
+  const along = (from, u, s) => [from[0] + u[0] * s, from[1] + u[1] * s, from[2] + u[2] * s];
+  const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a);
+  const d1 = dot(ab, ap), d2 = dot(ac, ap);
+  if (d1 <= 0 && d2 <= 0) return a;
+  const bp = sub(p, b);
+  const d3 = dot(ab, bp), d4 = dot(ac, bp);
+  if (d3 >= 0 && d4 <= d3) return b;
+  const vc = d1 * d4 - d3 * d2;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) return along(a, ab, d1 / (d1 - d3));
+  const cp = sub(p, c);
+  const d5 = dot(ab, cp), d6 = dot(ac, cp);
+  if (d6 >= 0 && d5 <= d6) return c;
+  const vb = d5 * d2 - d1 * d6;
+  if (vb <= 0 && d2 >= 0 && d6 <= 0) return along(a, ac, d2 / (d2 - d6));
+  const va = d3 * d6 - d5 * d4;
+  if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) return along(b, sub(c, b), (d4 - d3) / (d4 - d3 + (d5 - d6)));
+  const denominator = 1 / (va + vb + vc);
+  const v = vb * denominator, w = vc * denominator;
+  return [a[0] + ab[0] * v + ac[0] * w, a[1] + ab[1] * v + ac[1] * w, a[2] + ab[2] * v + ac[2] * w];
+}
+
+// For each triangle of `to`, the triangle of `from` whose surface holds the
+// middle of it, or -1 when no surface of `from` is within `maxDistance` mm.
+// The classic grid version of an XL block keeps the block's surfaces and adds
+// the faces of the channels it cuts; those new faces get -1.
+// `offset` is added to the positions of `to` first, to line the two meshes up.
+export function surfaceMatches(from, to, { maxDistance = 0.05, cell = 2, offset = [0, 0, 0] } = {}) {
+  const v = from.vertices;
+  const cells = new Map();
+  const key = (x, y, z) => `${x},${y},${z}`;
+  const point = (vertices, i, shift = [0, 0, 0]) => [vertices[i] + shift[0], vertices[i + 1] + shift[1], vertices[i + 2] + shift[2]];
+  for (let t = 0; t < from.indices.length / 3; t++) {
+    const corners = [0, 1, 2].map((corner) => point(v, from.indices[t * 3 + corner] * 3));
+    const low = [0, 1, 2].map((axis) => Math.floor((Math.min(...corners.map((p) => p[axis])) - maxDistance) / cell));
+    const high = [0, 1, 2].map((axis) => Math.floor((Math.max(...corners.map((p) => p[axis])) + maxDistance) / cell));
+    for (let x = low[0]; x <= high[0]; x++) {
+      for (let y = low[1]; y <= high[1]; y++) {
+        for (let z = low[2]; z <= high[2]; z++) {
+          const k = key(x, y, z);
+          if (!cells.has(k)) cells.set(k, []);
+          cells.get(k).push(t);
+        }
+      }
+    }
+  }
+  const matches = new Int32Array(to.indices.length / 3).fill(-1);
+  for (let t = 0; t < matches.length; t++) {
+    const corners = [0, 1, 2].map((corner) => point(to.vertices, to.indices[t * 3 + corner] * 3, offset));
+    const middle = [0, 1, 2].map((axis) => (corners[0][axis] + corners[1][axis] + corners[2][axis]) / 3);
+    const candidates = cells.get(key(...middle.map((value) => Math.floor(value / cell)))) ?? [];
+    let best = maxDistance;
+    for (const candidate of candidates) {
+      const [a, b, c] = [0, 1, 2].map((corner) => point(v, from.indices[candidate * 3 + corner] * 3));
+      const q = closestPointOnTriangle(middle, a, b, c);
+      const distance = Math.hypot(q[0] - middle[0], q[1] - middle[1], q[2] - middle[2]);
+      if (distance <= best) {
+        best = distance;
+        matches[t] = candidate;
+      }
+    }
+  }
+  return matches;
+}

@@ -256,3 +256,55 @@ export function seenHistogram(colors, seen, areas, { minLightness = 20, size = 4
   const weights = Float32Array.from(areas, (area, t) => (seen[t] && rgbToLab([colors[t * 3], colors[t * 3 + 1], colors[t * 3 + 2]])[0] >= minLightness ? area : 0));
   return labHistogram(colors, weights, size);
 }
+
+// Marks the triangles on the outside of the model's bounding box: those that lie
+// within `tolerance` mm of one of its four sides or its bottom and face outward.
+// On a block these are the sides of the base, the backs of the walls and the
+// underside, which are all one material.
+export function outerSides(mesh, normals, { tolerance = 0.5, facing = 0.9 } = {}) {
+  const v = mesh.vertices;
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < v.length; i += 3) {
+    for (let axis = 0; axis < 3; axis++) {
+      min[axis] = Math.min(min[axis], v[i + axis]);
+      max[axis] = Math.max(max[axis], v[i + axis]);
+    }
+  }
+  const count = mesh.indices.length / 3;
+  const outer = new Uint8Array(count);
+  const planes = [[0, min[0], -1], [0, max[0], 1], [1, min[1], -1], [1, max[1], 1], [2, min[2], -1]];
+  for (let t = 0; t < count; t++) {
+    const corners = [0, 1, 2].map((corner) => mesh.indices[t * 3 + corner] * 3);
+    for (const [axis, at, sign] of planes) {
+      if (normals[t * 3 + axis] * sign < facing) continue;
+      if (corners.every((i) => Math.abs(v[i + axis] - at) <= tolerance)) {
+        outer[t] = 1;
+        break;
+      }
+    }
+  }
+  return outer;
+}
+
+// Gives the hidden outer-side triangles the area-weighted average color of the
+// seen ones, and marks them as seen, so that filling spreads from them too.
+// Returns that color, or null when the picture shows no outer side.
+export function colorOuterSides(colors, seen, outer, areas) {
+  const sum = [0, 0, 0];
+  let weight = 0;
+  for (let t = 0; t < seen.length; t++) {
+    if (!outer[t] || !seen[t]) continue;
+    for (let c = 0; c < 3; c++) sum[c] += colors[t * 3 + c] * areas[t];
+    weight += areas[t];
+  }
+  if (weight === 0) return null;
+  const color = sum.map((value) => value / weight);
+  for (let t = 0; t < seen.length; t++) {
+    if (outer[t] && !seen[t]) {
+      colors.set(color, t * 3);
+      seen[t] = 1;
+    }
+  }
+  return color;
+}

@@ -1,10 +1,10 @@
 import { inflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { cameraAxes, fitCamera, iou, maskBox, meshCenter, projectVertices, rasterize, shrinkMask } from './colorize-camera.js';
-import { assignFilaments, choosePalette, evenHiddenPlanes, fillHidden, hexToRgb, labDistance, labHistogram, rgbToLab, sampleColors, seenHistogram, smoothLabels, vertexColors } from './colorize-color.js';
-import { readStl, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
+import { assignFilaments, choosePalette, colorOuterSides, evenHiddenPlanes, outerSides, fillHidden, hexToRgb, labDistance, labHistogram, rgbToLab, sampleColors, seenHistogram, smoothLabels, vertexColors } from './colorize-color.js';
+import { closestPointOnTriangle, readStl, surfaceMatches, triangleNeighbors, triangleNormals } from './colorize-mesh.js';
 import { paintColor, paintedThreeMf, plyFile, renderColored, sheet, zipFile } from './colorize-output.js';
-import { pictureLayer } from './colorize.js';
+import { dropSmallParts, paperMask, pictureLayer, pictureOnWhite, shrinkEdges } from './colorize-picture.js';
 
 // A binary STL from triangles given as [[x, y, z], [x, y, z], [x, y, z]].
 function stl(triangles) {
@@ -262,5 +262,85 @@ describe('pictureLayer', () => {
     expect(pictureLayer(page, [0.55, 0.6, 0.3, 0.3]).image).toBe('b');
     expect(pictureLayer(page, [0.45, 0.45, 0.1, 0.1]).image).toBe('a');
     expect(pictureLayer({ image: 'x' }, [0, 0, 1, 1])).toBeNull();
+  });
+});
+
+describe('outer sides', () => {
+  it('marks the faces on the sides and bottom of the bounding box, not the top', () => {
+    const mesh = boxMesh();
+    const { normals } = triangleNormals(mesh);
+    const outer = outerSides(mesh, normals);
+    // Triangles 2 and 3 are the top.
+    expect([...outer]).toEqual([1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]);
+  });
+
+  it('gives hidden outer faces the average color of the seen ones, by area', () => {
+    const colors = Float32Array.from([100, 0, 0, 0, 0, 100, 0, 0, 0, 7, 7, 7]);
+    const seen = Uint8Array.from([1, 1, 0, 0]);
+    const color = colorOuterSides(colors, seen, Uint8Array.from([1, 1, 1, 0]), Float32Array.from([3, 1, 1, 1]));
+    expect(color).toEqual([75, 0, 25]);
+    expect([...colors.subarray(6, 12)]).toEqual([75, 0, 25, 7, 7, 7]);
+    expect([...seen]).toEqual([1, 1, 1, 0]);
+    expect(colorOuterSides(colors, Uint8Array.from([0, 0, 0, 1]), Uint8Array.from([1, 0, 0, 0]), Float32Array.from([1, 1, 1, 1]))).toBeNull();
+  });
+});
+
+describe('surface matching', () => {
+  it('finds the nearest point on a triangle in each region', () => {
+    const [a, b, c] = [[0, 0, 0], [10, 0, 0], [0, 10, 0]];
+    expect(closestPointOnTriangle([2, 2, 5], a, b, c)).toEqual([2, 2, 0]);
+    expect(closestPointOnTriangle([-3, -3, 0], a, b, c)).toEqual(a);
+    expect(closestPointOnTriangle([13, -1, 0], a, b, c)).toEqual(b);
+    expect(closestPointOnTriangle([-1, 13, 0], a, b, c)).toEqual(c);
+    expect(closestPointOnTriangle([5, -2, 0], a, b, c)).toEqual([5, 0, 0]);
+    expect(closestPointOnTriangle([-2, 5, 0], a, b, c)).toEqual([0, 5, 0]);
+    expect(closestPointOnTriangle([8, 8, 0], a, b, c)).toEqual([5, 5, 0]);
+  });
+
+  it('matches triangles on the same surface, after the offset, and gives -1 to new faces', () => {
+    const from = boxMesh();
+    // The same box moved down by 2, plus a triangle in the middle that is not on its surface.
+    const to = readStl(stl([[[1, 1, -2], [9, 1, -2], [9, 9, -2]], [[1, 1, 8], [9, 1, 8], [9, 9, 8]], [[5, 5, 3], [6, 5, 3], [5, 6, 3]]]));
+    const matches = surfaceMatches(from, to, { offset: [0, 0, 2] });
+    const { normals } = triangleNormals(from);
+    expect(normals[matches[0] * 3 + 2]).toBeCloseTo(-1);
+    expect(normals[matches[1] * 3 + 2]).toBeCloseTo(1);
+    expect(matches[2]).toBe(-1);
+  });
+});
+
+describe('colorize-picture', () => {
+  // A 20 x 20 picture of light paper with a dark square at (5..14, 5..14), a paper-colored
+  // highlight inside it, and a dark speck at (1, 1).
+  function photo() {
+    const data = Buffer.alloc(20 * 20 * 4);
+    for (let i = 0; i < 400; i++) data.set([236, 232, 223, 255], i * 4);
+    for (let y = 5; y < 15; y++) for (let x = 5; x < 15; x++) data.set([60, 60, 65], (y * 20 + x) * 4);
+    data.set([236, 232, 223], (9 * 20 + 9) * 4);
+    data.set([30, 30, 30], (1 * 20 + 1) * 4);
+    return { width: 20, height: 20, data };
+  }
+
+  it('masks everything that is not paper connected to the border, without small specks', () => {
+    const mask = paperMask(photo(), { minPart: 0.01 });
+    expect(mask[0]).toBe(0);
+    expect(mask[5 * 20 + 5]).toBe(255);
+    expect(mask[9 * 20 + 9]).toBe(255); // the highlight inside the model
+    expect(mask[1 * 20 + 1]).toBe(0); // the speck
+    expect(mask.reduce((sum, value) => sum + (value ? 1 : 0), 0)).toBe(100);
+  });
+
+  it('drops small parts and shrinks edges', () => {
+    const mask = Uint8Array.from([255, 0, 0, 0, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255]);
+    expect([...dropSmallParts(Uint8Array.from(mask), 4, 4, 2)]).toEqual([0, 0, 0, 0, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255]);
+    const shrunk = shrinkEdges(mask, 4, 4, 1);
+    expect(shrunk[2 * 4 + 2]).toBe(255);
+    expect(shrunk[1 * 4 + 1]).toBe(0);
+  });
+
+  it('puts the picture on white through its mask', () => {
+    const picture = { width: 2, height: 1, data: Buffer.from([0, 0, 0, 255, 100, 100, 100, 255]) };
+    const out = pictureOnWhite(picture, Uint8Array.from([0, 255]));
+    expect([...out.data]).toEqual([255, 255, 255, 255, 100, 100, 100, 255]);
   });
 });
